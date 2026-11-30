@@ -112,13 +112,13 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.WriteLine("Visit the DEAL project at https://www.deal.mimfa.net.");
 
             var path = Engine.Resource.Normalize("initial.djs");
-            if (Engine.Resource.Exists(path)) Display(Engine.Execute(path));
+            if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             System.Console.WriteLine("");
         }
         public static void Survival()
         {
             var path = Engine.Resource.Normalize("survival.djs");
-            if (Engine.Resource.Exists(path)) Display(Engine.Execute(path));
+            if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             else
             {
                 System.Console.Write("> ");
@@ -128,7 +128,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static void Final()
         {
             var path = Engine.Resource.Normalize("final.djs");
-            if (Engine.Resource.Exists(path)) Display(Engine.Execute(path));
+            if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             else
             {
                 Interpreter?.CollectGarbage(true);
@@ -250,15 +250,9 @@ namespace MiMFa.Engine.DEAL.Console
         public static void DisplayHybrid(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
-            {
-                task.GetAwaiter().GetResult();
-
-                var result = task.GetType().GetProperty("Result");
-                value = result?.GetValue(task);
-            }
-
-            if (
+            if (value is Task)
+                DisplayObject(value);
+            else if (
                 value is string ||
                 value is Process ||
                 value is IEnumerable<IResourceEntry> ||

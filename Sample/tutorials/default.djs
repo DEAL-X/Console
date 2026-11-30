@@ -20,15 +20,13 @@ Use console;
         selectedNumber = Number(prompt("Input the Lesson Number: "));
         if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= samples.length) {
             const selectedPath = samples[selectedNumber - 1].Path;
+            print "";
+            print application.Engine.Resource.GetFileText(selectedPath);
+            print "";
             if (confirm(`Do you want to execute "${samples[selectedNumber - 1].FullName}"?`))
                 execute(null, selectedPath);
             else if (confirm(`Do you want to compile "${samples[selectedNumber - 1].FullName}"?`))
                 print compile(null, selectedPath);
-            else {
-                print "";
-                print application.Engine.Resource.GetFileText(selectedPath);
-                print "";
-            }
         } else break;
     } while(true);
 }

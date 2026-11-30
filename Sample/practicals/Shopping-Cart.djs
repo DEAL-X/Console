@@ -15,7 +15,7 @@ myCart append {Name:"Chocolate", Count:0.75, Price:2, Type:"V", Unit:"Kilo", Des
 
 print "The myCart variable is a file contain:";
 print myCart read it;
-Var query be null;
+Variable query be null;
 do {
 	query be (prompt "Search a word in cart to compute the price (leave empty to jump): ")?.toLowerCase();
 	Let results be select "Name", "Price", "Count", "Unit", "Brand", "Desc" from (query? 

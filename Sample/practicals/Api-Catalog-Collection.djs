@@ -9,8 +9,7 @@ Use deal/data/file;
 Use console;
 
 const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
-if (!response.ok)
-    throw new Error("Catalog request failed with HTTP " + response.status);
+if (!response.ok) throw new Error("Catalog request failed with HTTP " + response.status);
 
 const posts = await response.json();
 const catalog = posts.map(post => ({
