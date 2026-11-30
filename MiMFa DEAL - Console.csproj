@@ -22,13 +22,14 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <None Remove="Console\.djs" />
-	  <None Remove="Console\controls.djs" />
-	  <None Remove="Console\dialogs.djs" />
-	  <None Remove="Console\displays.djs" />
-	  <None Remove="Console\log.djs" />
-	  <None Remove="Console\resources.djs" />
-	  <None Remove="Console\tasks.djs" />
+	  <None Remove="console\.djs" />
+	  <None Remove="console\controls.djs" />
+	  <None Remove="console\dialogs.djs" />
+	  <None Remove="console\displays.djs" />
+	  <None Remove="console\log.djs" />
+	  <None Remove="console\resources.djs" />
+	  <None Remove="console\snippet.djs" />
+	  <None Remove="console\tasks.djs" />
 	  <None Remove="final.djs" />
 	  <None Remove="initial.djs" />
 	  <None Remove="snippet.djs" />
@@ -36,25 +37,28 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Content Include="Console\.djs">
+	  <Content Include="console\.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\controls.djs">
+	  <Content Include="console\snippet.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\dialogs.djs">
+	  <Content Include="console\controls.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\displays.djs">
+	  <Content Include="console\dialogs.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\log.djs">
+	  <Content Include="console\displays.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\resources.djs">
+	  <Content Include="console\log.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Console\tasks.djs">
+	  <Content Include="console\resources.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="console\tasks.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
 	  <Content Include="final.djs">
@@ -63,7 +67,7 @@
 	  <Content Include="initial.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="Temporary\snippet.djs">
+	  <Content Include="temporary\snippet.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </Content>
 	  <Content Include="~survival.djs">
@@ -88,100 +92,100 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Update="Sample\practicals\Comparer.djs">
+	  <None Update="sample\practicals\Comparer.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Sample\practicals\Shopping-Cart.djs">
+	  <None Update="sample\practicals\Shopping-Cart.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Sample\practicals\Search-in-Folder.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	
-	  <None Update="Sample\practicals\Research-Catalog-Processing.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\practicals\Web-Scraping-1.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\practicals\Web-Scraping-2.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\practicals\Website-Collecting.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\README.md">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\tutorials\01-Getting-Started.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\tutorials\02-Browser-and-Fetch.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Sample\tutorials\03-Commands.djs">
+	  <None Update="sample\practicals\Search-in-Folder.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	
+	  <None Update="sample\practicals\Research-Catalog-Processing.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\practicals\Web-Scraping-1.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\practicals\Web-Scraping-2.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\practicals\Website-Collecting.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\README.md">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\tutorials\01-Getting-Started.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\tutorials\02-Browser-and-Fetch.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="sample\tutorials\03-Commands.djs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	
-	  <None Update="Test\default.djs">
+	
+	  <None Update="test\..djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\expects\Complex-Stress-Test.js">
+	  <None Update="test\expects\Complex-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\expects\DEAL-Stress-Test.js">
+	  <None Update="test\expects\DEAL-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\expects\JavaScript-Stress-Test.js">
+	  <None Update="test\expects\JavaScript-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\expects\Namespaces.js">
+	  <None Update="test\expects\Namespaces.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\expects\Real-Stress-Test.js">
+	  <None Update="test\expects\Real-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\inputs\Complex-Stress-Test.djs">
+	  <None Update="test\inputs\Complex-Stress-Test.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\inputs\DEAL-Stress-Test.djs">
+	  <None Update="test\inputs\DEAL-Stress-Test.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\inputs\JavaScript-Stress-Test.djs">
+	  <None Update="test\inputs\JavaScript-Stress-Test.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\inputs\Namespaces.djs">
+	  <None Update="test\inputs\Namespaces.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\inputs\Real-Stress-Test.djs">
+	  <None Update="test\inputs\Real-Stress-Test.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\outputs\Complex-Stress-Test.js">
+	  <None Update="test\outputs\Complex-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\outputs\DEAL-Stress-Test.js">
+	  <None Update="test\outputs\DEAL-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\outputs\JavaScript-Stress-Test.js">
+	  <None Update="test\outputs\JavaScript-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\outputs\Real-Stress-Test.js">
+	  <None Update="test\outputs\Real-Stress-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\README.md">
+	  <None Update="test\README.md">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\runtimes\Browser-Driver-Smoke-Test.js">
+	  <None Update="test\runtimes\Browser-Driver-Smoke-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\runtimes\Browser-Object-Model-Smoke-Test.js">
+	  <None Update="test\runtimes\Browser-Object-Model-Smoke-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\runtimes\Resource-Interop-Smoke-Test.js">
+	  <None Update="test\runtimes\Resource-Interop-Smoke-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="Test\runtimes\Native-Web-Smoke-Test.js">
+	  <None Update="test\runtimes\Native-Web-Smoke-Test.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	  <None Update="Test\runtimes\Test.js">

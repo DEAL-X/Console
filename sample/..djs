@@ -5,8 +5,8 @@ Use console;
     print "1\tPracticals";
     print "2\tTutorials";
     const samples = [
-        "Sample/practicals/default.djs",
-        "Sample/tutorials/default.djs"
+        "Sample/practicals/..djs",
+        "Sample/tutorials/..djs"
     ];
     const selectedNumber = Number(prompt("Input the Course Number: "));
     if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= samples.length) {
