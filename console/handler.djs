@@ -1,0 +1,53 @@
+Use deal/core;
+Use console;
+
+command Handler = {};
+
+command Handler.files(paths, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowReset = false){
+    paths = paths.map(item=>(typeof item == "string"? application.Engine.Resource.Entity(item) : item));//.sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
+
+    print title;
+    # printList:
+    begin:
+        print "";
+        paths.forEach((item, index) => {
+            print ((index + 1) + "\t" + item.FullName.replace(/^\d+-/i, ""));
+        });
+    end;
+    
+    let selectedNumber = null;
+    do{
+        print "";
+        selectedNumber = Number(prompt `Input the ${unit} Number: `);
+        print "";
+        if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= paths.length) {
+            const selectedPath = paths[selectedNumber - 1].Path + (!paths[selectedNumber - 1].IsFile? application.Engine.Resource.DefaultFullName : "");
+            if(allowReset) Reset();
+            if(allowClear) Clear();
+            if(alwaysPrint) {
+                print "";
+                print application.Engine.Resource.GetFileText(selectedPath);
+                print "";
+            }
+            if (allowExecute && ((!allowCompile && !allowPrint) || confirm(`Do you want to execute "${paths[selectedNumber - 1].FullName}"`, true)))
+                execute(null, selectedPath);
+            else if (allowCompile && ((!allowExecute && !allowPrint) || confirm(`Do you want to compile "${paths[selectedNumber - 1].FullName}"`, !allowExecute)))
+                print compile(null, selectedPath);
+            else if(allowPrint) {
+                print "";
+                print application.Engine.Resource.GetFileText(selectedPath);
+                print "";
+            }
+        }
+        else break;
+        if(allowClear) printList;
+    } while(true);
+}
+
+command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowReset = false){
+    return Handler.files(Array.from(application.Engine.Resource.GetFolderContents(path, false))
+        .filter(item => item.IsFile &&
+            /\.(djs|js|deal)$/i.test(item.Path) &&
+            !/(^|[\\/])\.?\.djs$/i.test(item.Path))
+        , title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowReset);
+}

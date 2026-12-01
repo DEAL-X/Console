@@ -2,8 +2,9 @@
 // Run this sample in the ClearScript host after loading the DEAL web library.
 // The cross-driver common API test is Browser-Driver-Smoke-Test.js.
 // File picker checks require browser support, a secure context, and user activation.
+use deal/web;
 
-async function browserObjectModelSmokeTest() {
+(async function{
     const anchor = browser.Open("about:blank");
     const opened = browser.Open("https://example.com/");
 
@@ -67,7 +68,7 @@ async function browserObjectModelSmokeTest() {
         tabCountBeforeClose: tabs.Count || tabs.length,
         browserVersion: version.ToString()
     };
-}
+})();
 
 // Optional manual checks. These invoke Chromium's native file pickers.
 // const selected = browser.Tab.Open(JSON.stringify({ multiple: true }));

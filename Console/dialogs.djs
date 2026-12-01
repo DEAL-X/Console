@@ -8,7 +8,7 @@ command alert(message = null) {
 
 // To write a message and wait to confirm or not
 command confirm(message = null, defValue = null, inline = false) {
-	write((message ?? "") + ` Y/N${defValue?" (Y)": (defValue === false? " (N)" : (defValue === null? "" : " ("+defValue+")"))}?`);
+	write((message ?? "") + ` (${defValue?"Y|n": (defValue === false? "y|N" : (defValue === null? "y|n" : defValue))})? `);
 	const v = read().Key.ToString().toLowerCase();
 	if(!inline) writeLine();
 	return v === "y" ? true : (v === "n" ? false : defValue);

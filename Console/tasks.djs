@@ -12,6 +12,12 @@ command restart() {
 	return Core.System.Diagnostics.Process.Start(...arguments);
 }
 
+// To open an application or restart current-one
+command reset() {
+	if(arguments.length < 1) return application.Reset();
+	return Core.System.Diagnostics.Process.Start(...arguments);
+}
+
 // To open an application as a dialog
 command stay() {
 	if(arguments.length < 1) return;

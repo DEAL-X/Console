@@ -1,32 +1,14 @@
-// Interactive entry point for tutorials, including numbered tutorial folders.
 Use deal/core;
-Use console;
-{
-    const directory = "Sample/tutorials";
-    const samples = Array.from(application.Engine.Resource.GetFolderContents(directory, false))
-        .filter(item => item.IsFile &&
-            /\.(djs|js|deal)$/i.test(item.Path) &&
-            !/(^|[\\/])\.\.djs$/i.test(item.Path))
-        .sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
+Use console/handler;
 
-    print "DEAL.JS Tutorial Course";
-    print "";
-    samples.forEach((item, index) => {
-        print ((index + 1) + "\t" + item.FullName.replace(/^\d+-/i, ""));
-    });
-
-    let selectedNumber = null;
-    do{
-        selectedNumber = Number(prompt("Input the Lesson Number: "));
-        if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= samples.length) {
-            const selectedPath = samples[selectedNumber - 1].Path;
-            print "";
-            print application.Engine.Resource.GetFileText(selectedPath);
-            print "";
-            if (confirm(`Do you want to execute "${samples[selectedNumber - 1].FullName}"?`))
-                execute(null, selectedPath);
-            else if (confirm(`Do you want to compile "${samples[selectedNumber - 1].FullName}"?`))
-                print compile(null, selectedPath);
-        } else break;
-    } while(true);
-}
+Handler.folder(
+    application.Engine.Resource.Normalize("./"),
+    "DEAL.JS Tutorial Course",
+    true,
+    true,
+    false,
+    "Lesson",
+    true,
+    true,
+    true
+);
