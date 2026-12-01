@@ -220,7 +220,7 @@
 	  <None Update="test\runtimes\File-Module-Interop.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Resource-Interop-Smoke-Test.js">
+	  <None Update="test\runtimes\Resource-Interop.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	  <None Update="test\runtimes\Fetch-URL.djs">
