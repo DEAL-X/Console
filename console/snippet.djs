@@ -25,6 +25,7 @@ command Snippet = function () {
 		application.Engine.Resource.SetFileText(path, "// Write your snippet code here...");
 	}
 	if(isEmpty(path)) path = prompt("Please indicate an address for the snippet file:", Snippet.path);
+	path = application.Engine.Resource.Normalize(path);
 	if (!application.Engine.Resource.Exists(path) && application.Engine.Resource.SetFileText(path)) {
 		writeLine("The file " + path + " is created successfully!");
 	}
