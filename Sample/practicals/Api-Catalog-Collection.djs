@@ -9,7 +9,7 @@ Use deal/data/file;
 Use console;
 
 fetch https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
-    if !data.ok, return log error "Catalog request failed with HTTP " + data.status;
+    if !data.ok, return log error reason or ("Catalog request failed with HTTP " + data.status);
 
     data.json(), then begin:
         const catalog be data.map(post => ({
@@ -28,4 +28,4 @@ fetch https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
         };
     end;
 end;
-Otherwise print error;
+Otherwise log error reason;
