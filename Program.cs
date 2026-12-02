@@ -155,6 +155,18 @@ namespace MiMFa.Engine.DEAL.Console
         {
             IsAlive = false;
         }
+        public static object Stay(object value)
+        {
+            // Resolve JavaScript Promises converted to .NET Tasks.
+            while (value is Task task && DisplayMode > 0)
+            {
+                task.GetAwaiter().GetResult();
+
+                var result = task.GetType().GetProperty("Result");
+                value = result?.GetValue(task);
+            }
+            return value;
+        }
 
         public static void Display(object value)
         {
@@ -190,14 +202,7 @@ namespace MiMFa.Engine.DEAL.Console
         }
         public static void DisplaySpecial(object value)
         {
-            // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
-            {
-                task.GetAwaiter().GetResult();
-
-                var result = task.GetType().GetProperty("Result");
-                value = result?.GetValue(task);
-            }
+            value = Stay(value);
 
             if (!(value is Undefined) && !(value is VoidResult))
                 if (value is LogEventArgs)
@@ -237,13 +242,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static void DisplayJson(object value, Newtonsoft.Json.Formatting? flags = null)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
-            {
-                task.GetAwaiter().GetResult();
-
-                var result = task.GetType().GetProperty("Result");
-                value = result?.GetValue(task);
-            }
+            value = Stay(value);
             if (value != null && !(value is Undefined) && !(value is VoidResult)) 
                 try
                 {

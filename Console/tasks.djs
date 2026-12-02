@@ -21,6 +21,18 @@ command reset() {
 // To open an application as a dialog
 command stay() {
 	if(arguments.length < 1) return;
+	if("function" === typeof arguments[0]) 
+		return application.Stay(arguments[0](...arguments.slice(1)));
+	else if(arguments[0] instanceof Promise)
+		if(arguments.length > 1) {
+			let res = [];
+			for(const arg of arguments)
+				res.push(application.Stay(arg));
+			return res;
+		}
+		else return application.Stay(arguments[0]);
+	else if("undefined" === typeof arguments[0]) return arguments[0];
+
 	return Core.System.Diagnostics.Process.Start(...arguments).WaitForExit();
 }
 
