@@ -13,6 +13,8 @@ namespace MiMFa.Engine.DEAL.Console
     /// </summary>
     public sealed class ProcessProvider
     {
+        public Task DelayAsync(int milliseconds) => Task.Delay(Math.Max(0, milliseconds));
+
         public ProcessSession Start(string optionsJson)
         {
             if (string.IsNullOrWhiteSpace(optionsJson))
