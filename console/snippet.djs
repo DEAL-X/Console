@@ -30,8 +30,8 @@ command Snippet = function () {
 	}
 	start("notepad", path);
 
-	if(mode > 1 || (mode < 1 && confirm(`Are you sure to evaluate your snippet on \"${application.Engine.Resource.FileName(path)}\"?`))) return evaluate(path);
-	else if(mode > 0 || (mode < 1 && confirm(`Do you want to compile that snippet instead?`))) return compile(path);
+	if(mode > 1 || (mode < 1 && confirm(`Are you sure to evaluate your snippet on \"${application.Engine.Resource.FileName(path)}\"`, true))) return evaluate(path);
+	else if(mode > 0 || (mode < 1 && confirm(`Do you want to compile that snippet instead`, true))) return compile(path);
 }
 command Snippet.path = application.Engine.Resource.TempDirectory + 'snippet.djs';
 command Snippet.handler(content = null, source = null){

@@ -8,21 +8,24 @@ Use deal/web;
 Use deal/data/file;
 Use console;
 
-const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
-if (!response.ok) throw new Error("Catalog request failed with HTTP " + response.status);
+fetch https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
+    if !data.ok, return log error "Catalog request failed with HTTP " + data.status;
 
-const posts = await response.json();
-const catalog = posts.map(post => ({
-    id: post.id,
-    title: String(post.title || "").trim(),
-    summary: String(post.body || "").replace(/\s+/g, " ").trim()
-}));
+    data.json(), then begin:
+        const catalog be data.map(post => ({
+            id: post.id,
+            title: String(post.title || "").trim(),
+            summary: String(post.body || "").replace(/\s+/g, " ").trim()
+        }));
 
-const output = File(Temporary.path("deal-api-catalog.jsonl"));
-output.fields = catalog;
+        const output be File(Temporary path "deal-api-catalog.jsonl");
+        output fields be catalog;
 
-Print {
-    received: posts.length,
-    saved: output.count,
-    first: catalog[0] || null
-};
+        Print {
+            received: data.length,
+            saved: output.count,
+            first: catalog[0] || null
+        };
+    end;
+end;
+Otherwise print error;

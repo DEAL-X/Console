@@ -190,43 +190,37 @@
 	  <None Update="test\README.md">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\..djs">
+	  <None Update="sample\practicals\Browser-Driver.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Browser-Driver.djs">
+	  <None Update="sample\practicals\Browser-Object-Model.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Browser-Object-Model.djs">
+	  <None Update="sample\practicals\Fetch-Local-File.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Fetch-Local-File.djs">
+	  <None Update="sample\practicals\Browser-Local-File.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Browser-Local-File.djs">
+	  <None Update="sample\practicals\Request-Body-Lifecycle.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Request-Body-Lifecycle.djs">
+	  <None Update="sample\practicals\Fetch-Aborting.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Fetch-Aborting.djs">
+	  <None Update="sample\practicals\Browser-Navigate.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Browser-Navigate.djs">
+	  <None Update="sample\practicals\Browser-Open.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Browser-Open.djs">
+	  <None Update="sample\practicals\File-Module-Interop.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\File-Module-Interop.djs">
+	  <None Update="sample\practicals\Resource-Interop.js">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="test\runtimes\Resource-Interop.js">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="test\runtimes\Fetch-URL.djs">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="Test\runtimes\Test.js">
+	  <None Update="sample\practicals\Fetch-URL.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	</ItemGroup>

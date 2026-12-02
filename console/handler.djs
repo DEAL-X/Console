@@ -3,7 +3,17 @@ Use console;
 
 command Handler = {};
 
-command Handler.files(paths, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowReset = false){
+command Handler.files(
+    paths,
+    title = "Files List: ",
+    allowExecute = true,
+    allowCompile = true,
+    allowPrint = true,
+    unit = "File",
+    alwaysPrint = false,
+    allowClear = true,
+    allowReset = false
+){
     paths = paths.map(item=>(typeof item == "string"? application.Engine.Resource.Entity(item) : item));//.sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
 
     print title;
@@ -22,17 +32,24 @@ command Handler.files(paths, title = "Files List: ", allowExecute = true, allowC
         print "";
         if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= paths.length) {
             const selectedPath = paths[selectedNumber - 1].Path + (!paths[selectedNumber - 1].IsFile? application.Engine.Resource.DefaultFullName : "");
-            if(allowReset) Reset();
-            if(allowClear) Clear();
+            if(allowReset) {
+                //application.Reset();
+                //application.Engine.Execute("./handler");
+            }
+            if(allowClear) application.Clear();
             if(alwaysPrint) {
+                print "";
+                print "------------------------------------------------------";
+                print selectedPath;
+                print "------------------------------------------------------";
                 print "";
                 print application.Engine.Resource.GetFileText(selectedPath);
                 print "";
             }
             if (allowExecute && ((!allowCompile && !allowPrint) || confirm(`Do you want to execute "${paths[selectedNumber - 1].FullName}"`, true)))
-                execute(null, selectedPath);
-            else if (allowCompile && ((!allowExecute && !allowPrint) || confirm(`Do you want to compile "${paths[selectedNumber - 1].FullName}"`, !allowExecute)))
-                print compile(null, selectedPath);
+                print application.Engine.Execute(selectedPath);
+            else if (allowCompile && ((!allowExecute && !allowPrint) || confirm(`Do you want to compile "${paths[selectedNumber - 1].FullName}"`, true)))
+                print application.Engine.Compile(selectedPath)?.Content;
             else if(allowPrint) {
                 print "";
                 print application.Engine.Resource.GetFileText(selectedPath);

@@ -244,14 +244,17 @@ namespace MiMFa.Engine.DEAL.Console
                 var result = task.GetType().GetProperty("Result");
                 value = result?.GetValue(task);
             }
-            if (value != null && !(value is Undefined) && !(value is VoidResult))
-                System.Console.WriteLine(Newtonsoft.Json.JsonConvert.SerializeObject(value, flags?? Newtonsoft.Json.Formatting.Indented));
+            if (value != null && !(value is Undefined) && !(value is VoidResult)) 
+                try
+                {
+                    System.Console.WriteLine(Newtonsoft.Json.JsonConvert.SerializeObject(value, flags ?? Newtonsoft.Json.Formatting.Indented));
+                }
+                catch { DisplayObject(value); }
         }
         public static void DisplayHybrid(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            if (value is Task)
-                DisplayObject(value);
+            if (value is Task) DisplayObject(value);
             else if (
                 value is string ||
                 value is Process ||

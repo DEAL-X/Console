@@ -17,7 +17,6 @@ Handler.files(
         "test/Inputs",
         "test/Outputs",
         "test/Expects",
-        "test/Runtimes",
     ],
     "DEAL.JS Test Categories",
     true,

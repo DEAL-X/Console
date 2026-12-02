@@ -1,8 +1,9 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
+// browser.Tab is now available immediately (auto-creates a tab if needed).
 use deal/web;
 
 (async function () {
-    browser.Tab.Navigate("example.org");
+    browser.Navigate("https://example.org/");
     const url = browser.Tab.Url;
 
     if (typeof url !== "string" || !url.includes("example.org"))

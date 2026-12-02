@@ -4,6 +4,9 @@ use deal/make;
 use deal/select;
 use console;
 
+// Initialize browser so browser.Tab is available immediately
+use deal/web;
+
 print("DEAL's core, data, make and select modules are used!");
 
 command switchMode(name = "SwitchMode") {
