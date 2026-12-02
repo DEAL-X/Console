@@ -12,6 +12,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
       - run: dotnet --info
       - run: dotnet build "MiMFa DEAL - Console.csproj" --configuration Release
       - run: dotnet run --project "MiMFa DEAL - Console.csproj" --configuration Release --no-build -- --test-process-interop
