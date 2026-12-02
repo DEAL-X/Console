@@ -41,7 +41,7 @@ namespace MiMFa.Engine.DEAL.Console
             };
 
             var arguments = options["args"] as JArray;
-            if (arguments != null)
+            if (arguments != null && arguments.Count > 0)
                 foreach (var argument in arguments)
                     info.ArgumentList.Add(argument?.ToString() ?? string.Empty);
             else
