@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 
@@ -33,7 +34,10 @@ namespace MiMFa.Engine.DEAL.Console
                 CreateNoWindow = true,
                 RedirectStandardInput = true,
                 RedirectStandardOutput = true,
-                RedirectStandardError = true
+                RedirectStandardError = true,
+                StandardInputEncoding = new UTF8Encoding(false),
+                StandardOutputEncoding = new UTF8Encoding(false),
+                StandardErrorEncoding = new UTF8Encoding(false)
             };
 
             var arguments = options["args"] as JArray;
@@ -69,6 +73,7 @@ namespace MiMFa.Engine.DEAL.Console
         internal ProcessSession(Process process)
         {
             _process = process ?? throw new ArgumentNullException(nameof(process));
+            _process.StandardInput.NewLine = "\n";
         }
 
         public bool HasExited => _process.HasExited;
