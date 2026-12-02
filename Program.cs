@@ -37,6 +37,12 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.OutputEncoding =
             System.Console.InputEncoding = System.Text.Encoding.UTF8;
 
+            if (args.Any(arg => string.Equals(arg, "--test-process-interop", StringComparison.OrdinalIgnoreCase)))
+            {
+                System.Environment.ExitCode = ProcessProviderRegressionTests.Run();
+                return;
+            }
+
             if (args.Any(arg => string.Equals(arg, "--test-resource-interop", StringComparison.OrdinalIgnoreCase)))
             {
                 System.Environment.ExitCode = SampleRegressionTests.RunResourceInterop();
