@@ -20,6 +20,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static int DisplayMode { get; set; } = 9;
         public static bool IsAlive { get; set; } = false;
         public static JavaScript.Engine Engine { get; set; }
+        public static ProcessProvider Processes { get; } = new ProcessProvider();
         public static ScriptEngine Interpreter { get; set; }
         public static Dictionary<string, object> Environment { get; set; }  = new Dictionary<string, object>();
         public static object Add(string key, object value = null) => Environment[key] = value;
