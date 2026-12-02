@@ -3,5 +3,5 @@
 use deal/web;
 
 fetch https://jsonplaceholder.typicode.com/posts?_limit=5,
-    then print data,
-    otherwise print reason;
+    * then print data,
+    * otherwise log error reason message;
