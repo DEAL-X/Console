@@ -54,3 +54,15 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
 The browser connection uses the Chrome DevTools Protocol over WebSocket and does not add Playwright, Selenium, or a second browser runtime.
+
+
+## Host process adapter
+
+The Console exposes `application.Processes` to DEAL/JavaScript modules. It is intended for host integrations such as MCP stdio and keeps process creation outside portable modules:
+
+- `application.Processes.Start(optionsJson)` starts a child process with redirected UTF-8 stdin, stdout, and stderr.
+- The JSON options accept `fileName`, `args` (an argument array), `arguments` (raw argument string), `workingDirectory`, and `env`.
+- The returned session provides `ReadLineAsync()`, `ReadErrorLineAsync()`, `WriteLineAsync(value)`, `CloseInput()`, `WaitForExitAsync()`, `Kill()`, and `Dispose()`.
+- The host process adapter does not interpret MCP messages; DEAL Agent owns the protocol and transport logic.
+
+For a focused host interop check, run `DEAL.exe --test-process-interop`. The GitHub Actions workflow builds the Console and runs this check on Windows.
