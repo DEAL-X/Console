@@ -3,7 +3,7 @@ use deal/web;
 
 (async function () {
     const controller = new AbortController();
-    const pending = fetch("https://example.com/", {
+    const pending = fetchAsync("https://example.com/", {
         signal: controller.signal,
         timeout: 0
     });
