@@ -85,9 +85,9 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - CORS, service workers, browser cache, browser cookie partitioning, browser credentials policy and browser `Request` modes are not implemented by `HttpClient`.
 - The initial implementation buffers response bodies. `ReadableStream`, streaming uploads/downloads, `duplex`, and true backpressure are not implemented.
 - `redirect: "follow"` is supported by the transport's default handler. `manual` and `error` are not yet implemented with full browser semantics.
-- `AbortSignal` cancellation is bridged through the injected host object's `Abort` method; host cancellation/timeout exceptions are surfaced as rejected promises.
+- `AbortSignal` cancellation is bridged through the injected host object's `Abort` method; host cancellation/timeout exceptions are thrown by synchronous calls and reject the corresponding asynchronous calls.
 - `FormData`, `Blob`, URLSearchParams bodies, browser-managed cookies, and opaque responses require further parity work before claiming full browser Fetch conformance.
-- Browser page objects are remote CDP proxies, not local DOM `Window` objects. Use `EvaluateAsync`, `GetDocumentHtmlAsync`, and `GetDocumentTextAsync` to access the remote page.
+- Browser page objects are remote CDP proxies, not local DOM `Window` objects. Use `Evaluate`, `GetDocumentHtml`, and `GetDocumentText` for synchronous access; their explicitly named `...Async()` counterparts remain available.
 - `load()` creates a new tab in the already-running Chromium instance. It does not silently attach to an arbitrary existing tab.
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
