@@ -169,8 +169,9 @@ namespace MiMFa.Engine.DEAL.Console.Promise
             if (promise == null)
                 return null;
 
-            return this.FirstOrDefault(
-                x => ReferenceEquals(x.Promise, promise));
+            lock (Sync)
+                return this.FirstOrDefault(
+                    x => ReferenceEquals(x.Promise, promise));
         }
         public PromiseInfo At(string id)
         {
