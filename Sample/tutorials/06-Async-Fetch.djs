@@ -5,11 +5,11 @@ Use deal/core;
 Use deal/web;
 Use console;
 
-Consider response be await fetch("https://jsonplaceholder.typicode.com/posts?_limit=3");
+Consider response be await fetchAsync("https://jsonplaceholder.typicode.com/posts?_limit=3");
 If !response.ok,
     throw new Error("The request failed with HTTP " + response.status);
 
-Consider posts be await response.json();
+Consider posts be await response.jsonAsync();
 Consider titles be posts.map(post => post.title);
 
 Print {

@@ -1,5 +1,5 @@
 // Tutorial 02: Browser control and the Fetch-compatible API.
-// Browser methods/properties are synchronous; Fetch and response bodies are asynchronous.
+// Browser navigation, Fetch, and buffered response-body readers are synchronous by default.
 
 Use deal/core;
 Use deal/web;
@@ -14,10 +14,10 @@ Consider firstHeading be tab.Window.Document.QuerySelector("h1");
 tab.Navigate("https://example.org/");
 tab.Back();
 
-// Fetch and response-body readers return promises; await both.
-Consider response be await fetch("https://example.com/");
+// Fetch and response-body readers return their values directly.
+Consider response be fetch("https://example.com/");
 If response.ok,
-    Consider html be await response.text();
+    Consider html be response.text();
     Print html;
 Otherwise,
     Log.error "The request failed with status " + response.status;

@@ -54,7 +54,7 @@ use deal/web;
     if (!browser.Tab || browser.Tab.Id !== anchor.Id)
         throw new Error("browser.tab did not refer to the tab selected after closing the current tab.");
 
-    const version = await browser.Runtime.GetVersionAsync();
+    const version = browser.Runtime.GetVersion();
     if (!version)
         throw new Error("Browser runtime version information was not returned.");
 

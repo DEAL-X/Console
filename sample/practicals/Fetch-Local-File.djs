@@ -5,11 +5,11 @@ use console/snippet;
 (async function () {
     let path = temporary path "test.html";
     local write (path, "<html><head><title>Test</title></head><body>Test HTML File</body></html>");
-    const response = await fetch(path);
+    const response = fetch(path);
     if (!response.ok)
         throw new Error("Local file fetch failed: " + response.status);
 
-    const html = await response.text();
+    const html = response.text();
     if (!html.includes("DEAL local path test"))
         throw new Error("The local file contents were not returned.");
 

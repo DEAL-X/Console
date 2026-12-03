@@ -23,6 +23,8 @@ The test helper compiles an input from Test/inputs/, writes the result to Test/o
 - Native-Web-Smoke-Test.js — exercises Fetch, local-file requests, browser navigation, abort handling, and request-body lifecycle.
 - Resource-Interop-Smoke-Test.js and File-Module-Interop-Smoke-Test.djs — verify direct JavaScript array binding to the targeted resource APIs with ClearScript array conversion enabled, and verify sibling module loading from a directory import.
 
+The Console sample compatibility test also executes `Sample/tutorials/16-Synchronous-Response-Body.djs` to verify synchronous `Response.json()`/`text()`, the Promise-returning `textAsync()` counterpart, and consumed-body errors.
+
 ## Compiler stress tests
 
 For each stress test, compare generated JavaScript from inputs/ with the corresponding file in expects/. The outputs/ directory contains captured outputs and is intentionally separate from the expected snapshots.

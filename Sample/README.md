@@ -18,11 +18,11 @@ Each launcher lists the available source files with numbers. Enter a number, the
 ## Tutorials
 
 1. Getting started — variables, iteration, and declarative instructions.
-2. Browser and Fetch — browser control and asynchronous Fetch/body consumption.
+2. Browser and Fetch — synchronous browser and Fetch calls, with explicit asynchronous alternatives.
 3. Commands — command-oriented iteration and formatted output.
 4. Functions and commands — reusable JavaScript functions and DEAL command declarations.
 5. Selection and collections — selecting object properties and matching collection values.
-6. Async Fetch — awaiting HTTP responses and JSON bodies.
+6. Async Fetch — explicit `fetchAsync()` and `jsonAsync()` Promise composition.
 7. File and resources — create, append, and read local text files.
 8. Strings and templates — interpolation, matching, and text transformation.
 9. Objects and properties — object spread, property enumeration, and mapping.
@@ -31,6 +31,8 @@ Each launcher lists the available source files with numbers. Enter a number, the
 12. Functions and callbacks — passing functions as values and composing transformations.
 13. Async functions — promises, async functions, and Promise.all.
 14. Array operations — map, filter, and reduce.
+15. WILL and STAY — Promise composition and waiting for host Tasks.
+16. Synchronous Response bodies — direct body readers, asynchronous counterparts, and body-consumption checks.
 
 ## Practical workflows
 

@@ -1,5 +1,5 @@
 // Practical: collect structured information from multiple pages.
-// Browser navigation is synchronous; network Fetch calls are explicitly awaited.
+// Browser navigation, Fetch, and buffered response-body readers are synchronous by default.
 // HOW TO USE:
 // Use Sample/practicals/Website-Collecting;
 
@@ -14,9 +14,9 @@ Consider collection be [];
 
 For each address of sources,
     Try,
-        Consider response be await fetch(address, { headers: { "Accept": "application/json" } });
+        Consider response be fetch(address, { headers: { "Accept": "application/json" } });
         If response.ok,
-            Consider record be await response.json();
+            Consider record be response.json();
             Append collection, { source: address, data: record };
         Otherwise,
             Log warning "HTTP " + response.status + " from " + address;
