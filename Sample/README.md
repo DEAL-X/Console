@@ -32,6 +32,18 @@ Each launcher lists the available source files with numbers. Enter a number, the
 13. Async functions — promises, async functions, and Promise.all.
 14. Array operations — map, filter, and reduce.
 
+## Waiting for asynchronous work
+
+```javascript
+(async function () {
+    const response = await stay(fetch("https://jsonplaceholder.typicode.com/posts?_limit=5"));
+    const posts = await response.json();
+    Print(posts);
+})();
+```
+
+`stay` returns an asynchronous result for JavaScript Promises and callbacks. Use `await stay(value)` inside an async function to obtain the resolved value. Calling `stay(value)` without `await` returns a Promise; it cannot synchronously block the V8 thread while JavaScript continuations are pending. Calling `stay()` with no arguments returns a Promise that resolves when the currently tracked Promises settle.
+
 ## Practical workflows
 
 - Compare — compare text values using the Console host.
