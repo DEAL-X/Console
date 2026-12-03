@@ -28,18 +28,17 @@ command start() {
 	return Core.System.Diagnostics.Process.Start(...arguments);
 }
 
-// To open an application as a dialog
+// Await asynchronous work without blocking the V8 execution thread.
 command stay() {
-	if(arguments.length < 1) return application.Tasks.WaitAll();
-	else if("function" === typeof arguments[0]) 
-		return application.Stay(arguments[0](...Array.prototype.slice.call(arguments, 1)));
-	else if(arguments[0] instanceof Promise)
-		if(arguments.length > 1) {
-			let res = [];
-			for(const arg of arguments) res.push(arg);
-			return application.Stay(Promise.all(res));
-		}
-		else return application.Stay(arguments[0]);
+	if(arguments.length < 1) return application.Tasks.WaitAllAsync();
+	else if("function" === typeof arguments[0])
+		return application.StayAsync(arguments[0](...Array.prototype.slice.call(arguments, 1)));
+	else if(arguments[0] instanceof Promise) {
+		const value = arguments.length > 1
+			? Promise.all(Array.prototype.slice.call(arguments))
+			: arguments[0];
+		return application.StayAsync(value);
+	}
 	else if("undefined" === typeof arguments[0]) return arguments[0];
 
 	return Core.System.Diagnostics.Process.Start(...arguments).WaitForExit();
