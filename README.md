@@ -40,6 +40,43 @@ console.log(await page.EvaluateAsync("document.title"));
 console.log(await page.GetDocumentHtmlAsync());
 ```
 
+## Wait for asynchronous work with `stay()`
+
+The Console module provides `stay()` to synchronously wait for a JavaScript Promise (converted by ClearScript to a .NET Task), a callback result, or a group of Promises.
+
+```javascript
+const response = await fetch("https://example.com/data");
+const data = stay(response.json);
+console.log(data);
+```
+
+The Fetch `Body` methods (`arrayBuffer`, `text`, `json`, `blob`, and `formData`) and the methods on the DEAL web compatibility objects retain their owning instance. You can therefore pass these methods directly to `stay()` or another callback-taking function without losing their `this` receiver.
+
+For methods on arbitrary objects, JavaScript does not preserve the receiver when a method is detached. Bind the method or wrap the call explicitly:
+
+```javascript
+const owner = {
+    value: "ready",
+    read() { return this.value; }
+};
+
+const value = stay(owner.read.bind(owner));
+// Equivalent:
+const sameValue = stay(() => owner.read());
+```
+
+Other supported forms include:
+
+```javascript
+stay(Promise.all([firstTask, secondTask]));
+stay(async () => await fetch("https://example.com/"));
+stay(); // Wait for the Console task manager's pending work.
+```
+
+`stay(callback, ...args)` invokes the callback with the supplied arguments and waits for its returned Promise/Task. Waiting is independent of the Console display mode; disabling output does not disable completion.
+
+See [Tutorial 15: Stay and detached methods](Sample/tutorials/15-Stay-and-Detached-Methods.djs) for a runnable receiver regression example.
+
 ## Compatibility and explicit limitations
 
 This implementation deliberately provides a native JavaScript-facing Fetch shape over .NET `HttpClient`, but it is not a browser networking stack. In particular:
