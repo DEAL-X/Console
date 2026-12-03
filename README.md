@@ -40,6 +40,18 @@ console.log(await page.EvaluateAsync("document.title"));
 console.log(await page.GetDocumentHtmlAsync());
 ```
 
+### Waiting for asynchronous work
+
+```javascript
+(async function () {
+    const response = await stay(fetch("https://jsonplaceholder.typicode.com/posts?_limit=5"));
+    const posts = await response.json();
+    console.log(posts);
+})();
+```
+
+`stay` is asynchronous when it receives a JavaScript Promise or callback. Await its result from JavaScript; do not assign its return value as though it were already the resolved value. For example, `const response = stay(fetch(url))` assigns a Promise, not a Response. `await stay()` waits for the currently tracked Promises. Synchronous process launching and waiting remains supported.
+
 ## Compatibility and explicit limitations
 
 This implementation deliberately provides a native JavaScript-facing Fetch shape over .NET `HttpClient`, but it is not a browser networking stack. In particular:
