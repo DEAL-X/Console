@@ -32,6 +32,7 @@ Each launcher lists the available source files with numbers. Enter a number, the
 13. Async functions — promises, async functions, and Promise.all.
 14. Array operations — map, filter, and reduce.
 15. WILL and STAY — Promise composition and waiting for host Tasks.
+16. Synchronous Response bodies — direct body readers, asynchronous counterparts, and body-consumption checks.
 
 ## Practical workflows
 
