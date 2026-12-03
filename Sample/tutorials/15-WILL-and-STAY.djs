@@ -1,13 +1,22 @@
-// Tutorial 15: compose Promises with WILL and wait for host Tasks with STAY.
+// Tutorial 15: compose asynchronous Fetch work with WILL and wait for host Tasks with STAY.
 Use deal/core;
+Use deal/web;
 Use console;
 
-// WILL creates a JavaScript Promise and chains the supplied handlers.
-// The Promise is settled with the value returned by Promise.resolve().
-Will Promise.resolve({ message: "The WILL chain completed." });
-then Print(data.message);
-otherwise Log.error(reason);
-anyway Print("The Promise chain has settled.");
+// WILL chains the Promise returned by fetchAsync() and then jsonAsync().
+Will fetchAsync("https://jsonplaceholder.typicode.com/posts?_limit=1");
+then begin:
+    return data.jsonAsync();
+end;
+then begin:
+    Print(data[0].title);
+end;
+otherwise begin:
+    Log.error(reason);
+end;
+anyway begin:
+    Print("The Fetch Promise chain has settled.");
+end;
 
 // STAY can synchronously wait for a host .NET Task.
 // This Task completes independently of the V8 JavaScript execution thread.
