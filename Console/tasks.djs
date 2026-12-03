@@ -1,11 +1,5 @@
 ﻿use deal/core;
 
-// To open an application
-command start() {
-	if(arguments.length < 1) return;
-	return Core.System.Diagnostics.Process.Start(...arguments);
-}
-
 // To open an application or restart current-one
 command restart() {
 	if(arguments.length < 1) return application.Restart();
@@ -18,17 +12,32 @@ command reset() {
 	return Core.System.Diagnostics.Process.Start(...arguments);
 }
 
-// To open an application as a dialog
-command stay() {
+// To open an application
+command start() {
 	if(arguments.length < 1) return;
-	if("function" === typeof arguments[0]) 
-		return application.Stay(arguments[0](...arguments.slice(1)));
+	else if("function" === typeof arguments[0]) 
+		return arguments[0](...Array.prototype.slice.call(arguments, 1));
 	else if(arguments[0] instanceof Promise)
 		if(arguments.length > 1) {
 			let res = [];
 			for(const arg of arguments)
-				res.push(application.Stay(arg));
-			return res;
+				res.push(arg);
+			return Promise.all(res);
+		}
+		else return arguments[0];
+	return Core.System.Diagnostics.Process.Start(...arguments);
+}
+
+// To open an application as a dialog
+command stay() {
+	if(arguments.length < 1) return application.Tasks.WaitAll();
+	else if("function" === typeof arguments[0]) 
+		return application.Stay(arguments[0](...Array.prototype.slice.call(arguments, 1)));
+	else if(arguments[0] instanceof Promise)
+		if(arguments.length > 1) {
+			let res = [];
+			for(const arg of arguments) res.push(arg);
+			return application.Stay(Promise.all(res));
 		}
 		else return application.Stay(arguments[0]);
 	else if("undefined" === typeof arguments[0]) return arguments[0];

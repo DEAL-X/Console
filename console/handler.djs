@@ -12,7 +12,7 @@ command Handler.files(
     unit = "File",
     alwaysPrint = false,
     allowClear = true,
-    allowReset = false
+    allowRepeat = true
 ){
     paths = paths.map(item=>(typeof item == "string"? application.Engine.Resource.Entity(item) : item));//.sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
 
@@ -32,10 +32,6 @@ command Handler.files(
         print "";
         if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= paths.length) {
             const selectedPath = paths[selectedNumber - 1].Path + (!paths[selectedNumber - 1].IsFile? application.Engine.Resource.DefaultFullName : "");
-            if(allowReset) {
-                //application.Reset();
-                //application.Engine.Execute("./handler");
-            }
             if(allowClear) application.Clear();
             if(alwaysPrint) {
                 print "";
@@ -57,8 +53,8 @@ command Handler.files(
             }
         }
         else break;
-        if(allowClear) printList;
-    } while(true);
+        if(allowClear && allowRepeat) printList;
+    } while(allowRepeat);
 }
 
 command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowReset = false){

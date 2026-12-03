@@ -10,5 +10,5 @@ Handler.folder(
     "Sample",
     false,
     true,
-    true
+    false
 );

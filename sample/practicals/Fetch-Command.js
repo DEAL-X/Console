@@ -4,7 +4,7 @@ async function testFetch() {
     try {
         print(await (await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")).json());
     } catch (error) {
-        Log.error(error.message);
+        Log.error(error);
     }
 }
 

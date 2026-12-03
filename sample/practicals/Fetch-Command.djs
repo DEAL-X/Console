@@ -2,6 +2,8 @@
 // Run from the DEAL Console after its normal startup initialization.
 use deal/web;
 
-fetch https://jsonplaceholder.typicode.com/posts?_limit=5,
+# TestFetch:
+
+Fetch https://jsonplaceholder.typicode.com/posts?_limit=5,
     * then print stay data.json,
-    * otherwise log error reason message;
+    * otherwise log error reason;

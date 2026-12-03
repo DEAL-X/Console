@@ -11,6 +11,7 @@ using Microsoft.ClearScript.JavaScript;
 using Microsoft.ClearScript.V8;
 using MiMFa.Core.Resources;
 using MiMFa.Engine.Core;
+using MiMFa.Engine.DEAL.Console.Promise;
 using MiMFa.Engine.Put;
 
 namespace MiMFa.Engine.DEAL.Console
@@ -20,7 +21,8 @@ namespace MiMFa.Engine.DEAL.Console
         public static int DisplayMode { get; set; } = 9;
         public static bool IsAlive { get; set; } = false;
         public static JavaScript.Engine Engine { get; set; }
-        public static ScriptEngine Interpreter { get; set; }
+        public static V8ScriptEngine Interpreter { get; set; }
+        public static PromiseManager Tasks { get; set; }
         public static Dictionary<string, object> Environment { get; set; }  = new Dictionary<string, object>();
         public static object Add(string key, object value = null) => Environment[key] = value;
         public static bool Remove(string key) => Environment.Remove(key);
@@ -101,6 +103,8 @@ namespace MiMFa.Engine.DEAL.Console
                     "MiMFa DEAL.JS - Engine"
                )
             );
+
+            Tasks = new PromiseManager(Interpreter);
 
             Engine.ExecuteStage = new Stage.Stage((object input, Engine compiler) => Interpreter.Evaluate((string)input));
 
@@ -210,19 +214,33 @@ namespace MiMFa.Engine.DEAL.Console
                 else if (value is IEnumerable<LogEventArgs>)
                     foreach (var item in value as IEnumerable<LogEventArgs>)
                         DisplaySpecial(item);
-                else if (value is Process)
-                    System.Console.WriteLine($"{((Process)value).MainWindowTitle}\t ({((Process)value).ProcessName})\t {((Process)value).Id}\t ({((Process)value).SessionId})");
-                else if (value is IResourceEntry)
-                    System.Console.WriteLine($"{(((IResourceEntry)value).IsFile ? "FILE" : "")}{(((IResourceEntry)value).IsFile && ((IResourceEntry)value).IsFolder ? "|" : "")}{(((IResourceEntry)value).IsFolder ? "FOLDER" : "")}\t {((IResourceEntry)value).FullName}");
-                else if (value is IEnumerable<IResourceEntry>)
+                else if (value is IEnumerable<Process>)
+                {
+                    System.Console.WriteLine(string.Join("\t ", "#", "NAME", "ID", "SESSIONID", "TITLE"));
+                    int i = 0;
                     foreach (var item in value as IEnumerable<IResourceEntry>)
-                        DisplaySpecial(item);
+                        System.Console.WriteLine(string.Join("\t ", ++i, ((Process)item).ProcessName, ((Process)item).Id, ((Process)item).SessionId, ((Process)item).MainWindowTitle));
+                }
+                else if (value is IEnumerable<IResourceEntry>)
+                {
+                    System.Console.WriteLine(string.Join("\t ", "#", "TYPE", "PATH"));
+                    int i = 0;
+                    foreach (var item in value as IEnumerable<IResourceEntry>)
+                        System.Console.WriteLine(string.Join("\t ", ++i, $"{(item.IsFile ? "FILE" : "")}{(item.IsFile && item.IsFolder ? "|" : "")}{(item.IsFolder ? "FOLDER" : "")}", item.Path.Replace(Engine.Resource.CurrentDirectory,"."+Path.DirectorySeparatorChar)));
+                }
                 else if (value is IEnumerable<IEnumerable<string>>)
                     foreach (var item in value as IEnumerable<IEnumerable<string>>)
                         System.Console.WriteLine(string.Join("\t ", item));
                 else if (value is IEnumerable<string>)
                     foreach (var item in value as IEnumerable<string>)
                         System.Console.WriteLine(item);
+                else if (value is IEnumerable<PromiseInfo>)
+                {
+                    System.Console.WriteLine(string.Join("\t ", "#", "NAME", "ID", "PARENT", "STATUS", "SINCE", "UNTIL", "DESCRIPTION"));
+                    int i = 0;
+                    foreach (var item in value as IEnumerable<PromiseInfo>)
+                        System.Console.WriteLine(string.Join("\t ", ++i, item.Name, item.Id, item.ParentId, item.Status, item.CreatedAt, item.SettledAt, item.Error?.Message ?? item.RejectionReason));
+                }
                 else if (value is IEnumerable<IEnumerable<KeyValuePair<string, string>>>)
                 {
                     var ind = 0;
@@ -256,10 +274,10 @@ namespace MiMFa.Engine.DEAL.Console
             if (value is Task) DisplayObject(value);
             else if (
                 value is string ||
-                value is Process ||
-                value is IEnumerable<IResourceEntry> ||
                 value is LogEventArgs ||
                 value is IEnumerable<LogEventArgs> ||
+                value is IEnumerable<IResourceEntry> ||
+                value is IEnumerable<PromiseInfo> ||
                 value is IEnumerable<string> ||
                 value is IEnumerable<IEnumerable<string>>
             ) DisplaySpecial(value);

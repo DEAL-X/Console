@@ -9,6 +9,5 @@ Handler.folder(
     false,
     "File",
     true,
-    true,
-    false
+    true
 );

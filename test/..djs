@@ -24,5 +24,6 @@ Handler.files(
     false,
     "Tests Category",
     false,
-    true
+    true,
+    false
 );
