@@ -161,15 +161,56 @@ namespace MiMFa.Engine.DEAL.Console
         }
         public static object Stay(object value)
         {
-            // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
+            // This synchronous entry point is used after script evaluation, when
+            // V8 is free to process Promise continuations.
+            while (true)
             {
-                task.GetAwaiter().GetResult();
+                if (value is Task task)
+                {
+                    task.GetAwaiter().GetResult();
+                    value = task.GetType().GetProperty("Result")?.GetValue(task);
+                    continue;
+                }
 
-                var result = task.GetType().GetProperty("Result");
-                value = result?.GetValue(task);
+                if (value is ScriptObject promise)
+                {
+                    var info = Tasks?.Find(promise);
+                    if (info != null)
+                    {
+                        value = Tasks.Wait(info);
+                        continue;
+                    }
+                }
+
+                return value;
             }
-            return value;
+        }
+
+        public static async Task<object> StayAsync(object value)
+        {
+            // Use this from JavaScript. Never block the V8 thread while a
+            // JavaScript Promise may need V8 to run its continuation.
+            while (true)
+            {
+                if (value is Task task)
+                {
+                    await task.ConfigureAwait(false);
+                    value = task.GetType().GetProperty("Result")?.GetValue(task);
+                    continue;
+                }
+
+                if (value is ScriptObject promise)
+                {
+                    var info = Tasks?.Find(promise);
+                    if (info != null)
+                    {
+                        value = await Tasks.WaitAsync(info).ConfigureAwait(false);
+                        continue;
+                    }
+                }
+
+                return value;
+            }
         }
 
         public static void Display(object value)
@@ -270,9 +311,8 @@ namespace MiMFa.Engine.DEAL.Console
         }
         public static void DisplayHybrid(object value)
         {
-            // Resolve JavaScript Promises converted to .NET Tasks.
-            if (value is Task) DisplayObject(value);
-            else if (
+            value = Stay(value);
+            if (
                 value is string ||
                 value is LogEventArgs ||
                 value is IEnumerable<LogEventArgs> ||
