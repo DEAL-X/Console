@@ -42,6 +42,42 @@ console.log(page.GetDocumentHtml());
 
 Use `fetchAsync()`, response readers such as `jsonAsync()`/`textAsync()`, and browser methods such as `loadAsync()` when a Promise is needed. Compose them with JavaScript `await` or DEAL's `WILL` structure. The non-`Async` forms are synchronous and block until the operation completes.
 
+## Synchronous and asynchronous APIs
+
+The default browser commands, Fetch call, and buffered response-body readers are synchronous. They return their values directly and block the calling thread until the operation completes. Use the explicitly named asynchronous counterparts when Promise composition is desired:
+
+- Navigation: `loadAsync()` and `goAsync()`.
+- Fetch: `fetchAsync()`.
+- Response bodies: `textAsync()`, `jsonAsync()`, `arrayBufferAsync()`, `blobAsync()`, and `formDataAsync()`.
+- Browser object methods: use their existing `...Async()` counterparts.
+
+DEAL's `WILL` structure composes a Promise returned by an asynchronous operation:
+
+```deal
+Will fetchAsync("https://example.com/data");
+then begin:
+    return data.jsonAsync();
+end;
+then begin:
+    Print(data);
+end;
+otherwise begin:
+    Log.error(reason);
+end;
+```
+
+`WILL` creates a Promise chain; it does not run a synchronous operation on a background thread.
+
+`STAY` is a synchronous wait for supported host work, such as a .NET `Task` or a launched process:
+
+```deal
+const delay = Core.System.Threading.Tasks.Task.Delay(100);
+stay(() => delay);
+Print("The host Task has completed.");
+```
+
+Do not block the V8 execution thread with `STAY` while waiting for a pending JavaScript Promise whose completion requires a JavaScript continuation in that same engine. Let that Promise settle through `WILL`/Promise handlers instead.
+
 ## Compatibility and explicit limitations
 
 This implementation deliberately provides a native JavaScript-facing Fetch shape over .NET `HttpClient`, but it is not a browser networking stack. In particular:
