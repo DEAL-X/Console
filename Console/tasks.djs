@@ -28,7 +28,8 @@ command start() {
 	return Core.System.Diagnostics.Process.Start(...arguments);
 }
 
-// To open an application as a dialog
+// Wait for a Promise/Task or execute a callback and wait for its result.
+// Pass instance methods directly when they are bound; otherwise use method.bind(owner).
 command stay() {
 	if(arguments.length < 1) return application.Tasks.WaitAll();
 	else if("function" === typeof arguments[0]) 
