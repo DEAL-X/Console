@@ -26,35 +26,37 @@ command Handler.files(
     end;
     
     let selectedNumber = null;
-    do{
-        print "";
-        selectedNumber = Number(prompt `Input the ${unit} Number: `);
-        print "";
-        if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= paths.length) {
-            const selectedPath = paths[selectedNumber - 1].Path + (!paths[selectedNumber - 1].IsFile? application.Engine.Resource.DefaultFullName : "");
-            if(allowClear) application.Clear();
-            if(alwaysPrint) {
-                print "";
-                print "------------------------------------------------------";
-                print selectedPath;
-                print "------------------------------------------------------";
-                print "";
-                print application.Engine.Resource.GetFileText(selectedPath);
-                print "";
+    Will begin:
+        do{
+            print "";
+            selectedNumber = Number(prompt `Input the ${unit} Number: `);
+            print "";
+            if (Number.isInteger(selectedNumber) && selectedNumber >= 1 && selectedNumber <= paths.length) {
+                const selectedPath = paths[selectedNumber - 1].Path + (!paths[selectedNumber - 1].IsFile? application.Engine.Resource.DefaultFullName : "");
+                if(allowClear) application.Clear();
+                if(alwaysPrint) {
+                    print "";
+                    print "------------------------------------------------------";
+                    print selectedPath;
+                    print "------------------------------------------------------";
+                    print "";
+                    print application.Engine.Resource.GetFileText(selectedPath);
+                    print "";
+                }
+                if (allowExecute && ((!allowCompile && !allowPrint) || confirm(`Do you want to execute "${paths[selectedNumber - 1].FullName}"`, true)))
+                    print application.Engine.Execute(selectedPath);
+                else if (allowCompile && ((!allowExecute && !allowPrint) || confirm(`Do you want to compile "${paths[selectedNumber - 1].FullName}"`, true)))
+                    print application.Engine.Compile(selectedPath)?.Content;
+                else if(allowPrint) {
+                    print "";
+                    print application.Engine.Resource.GetFileText(selectedPath);
+                    print "";
+                }
             }
-            if (allowExecute && ((!allowCompile && !allowPrint) || confirm(`Do you want to execute "${paths[selectedNumber - 1].FullName}"`, true)))
-                print application.Engine.Execute(selectedPath);
-            else if (allowCompile && ((!allowExecute && !allowPrint) || confirm(`Do you want to compile "${paths[selectedNumber - 1].FullName}"`, true)))
-                print application.Engine.Compile(selectedPath)?.Content;
-            else if(allowPrint) {
-                print "";
-                print application.Engine.Resource.GetFileText(selectedPath);
-                print "";
-            }
-        }
-        else break;
-        if(allowClear && allowRepeat) printList;
-    } while(allowRepeat);
+            else break;
+            if(allowClear && allowRepeat) printList;
+        } while(allowRepeat);
+    End;
 }
 
 command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowReset = false){

@@ -162,7 +162,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static object Stay(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
+            while (value is Task task)
             {
                 task.GetAwaiter().GetResult();
 
@@ -257,14 +257,14 @@ namespace MiMFa.Engine.DEAL.Console
                         System.Console.WriteLine(string.Join(":\t ", item.Key, item.Value));
                 else System.Console.WriteLine(value);
         }
-        public static void DisplayJson(object value, Newtonsoft.Json.Formatting? flags = null)
+        public static void DisplayJson(object value, Newtonsoft.Json.Formatting? flags = null, int maxDepth = 64)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
             value = Stay(value);
             if (value != null && !(value is Undefined) && !(value is VoidResult)) 
                 try
                 {
-                    System.Console.WriteLine(Newtonsoft.Json.JsonConvert.SerializeObject(value, flags ?? Newtonsoft.Json.Formatting.Indented));
+                    System.Console.WriteLine(Newtonsoft.Json.JsonConvert.SerializeObject(value, new Newtonsoft.Json.JsonSerializerSettings(){ Formatting = flags ?? Newtonsoft.Json.Formatting.Indented, MaxDepth = maxDepth }));
                 }
                 catch { DisplayObject(value); }
         }
@@ -281,7 +281,7 @@ namespace MiMFa.Engine.DEAL.Console
                 value is IEnumerable<string> ||
                 value is IEnumerable<IEnumerable<string>>
             ) DisplaySpecial(value);
-            else DisplayJson(value);
+            else DisplayJson(value, maxDepth:4);
         }
 
 
