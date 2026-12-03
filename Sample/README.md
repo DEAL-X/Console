@@ -31,6 +31,21 @@ Each launcher lists the available source files with numbers. Enter a number, the
 12. Functions and callbacks — passing functions as values and composing transformations.
 13. Async functions — promises, async functions, and Promise.all.
 14. Array operations — map, filter, and reduce.
+15. Stay and detached methods — wait for Promises and safely pass instance methods as callbacks.
+
+## Waiting with stay()
+
+The Console `stay()` helper waits for a Promise/Task or invokes a callback and waits for its result. DEAL web compatibility objects bind their instance methods, so examples such as `stay(response.json)` and `stay(response.text)` retain the correct receiver.
+
+For methods on ordinary objects, pass a bound method or a closure:
+
+```javascript
+stay(owner.read.bind(owner));
+// Or:
+stay(() => owner.read());
+```
+
+Run [15-Stay-and-Detached-Methods.djs](tutorials/15-Stay-and-Detached-Methods.djs) for a local regression check that does not require network access.
 
 ## Practical workflows
 
