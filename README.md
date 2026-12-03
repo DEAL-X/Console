@@ -22,11 +22,11 @@ The profile directory is intentionally separate from the user's everyday profile
 ## JavaScript examples
 
 ```javascript
-const response = await fetch("https://example.com/");
+const response = fetch("https://example.com/");
 console.log(response.status, response.ok);
-const html = await response.text();
+const html = response.text();
 
-const posted = await fetch("https://example.com/api", {
+const posted = fetch("https://example.com/api", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "DEAL" })
@@ -34,11 +34,13 @@ const posted = await fetch("https://example.com/api", {
 ```
 
 ```javascript
-const page = await load("https://example.com/");
+const page = load("https://example.com/");
 console.log(page.Title);
-console.log(await page.EvaluateAsync("document.title"));
-console.log(await page.GetDocumentHtmlAsync());
+console.log(page.Evaluate("document.title"));
+console.log(page.GetDocumentHtml());
 ```
+
+Use `fetchAsync()`, response readers such as `jsonAsync()`/`textAsync()`, and browser methods such as `loadAsync()` when a Promise is needed. Compose them with JavaScript `await` or DEAL's `WILL` structure. The non-`Async` forms are synchronous and block until the operation completes.
 
 ## Compatibility and explicit limitations
 
