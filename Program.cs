@@ -162,7 +162,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static object Stay(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task && DisplayMode > 0)
+            while (value is Task task)
             {
                 task.GetAwaiter().GetResult();
 
