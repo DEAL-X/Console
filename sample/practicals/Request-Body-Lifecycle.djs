@@ -7,8 +7,8 @@ use deal/web;
         body: "DEAL"
     });
     const clone = request.clone();
-    const originalText = await request.text();
-    const cloneText = await clone.text();
+    const originalText = request.text();
+    const cloneText = clone.text();
 
     let cloneAfterConsumeRejected = false;
     try {
