@@ -8,7 +8,8 @@ if (value.value !== 42)
     throw new Error("Response.json() did not return the parsed value synchronously.");
 
 const textResponse = new Response("DEAL");
-if (textResponse.text() !== "DEAL")
+const text = textResponse.text();
+if (text !== "DEAL")
     throw new Error("Response.text() did not return the body synchronously.");
 
 const asyncResponse = new Response("DEAL");
@@ -28,7 +29,7 @@ if (!consumedBodyRejected)
 
 application.Display({
     json: value,
-    text: textResponse.text(),
+    text: text,
     asyncReaderReturnsPromise: true,
     consumedBodyRejected: consumedBodyRejected
 });
