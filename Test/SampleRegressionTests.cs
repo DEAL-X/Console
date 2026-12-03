@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using MiMFa.Engine.Put;
 
 namespace MiMFa.Engine.DEAL.Console
@@ -164,6 +165,7 @@ namespace MiMFa.Engine.DEAL.Console
                     Path.Combine(root, "Test", "runtimes", "File-Module-Interop-Smoke-Test.djs"),
                     failures
                 );
+                RunStayPromiseSmokeTest(failures);
             }
             finally
             {
@@ -182,6 +184,41 @@ namespace MiMFa.Engine.DEAL.Console
             foreach (string failure in failures)
                 System.Console.Error.WriteLine("FAIL " + failure);
             return 1;
+        }
+
+        private static void RunStayPromiseSmokeTest(List<string> failures)
+        {
+            bool initialized = false;
+            try
+            {
+                Program.Initial();
+                initialized = true;
+
+                Program.Interpreter.AddHostObject("stayTest", new Func<Task<int>>(async () =>
+                {
+                    await Task.Delay(25).ConfigureAwait(false);
+                    return 42;
+                }));
+
+                object pending = Program.Interpreter.Evaluate(
+                    "(async function () { const value = await stay(stayTest()); if (value !== 42) throw new Error('stay returned an unexpected value.'); return value; })()"
+                );
+                object result = Program.Stay(pending);
+                if (Convert.ToInt32(result) != 42)
+                    failures.Add("stay Promise smoke test returned an unexpected value.");
+            }
+            catch (Exception exception)
+            {
+                failures.Add("stay Promise smoke test [exception]: " + exception);
+            }
+            finally
+            {
+                if (initialized)
+                {
+                    try { Program.Final(); }
+                    catch (Exception exception) { failures.Add("stay Promise smoke test [shutdown]: " + exception.Message); }
+                }
+            }
         }
 
         private static void RunFileModuleInteropSmokeTest(string path, List<string> failures)
