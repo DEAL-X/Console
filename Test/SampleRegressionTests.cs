@@ -32,7 +32,8 @@ namespace MiMFa.Engine.DEAL.Console
             "tutorials/10/10-Conditions-and-Loops.djs",
             "tutorials/11/11-Error-Handling.djs",
             "tutorials/12/12-Functions-and-Callbacks.djs",
-            "tutorials/14/14-Array-Operations.djs"
+            "tutorials/14/14-Array-Operations.djs",
+            "tutorials/15-Stay-and-Detached-Methods.djs"
         };
 
         public static int RunResourceInterop()
