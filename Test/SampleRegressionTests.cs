@@ -201,7 +201,7 @@ namespace MiMFa.Engine.DEAL.Console
                 }));
 
                 object pending = Program.Interpreter.Evaluate(
-                    "(async function () { const value = await stay(stayTest()); if (value !== 42) throw new Error('stay returned an unexpected value.'); return value; })()"
+                    "(async function () { const pending = (async function () { return await stayTest(); })(); const value = await stay(pending); if (value !== 42) throw new Error('stay returned an unexpected value.'); return value; })()"
                 );
                 object result = Program.Stay(pending);
                 if (Convert.ToInt32(result) != 42)
