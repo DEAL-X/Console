@@ -12,7 +12,7 @@ Consider people be [
 
 Consider selected be select name, language from people;
 Consider names be select name from people;
-Consider activePeople be people where active;
+Consider activePeople be people.filter(person => person.active);
 Consider namesStartingWithA be names.filter(name => /^A/i.test(name));
 Consider uniqueNames be people distinct by name;
 Consider uniquePeople be people distinct by name, language;
