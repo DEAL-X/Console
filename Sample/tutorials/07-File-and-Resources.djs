@@ -1,4 +1,6 @@
 // Tutorial 07: create, append, and read a local text file.
+// Learning notes: this lesson writes to a temporary resource so it does not overwrite project files.
+// Follow the path from Temporary.path() to File(), then inspect the read-back value.
 Use deal/core;
 Use deal/data/temporary;
 Use deal/data/file;
