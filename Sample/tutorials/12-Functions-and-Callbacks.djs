@@ -1,4 +1,6 @@
 // Tutorial 12: pass functions as values and compose reusable operations.
+// Learning notes: transform accepts behavior as a callback, so the same function handles different operations.
+// Try passing a different callback without changing transform itself.
 Use deal/core;
 
 function transform(values, operation) {
