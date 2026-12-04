@@ -13,7 +13,8 @@ Consider orders be [
 ];
 
 Consider paidOrders be orders.filter(o => o.paid);
-Consider customers be select "customer" from paidOrders;
+Consider customers be select customer from paidOrders;
+Consider uniqueCustomers be paidOrders distinct by customer;
 Consider adaOrders be paidOrders.filter(o => o.customer === "Ada");
 Consider total be paidOrders.reduce((sum, o) => sum + o.amount, 0);
 
