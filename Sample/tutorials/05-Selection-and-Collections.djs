@@ -1,7 +1,7 @@
 // Tutorial: built-in SELECT, COLLECT, and DISTINCT collection instructions.
 
 Use deal/core;
-Use Console/displays;
+Use console/displays;
 
 Consider people be [
     { name: "Ada", language: "Analytical Engine", active: true },
