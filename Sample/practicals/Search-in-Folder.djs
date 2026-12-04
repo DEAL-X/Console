@@ -5,7 +5,7 @@
 Use deal/core;
 Use deal/data/local;
 Use deal/select;
-Use console;
+Use console/displays;
 {
 	Let dir be prompt "Input the search directory path: ";
 	Consider pat = ".*example.*";
