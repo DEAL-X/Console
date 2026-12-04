@@ -3,7 +3,6 @@
 // Use Sample/practicals/Collection-Processing;
 
 Use deal/core;
-Use deal/select;
 Use console;
 
 Consider orders be [
@@ -14,13 +13,13 @@ Consider orders be [
 ];
 
 Consider paidOrders be orders.filter(o => o.paid);
-Consider customers be select "customer" from paidOrders;
+Consider customers be select customer from paidOrders;
 Consider adaOrders be paidOrders.filter(o => o.customer === "Ada");
 Consider total be paidOrders.reduce((sum, o) => sum + o.amount, 0);
 
 Print {
     paid_count: paidOrders.length,
-    customers: Array.from(new Set(customers)),
+    customers: customers distinct,
     ada_order_count: adaOrders.length,
     paid_total: Number(total.toFixed(2))
 };
