@@ -5,12 +5,12 @@
 Use deal/core;
 Use deal/data/local;
 Use deal/select;
-Use console;
+Use console/displays;
 {
 	Let dir be prompt "Input the search directory path: ";
 	Consider pat = ".*example.*";
 	do {
 		pat be prompt "Input the search word (RegEx pattern is supported): ";
-		Print select any (RegExp(pat) from select "Path" from local folder dir, true);
+		print select any (RegExp(pat) from select Path from local folder dir, true);
 	} while (pat);
 }
