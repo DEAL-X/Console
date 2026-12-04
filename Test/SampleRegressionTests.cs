@@ -15,6 +15,7 @@ namespace MiMFa.Engine.DEAL.Console
             "practicals/Folder.djs",
             "practicals/Research-Catalog-Processing.djs",
             "practicals/Collection-Processing.djs",
+            "practicals/Collection-Query-Paging.djs",
             "practicals/Jsonl-File-Workflow.djs",
             "practicals/Inventory-Report.djs",
             "practicals/Text-Analysis.djs",
@@ -33,7 +34,8 @@ namespace MiMFa.Engine.DEAL.Console
             "tutorials/11/11-Error-Handling.djs",
             "tutorials/12/12-Functions-and-Callbacks.djs",
             "tutorials/14/14-Array-Operations.djs",
-            "tutorials/16-Synchronous-Response-Body.djs"
+            "tutorials/16-Synchronous-Response-Body.djs",
+            "tutorials/17-Collection-Queries.djs"
         };
 
         public static int RunResourceInterop()
