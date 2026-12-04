@@ -21,7 +21,7 @@ Each launcher lists the available source files with numbers. Enter a number, the
 2. Browser and Fetch — synchronous browser and Fetch calls, with explicit asynchronous alternatives.
 3. Commands — command-oriented iteration and formatted output.
 4. Functions and commands — reusable JavaScript functions and DEAL command declarations.
-5. Selection and collections — built-in SELECT projections, COLLECT object construction, and DISTINCT BY property keys.
+5. Selection and collections — built-in SELECT projections (including unquoted property names), COLLECT object construction, and DISTINCT BY property keys.
 6. Async Fetch — explicit `fetchAsync()` and `jsonAsync()` Promise composition.
 7. File and resources — create, append, and read local text files.
 8. Strings and templates — interpolation, matching, and text transformation.
