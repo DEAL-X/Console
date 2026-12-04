@@ -1,4 +1,6 @@
 // Tutorial 02: Browser control and the Fetch-compatible API.
+// Learning notes: browser objects and Fetch are host services, not local arrays.
+// Run only with the Console browser prerequisite configured; compare synchronous calls with Async variants.
 // Browser navigation, Fetch, and buffered response-body readers are synchronous by default.
 
 Use deal/core;
