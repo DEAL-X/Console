@@ -1,4 +1,6 @@
 // Tutorial: await Fetch and consume a JSON response body.
+// Learning notes: await is used here with explicitly asynchronous Fetch and body-reader methods.
+// Inspect response.ok before consuming the body; this example requires network access.
 // Requires network access to the public JSONPlaceholder test API.
 
 Use deal/core;
