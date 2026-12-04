@@ -1,4 +1,6 @@
 // Tutorial 01: Getting started with DEAL.JS.
+// Learning notes: identify the module import, value definitions, loop, and output in order.
+// Try changing the input array first; keep the loop body unchanged to see the effect.
 // DEAL instructions are sentence-like and compile deterministically to JavaScript.
 
 Use deal/core;
