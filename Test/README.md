@@ -25,6 +25,8 @@ The test helper compiles an input from Test/inputs/, writes the result to Test/o
 
 The Console sample compatibility test also executes `Sample/tutorials/16-Synchronous-Response-Body.djs` to verify synchronous `Response.json()`/`text()`, the Promise-returning `textAsync()` counterpart, and consumed-body errors.
 
+It also executes `Sample/tutorials/05-Selection-and-Collections.djs` to cover unquoted `select` field identifiers, `collect` object merging, the optional `select any` helper, and `distinct` first-occurrence behavior.
+
 ## Compiler stress tests
 
 For each stress test, compare generated JavaScript from inputs/ with the corresponding file in expects/. The outputs/ directory contains captured outputs and is intentionally separate from the expected snapshots.
