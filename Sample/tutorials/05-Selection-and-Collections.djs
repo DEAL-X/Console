@@ -13,7 +13,7 @@ Consider people be [
 // Bare field names are compiled as property-name strings.
 // FROM separates the projection list from its source.
 Consider names be select name from people;
-Consider activePeople be people where active;
+Consider activePeople be people where data.active;
 Consider activeFields be select name, language from activePeople;
 Consider namesStartingWithA be select any /^A/i from names;
 
