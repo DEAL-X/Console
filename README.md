@@ -94,7 +94,7 @@ Quoted selectors remain supported for compatibility. Existing `select all`, `sel
 `collect` uses the existing collection algorithm: it merges object arguments, recursively expands arrays, and assigns positional scalar arguments to `COLUMN1`, `COLUMN2`, and so on:
 
 ```deal
-Consider record be collect({ Name: "Ada" }, { Language: "ALGOL" });
+Consider record be collect { Name: "Ada" }, { Language: "ALGOL" };
 ```
 
 `distinct` is an assembler instruction that filters a collection to the first occurrence of each value:
