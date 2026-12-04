@@ -13,7 +13,7 @@ Start DEAL.JS directly using the tutorials [here](https://github.com/DEAL-X/JS/b
 ```deal
 Consider selected be select Path, Name from files;
 Consider uniqueRecords be records distinct by Path, Name;
-Consider metadata be collect({ Category: "files" }, { Count: selected.length });
+Consider summary be collect({ Category: "files" }, { Count: selected.length });
 ```
 
 Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/select` module when you need its additional `select all`, `select any`, or `select one` selector operations.
