@@ -27,6 +27,8 @@ The Console sample compatibility test also executes `Sample/tutorials/16-Synchro
 
 It also executes `Sample/tutorials/05-Selection-and-Collections.djs` and `Sample/practicals/Collection-Processing.djs` to cover built-in SELECT with unquoted property names (including nested SELECT expressions), COLLECT object construction, plain DISTINCT value de-duplication, and DISTINCT BY across all listed properties.
 
+The collection-query regression samples `Sample/tutorials/17-Collection-Queries.djs` and `Sample/practicals/Collection-Query-Paging.djs` execute local scenarios for WHERE filtering, multi-key ORDER BY, LIMIT offset/count paging, and composition with SELECT/COLLECT. They intentionally avoid live article or scraped data.
+
 ## Compiler stress tests
 
 For each stress test, compare generated JavaScript from inputs/ with the corresponding file in expects/. The outputs/ directory contains captured outputs and is intentionally separate from the expected snapshots.
