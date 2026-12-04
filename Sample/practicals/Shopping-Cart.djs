@@ -18,7 +18,7 @@ print myCart read it;
 Variable query be null;
 do {
 	query be (prompt "Search a word in cart to compute the price (leave empty to jump): ")?.toLowerCase();
-	Let results be select "Name", "Price", "Count", "Unit", "Brand", "Desc" from (query? 
+	Let results be select Name, Price, Count, Unit, Brand, Desc from (query? 
 		myCart search (item => 
 			item?.Name?.toLowerCase()?.includes(query)
 			or item?.Desc?.toLowerCase()?.includes(query)
