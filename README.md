@@ -6,6 +6,18 @@ DEAL is a **declarative**, **user-friend**, **deterministic**, **explicit**, **h
 
 Start DEAL.JS directly using the tutorials [here](https://github.com/DEAL-X/JS/blob/main/README.md)...
 
+## Built-in collection instructions
+
+`select`, `collect`, and `distinct` are available as built-in DEAL instructions. Ordinary property selection and collection no longer require `Use deal/select;`:
+
+```deal
+Consider selected be select Path, Name from files;
+Consider uniqueRecords be records distinct by Path, Name;
+Consider metadata be collect { Category: "files" }, { Count: selected.length };
+```
+
+Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/select` module when you need its additional `select all`, `select any`, or `select one` selector operations.
+
 ## Browser prerequisite
 
 Start Chrome or Edge with remote debugging enabled. For example:
