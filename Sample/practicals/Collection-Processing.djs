@@ -3,7 +3,6 @@
 // Use Sample/practicals/Collection-Processing;
 
 Use deal/core;
-Use console/displays;
 
 Consider orders be [
     { id: 1, customer: "Ada", amount: 12.5, paid: true },
@@ -18,7 +17,7 @@ Consider uniqueCustomers be paidOrders distinct by customer;
 Consider adaOrders be paidOrders.filter(o => o.customer === "Ada");
 Consider total be paidOrders.reduce((sum, o) => sum + o.amount, 0);
 
-print {
+console.WriteLine(JSON.stringify({
     paid_count: paidOrders.length,
     customers: customers,
     unique_customers: uniqueCustomers,
