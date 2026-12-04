@@ -3,7 +3,7 @@
 // Use Sample/practicals/Collection-Processing;
 
 Use deal/core;
-Use console;
+Use console/displays;
 
 Consider orders be [
     { id: 1, customer: "Ada", amount: 12.5, paid: true },
