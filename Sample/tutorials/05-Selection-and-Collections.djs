@@ -18,14 +18,14 @@ Consider uniqueNames be people distinct by name;
 Consider uniquePeople be people distinct by name, language;
 Consider uniqueValues be [1, 1, 2, 2, 3] distinct;
 
-Consider metadata be collect { category: "people" }, { count: people.length };
+Consider metadata be collect({ category: "people" }, { count: people.length });
 
 if (selected.length !== 4 || names.length !== 4
     || uniqueNames.length !== 3 || uniquePeople.length !== 4
     || uniqueValues.length !== 3 || metadata.count !== 4)
     throw new Error("Built-in collection instruction regression failed: " + JSON.stringify({ selected, names, uniqueNames, uniquePeople, uniqueValues, metadata }));
 
-Print {
+print {
     selected: selected,
     names: names,
     active_names: select name from activePeople,
