@@ -1,4 +1,6 @@
 // Tutorial 14: map, filter, and reduce a collection.
+// Learning notes: MAP transforms every value, FILTER keeps matching values, and REDUCE computes one total.
+// Inspect each intermediate array before changing the discount or affordability threshold.
 Use deal/core;
 
 Consider prices be [12.5, 8, 19.99, 4.5, 25];
