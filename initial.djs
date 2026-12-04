@@ -2,7 +2,7 @@
 use deal/data;
 use deal/make;
 use deal/select;
-use console;
+use console/displays;
 
 // Initialize browser so browser.Tab is available immediately
 use deal/web;
