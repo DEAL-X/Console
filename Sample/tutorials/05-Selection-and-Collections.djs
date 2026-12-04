@@ -16,8 +16,14 @@ Consider activePeople be people.filter(person => person.active);
 Consider namesStartingWithA be names.filter(name => /^A/i.test(name));
 Consider uniqueNames be people distinct by name;
 Consider uniquePeople be people distinct by name, language;
+Consider uniqueValues be [1, 1, 2, 2, 3] distinct;
 
 Consider metadata be collect { category: "people" }, { count: people.length };
+
+if (selected.length !== 4 || names.length !== 4
+    || uniqueNames.length !== 3 || uniquePeople.length !== 4
+    || uniqueValues.length !== 3 || metadata.count !== 4)
+    throw new Error("Built-in collection instruction regression failed.");
 
 Print {
     selected: selected,
