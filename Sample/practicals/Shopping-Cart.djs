@@ -3,7 +3,7 @@
 
 Use deal/core;
 Use deal/data;
-Use console;
+Use console/displays;
 
 Consider myCart variable be file temporary path "file-1-sample.txt";
 myCart append {Name:"Snakes", Count:2, Price:2, Brand:"Guau"};
