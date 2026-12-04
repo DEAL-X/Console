@@ -80,7 +80,7 @@ Do not block the V8 execution thread with `STAY` while waiting for a pending Jav
 
 ## Built-in collection instructions
 
-`select` and `collect` are recognized by the DEAL tokenizer/assembler. Their shared selector helpers are loaded automatically when either instruction is used; a separate `Use deal/select;` is no longer required.
+`select` and `collect` are built-in DEAL instructions handled by the tokenizer and assembler. Their implementations live in the core runtime and are loaded with `Use deal/core;`; a separate `Use deal/select;` is not required for either instruction. The optional `select all`, `select any`, and `select one` helpers remain in `deal/select` and are loaded automatically when those forms are used.
 
 Use unquoted property names before `from`. The assembler turns bare field identifiers into string selectors, while the final expression remains the source:
 
@@ -91,7 +91,7 @@ Consider records be select Name, Price from products;
 
 Quoted selectors remain supported for compatibility. Existing `select all`, `select any`, and `select one` helpers remain available.
 
-`collect` continues to use the existing collection algorithm: it merges object arguments, recursively expands arrays, and assigns positional scalar arguments to `COLUMN1`, `COLUMN2`, and so on:
+`collect` uses the existing collection algorithm: it merges object arguments, recursively expands arrays, and assigns positional scalar arguments to `COLUMN1`, `COLUMN2`, and so on:
 
 ```deal
 Consider record be collect({ Name: "Ada" }, { Language: "ALGOL" });
