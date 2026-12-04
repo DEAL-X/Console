@@ -11,6 +11,6 @@ Use console/displays;
 	Consider pat = ".*example.*";
 	do {
 		pat be prompt "Input the search word (RegEx pattern is supported): ";
-		Print select any (RegExp(pat) from select Path from local folder dir, true);
+		print select any (RegExp(pat) from select Path from local folder dir, true);
 	} while (pat);
 }
