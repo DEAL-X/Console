@@ -1,4 +1,6 @@
 // Tutorial 11: handle expected failures with try/catch.
+// Learning notes: validation throws a RangeError for invalid values; TRY/CATCH converts it into result data.
+// Compare the accepted numeric strings with the rejected zero and non-numeric input.
 Use deal/core;
 
 function parsePositiveNumber(value) {
