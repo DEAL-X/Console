@@ -25,7 +25,7 @@ namespace MiMFa.Engine.DEAL.Console
             "tutorials/1/01-Getting-Started.djs",
             "tutorials/3/03-Commands.djs",
             "tutorials/4/04-Functions-and-Commands.djs",
-            "tutorials/5/05-Selection-and-Collections.djs",
+            "tutorials/05-Selection-and-Collections.djs",
             "tutorials/5/05-Selection-and-Collections.djs",
             "tutorials/7/07-File-and-Resources.djs",
             "tutorials/8/08-Strings-and-Templates.djs",
