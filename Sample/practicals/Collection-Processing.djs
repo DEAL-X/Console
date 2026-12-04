@@ -3,7 +3,6 @@
 // Use Sample/practicals/Collection-Processing;
 
 Use deal/core;
-Use deal/select;
 Use console;
 
 Consider orders be [
