@@ -4,7 +4,7 @@ DEAL is a **declarative**, **user-friend**, **deterministic**, **explicit**, **h
 * DEAL instructions will parse directly into complex and optimized pure target machine language code to use everywhere.
 * You can write pure target machine language between your instructions freely.
 
-Start DEAL.JS directly using the tutorials [here](https://github.com/DEAL-X/JS/blob/main/README.md)...
+Start with the [Console sample collection](Sample/README.md). It contains a numbered DEAL-first tutorial path, practical workflows, and host-specific run instructions.
 
 ## Built-in collection instructions
 
@@ -17,6 +17,29 @@ Consider summary be collect({ Category: "files" }, { Count: selected.length });
 ```
 
 Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/select` module when you need its additional `select all`, `select any`, or `select one` selector operations.
+
+## Query collections with DEAL
+
+Use `where` to filter, `order by` to sort on one or more keys, and `limit offset, count` to page the result. Clause separators are commas:
+
+```deal
+Use deal/core;
+
+Consider records be [
+    { a: 2, b: 22, c: 230 },
+    { a: 1, b: 23, c: 301 },
+    { a: 1, b: 21, c: 130 },
+    { a: 4, b: 24, c: 140 }
+];
+
+Consider middle be records order by a des, b asc, limit 1, 2;
+Consider matching be records where a is 1 and b > 2, order by b, limit 1;
+Consider largeValues be [7, 5, 1, 3, 6, 5, 9, 1] where > 5;
+```
+
+The `LIMIT` offset is zero-based. For the first query, sorting puts the `a = 4` record first; offset 1 and count 2 therefore return the `a = 2` record followed by the `a = 1, b = 21` record. The scalar `WHERE` example returns `[7, 6, 9]`.
+
+See [Tutorial 17 — Collection Queries](Sample/tutorials/17-Collection-Queries.djs) and [Collection Query Paging](Sample/practicals/Collection-Query-Paging.djs) for annotated, executable examples. The sample dataset is local and illustrative; article and scraped datasets are deliberately excluded until their syntax and data model are aligned.
 
 ## Browser prerequisite
 

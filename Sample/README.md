@@ -1,6 +1,8 @@
 # DEAL.JS sample collection
 
-The sample collection is organized by purpose:
+The Console repository is the home of the runnable DEAL.JS learning samples. The examples below are written for this host and its current modules; they are not copied into the standalone compiler repository.
+
+The sample collection is organized as a learning path and by purpose:
 
 - tutorials/ — a progressive, numbered path from language basics to browser, file, asynchronous, and collection operations.
 - practicals/ — self-contained workflows built from realistic in-memory data and local files.
@@ -33,6 +35,9 @@ Each launcher lists the available source files with numbers. Enter a number, the
 14. Array operations — map, filter, and reduce.
 15. WILL and STAY — Promise composition and waiting for host Tasks.
 16. Synchronous Response bodies — direct body readers, asynchronous counterparts, and body-consumption checks.
+17. Collection queries — native `where`, multi-key `order by`, and `limit offset, count` syntax with executable assertions.
+
+Start with lessons 1–5 for the language foundations and built-in data shaping. Continue through browser, files, strings, objects, control flow, errors, functions, and async lessons. Lesson 17 introduces declarative collection querying after you understand records and arrays.
 
 ## Practical workflows
 
@@ -41,6 +46,7 @@ Each launcher lists the available source files with numbers. Enter a number, the
 - Folder — inspect the included fixture directory and select matching paths.
 - Research-Catalog-Processing — normalize, validate, deduplicate, and persist accepted/rejected records without live acquisition.
 - Collection-Processing — filter, project unquoted property names, remove duplicate records by key, and aggregate structured records.
+- Collection-Query-Paging — combine native filtering, multi-key ordering, paging, projection, and aggregation using local example data.
 - Jsonl-File-Workflow — round-trip JavaScript records through the File.fields property.
 - Web-Scraping-1 — reuse one browser tab to collect page titles and heading markup.
 - Web-Scraping-2 — collect a bounded number of search-result pages and persist unique records.
@@ -58,4 +64,4 @@ Each launcher lists the available source files with numbers. Enter a number, the
 - Run samples from the Console application's working directory so deal/, Console/, and Sample/ paths resolve.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
 - File examples use the shared File and Local modules; their implementation calls application.Engine.Resource directly, and ordinary JavaScript values are passed to the targeted resource overloads without a separate conversion wrapper.
-- The automated sample compatibility workflow compiles every .djs sample and executes the deterministic local scenarios. Browser and external-network scenarios are compile-checked only.
+- The automated sample compatibility workflow compiles every .djs sample and executes the deterministic local scenarios, including the collection-query lesson and practical. Browser and external-network scenarios are compile-checked only. The collection-query examples use in-memory records; article/scraped datasets are intentionally not used in this learning path.

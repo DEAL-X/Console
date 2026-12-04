@@ -1,4 +1,6 @@
 // Regression sample: buffered Response body readers return values synchronously.
+// Learning notes: non-Async response body readers return values directly; Async variants return Promises.
+// A response body is single-use, so the final assertion deliberately reads the same body twice.
 Use deal/core;
 Use deal/web;
 

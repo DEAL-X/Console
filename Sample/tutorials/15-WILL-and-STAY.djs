@@ -1,4 +1,6 @@
 // Tutorial 15: compose asynchronous Fetch work with WILL and wait for host Tasks with STAY.
+// Learning notes: WILL handles JavaScript Promise continuations; STAY waits for supported host Tasks.
+// They solve different scheduling problems—do not use STAY to block a pending JS Promise.
 Use deal/core;
 Use deal/web;
 Use console;

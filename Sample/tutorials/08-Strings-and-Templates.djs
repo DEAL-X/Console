@@ -1,4 +1,6 @@
 // Tutorial 08: work with strings, templates, and regular expressions.
+// Learning notes: template interpolation builds a string; match() and regular expressions inspect it.
+// Change the name and observe the message, uppercase value, and word count together.
 Use deal/core;
 
 Consider firstName be "Ada";

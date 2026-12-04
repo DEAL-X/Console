@@ -1,4 +1,8 @@
 // Tutorial: define reusable JavaScript functions and DEAL commands.
+// Learning notes: calculateTotal is ordinary JavaScript; describeCart is a DEAL command.
+// This mixed style is intentional: DEAL and JavaScript interoperate in one source file.
+// Learning notes: calculateTotal is ordinary JavaScript; describeCart is a DEAL command.
+// This mixed style is intentional: DEAL and JavaScript interoperate in one source file.
 
 Use deal/core;
 Use console;
