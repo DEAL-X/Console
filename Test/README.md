@@ -25,7 +25,7 @@ The test helper compiles an input from Test/inputs/, writes the result to Test/o
 
 The Console sample compatibility test also executes `Sample/tutorials/16-Synchronous-Response-Body.djs` to verify synchronous `Response.json()`/`text()`, the Promise-returning `textAsync()` counterpart, and consumed-body errors.
 
-It also executes `Sample/tutorials/05-Selection-and-Collections.djs` and `Sample/practicals/Collection-Processing.djs` to cover built-in SELECT with unquoted property names (including nested SELECT expressions), COLLECT object construction, plain DISTINCT, and DISTINCT BY across multiple properties.
+It also executes `Sample/tutorials/05-Selection-and-Collections.djs` and `Sample/practicals/Collection-Processing.djs` to cover built-in SELECT with unquoted property names (including nested SELECT expressions), COLLECT object construction, plain DISTINCT value de-duplication, and DISTINCT BY across all listed properties.
 
 ## Compiler stress tests
 
