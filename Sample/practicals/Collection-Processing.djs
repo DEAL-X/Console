@@ -18,7 +18,7 @@ Consider uniqueCustomers be paidOrders distinct by customer;
 Consider adaOrders be paidOrders.filter(o => o.customer === "Ada");
 Consider total be paidOrders.reduce((sum, o) => sum + o.amount, 0);
 
-Print {
+print {
     paid_count: paidOrders.length,
     customers: customers,
     unique_customers: uniqueCustomers,
