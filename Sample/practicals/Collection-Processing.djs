@@ -13,10 +13,10 @@ Consider orders be [
     { id: 4, customer: "Edsger", amount: 20, paid: true }
 ];
 
-Consider paidOrders be orders.filter(order => order.paid);
+Consider paidOrders be orders.filter(o => o.paid);
 Consider customers be select "customer" from paidOrders;
-Consider adaOrders be paidOrders.filter(order => order.customer === "Ada");
-Consider total be paidOrders.reduce((sum, order) => sum + order.amount, 0);
+Consider adaOrders be paidOrders.filter(o => o.customer === "Ada");
+Consider total be paidOrders.reduce((sum, o) => sum + o.amount, 0);
 
 Print {
     paid_count: paidOrders.length,
