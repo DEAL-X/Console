@@ -1,7 +1,7 @@
 // Tutorial: built-in SELECT, COLLECT, and DISTINCT collection instructions.
 
 Use deal/core;
-Use console/displays;
+Use Console/displays;
 
 Consider people be [
     { name: "Ada", language: "Analytical Engine", active: true },
@@ -23,7 +23,7 @@ Consider metadata be collect { category: "people" }, { count: people.length };
 if (selected.length !== 4 || names.length !== 4
     || uniqueNames.length !== 3 || uniquePeople.length !== 4
     || uniqueValues.length !== 3 || metadata.count !== 4)
-    throw new Error("Built-in collection instruction regression failed.");
+    throw new Error("Built-in collection instruction regression failed: " + JSON.stringify({ selected, names, uniqueNames, uniquePeople, uniqueValues, metadata }));
 
 Print {
     selected: selected,
