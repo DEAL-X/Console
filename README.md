@@ -78,6 +78,33 @@ Print("The host Task has completed.");
 
 Do not block the V8 execution thread with `STAY` while waiting for a pending JavaScript Promise whose completion requires a JavaScript continuation in that same engine. Let that Promise settle through `WILL`/Promise handlers instead.
 
+## Built-in collection instructions
+
+`select` and `collect` are recognized by the DEAL tokenizer/assembler. Their shared selector helpers are loaded automatically when either instruction is used; a separate `Use deal/select;` is no longer required.
+
+Use unquoted property names before `from`. The assembler turns bare field identifiers into string selectors, while the final expression remains the source:
+
+```deal
+Consider names be select Name from local folder path;
+Consider records be select Name, Price from products;
+```
+
+Quoted selectors remain supported for compatibility. Existing `select all`, `select any`, and `select one` helpers remain available.
+
+`collect` continues to use the existing collection algorithm: it merges object arguments, recursively expands arrays, and assigns positional scalar arguments to `COLUMN1`, `COLUMN2`, and so on:
+
+```deal
+Consider record be collect({ Name: "Ada" }, { Language: "ALGOL" });
+```
+
+`distinct` is an assembler instruction that filters a collection to the first occurrence of each value:
+
+```deal
+Consider uniqueNames be names distinct;
+```
+
+For primitive values this uses JavaScript `indexOf` equality; object values are distinct by reference identity.
+
 ## Compatibility and explicit limitations
 
 This implementation deliberately provides a native JavaScript-facing Fetch shape over .NET `HttpClient`, but it is not a browser networking stack. In particular:
