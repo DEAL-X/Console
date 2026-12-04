@@ -23,4 +23,4 @@ console.WriteLine(JSON.stringify({
     unique_customers: uniqueCustomers,
     ada_order_count: adaOrders.length,
     paid_total: Number(total.toFixed(2))
-};
+}));
