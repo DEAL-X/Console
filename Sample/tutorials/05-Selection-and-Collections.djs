@@ -21,10 +21,7 @@ Consider namesStartingWithA be select any /^A/i from names;
 Consider uniqueNames be names distinct;
 
 // COLLECT retains the existing value/object merge behavior.
-Consider collected be collect(
-    { first: names[0] },
-    { second: names[1] }
-);
+Consider collected be collect { first: names[0] }, { second: names[1] };
 
 if (names.length !== 4 || names[0] !== "Ada")
     throw new Error("SELECT did not project the requested field.");
