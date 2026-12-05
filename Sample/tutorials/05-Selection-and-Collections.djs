@@ -1,5 +1,6 @@
 // Tutorial: built-in SELECT, COLLECT, and DISTINCT collection instructions.
 // SELECT and COLLECT are compiler Start instructions, not imported function commands.
+// This tutorial intentionally omits Use deal/select; that module is only for optional selectors.
 // SELECT projects properties, COLLECT merges object fields, and DISTINCT removes duplicates.
 // Compare DISTINCT BY name with DISTINCT BY name, language to see how the key changes.
 
