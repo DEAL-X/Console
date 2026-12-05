@@ -37,7 +37,10 @@ Consider report be collect(
 );
 
 if (availableElectronics.length !== 1 || productCards.length !== 1)
-    throw new Error("Inventory query returned an unexpected number of products.");
+    throw new Error("Inventory query returned unexpected counts: " + JSON.stringify({
+        availableElectronics: availableElectronics,
+        productCards: productCards
+    }));
 
 console.WriteLine(JSON.stringify(report, null, 2));
 
