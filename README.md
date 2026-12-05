@@ -8,7 +8,7 @@ Start with the [Console sample collection](Sample/README.md). It contains a numb
 
 ## Built-in collection instructions
 
-`select`, `collect`, and `distinct` are available as built-in DEAL instructions. Ordinary property selection and collection no longer require `Use deal/select;`:
+`select` and `collect` are built-in DEAL **Start instructions**, following the same token/parse/assemble route as other start instructions; they are not registered as function keywords. `distinct` remains a collection suffix instruction. Ordinary property selection and collection no longer require `Use deal/select;`:
 
 ```deal
 Consider selected be select Path, Name from files;
