@@ -8,6 +8,7 @@ namespace MiMFa.Engine.DEAL.Console
 {
     public static class SampleRegressionTests
     {
+        // The collection tutorial executes without importing deal/select; the module is reserved for optional selector commands.
         private static readonly HashSet<string> ExecutableSamples = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "practicals/Compare.djs",
