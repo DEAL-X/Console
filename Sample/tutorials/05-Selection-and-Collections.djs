@@ -25,18 +25,19 @@ Consider uniqueValues be [1, 1, 2, 2, 3] distinct;
 
 Consider summary be collect({ category: "people" }, { count: people.length });
 
-if (selected.length !== 5 || names.length !== 5 || activeNames.length !== 3
-    || uniqueNames.length !== 3 || uniquePeople.length !== 4
-    || uniquePeople[2].active !== false
-    || uniqueValues.length !== 3 || typeof summary === "undefined"
-    || summary.category !== "people" || summary.count !== 5)
+if  
+    * selected.length !== 5 or names.length !== 5 or activeNames.length !== 3
+    * or uniqueNames.length !== 3 or uniquePeople.length !== 4
+    * or uniquePeople[2].active !== false
+    * or uniqueValues.length !== 3 or typeof summary === "undefined"
+    * or summary.category !== "people" or summary.count !== 5,
     throw new Error("Built-in collection instruction regression failed: " + JSON.stringify({
         selected, names, uniqueNames, uniquePeople, uniqueValues,
         summaryType: typeof summary,
-        collectType: typeof DEAL_Collect
+        collectType: typeof Select.collect
     }));
 
-console.WriteLine(JSON.stringify({
+Print {
     selected: selected,
     names: names,
     active_names: activeNames,
@@ -44,4 +45,4 @@ console.WriteLine(JSON.stringify({
     unique_names: uniqueNames,
     unique_people: uniquePeople,
     metadata: summary
-}));
+};

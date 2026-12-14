@@ -47,7 +47,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Research-Catalog-Processing — normalize, validate, deduplicate, and persist accepted/rejected records without live acquisition.
 - Collection-Processing — filter, project unquoted property names, remove duplicate records by key, and aggregate structured records.
 - Collection-Query-Paging — combine native filtering, multi-key ordering, paging, projection, and aggregation using local example data.
-- Jsonl-File-Workflow — round-trip JavaScript records through the File.fields property.
+- Jsonl-File-Workflow — round-trip JavaScript records through the File.records property.
 - Web-Scraping-1 — reuse one browser tab to collect page titles and heading markup.
 - Web-Scraping-2 — collect a bounded number of search-result pages and persist unique records.
 - Website-Collecting — fetch JSON from multiple endpoints.

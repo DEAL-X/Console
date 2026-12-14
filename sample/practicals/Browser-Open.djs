@@ -1,8 +1,7 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
 use deal/web;
-
-(async function () {
-    const tab = browser.Open("example.com");
+{
+    const tab = browser.Open("www.example.com");
     const title = tab.Window.Document.Title;
     const url = tab.Window.Location.Href;
 
@@ -11,5 +10,5 @@ use deal/web;
     if (typeof url !== "string" || !url.includes("example.com"))
         throw new Error("The location href property did not return a synchronous URL.");
 
-    return { url: tab.Url, title: title, tabId: tab.Id };
-})();
+    Print { url: tab.Url, title: title, tabId: tab.Id };
+}

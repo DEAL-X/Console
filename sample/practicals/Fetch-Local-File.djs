@@ -2,9 +2,9 @@
 use deal/web;
 use console/snippet;
 
-(async function () {
+{
     let path = temporary path "test.html";
-    local write (path, "<html><head><title>Test</title></head><body>Test HTML File</body></html>");
+    local write (path, "<html><head><title>TestHTML File</title></head><body>DEAL local path test</body></html>");
     const response = fetch(path);
     if (!response.ok)
         throw new Error("Local file fetch failed: " + response.status);
@@ -13,5 +13,5 @@ use console/snippet;
     if (!html.includes("DEAL local path test"))
         throw new Error("The local file contents were not returned.");
 
-    return { url: response.url, status: response.status, length: html.length };
-})();
+    Print { url: response.url, status: response.status, length: html.length };
+}

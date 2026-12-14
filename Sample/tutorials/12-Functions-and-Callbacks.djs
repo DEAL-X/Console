@@ -3,20 +3,20 @@
 // Try passing a different callback without changing transform itself.
 Use deal/core;
 
-function transform(values, operation) {
-    return values.map(operation);
+function transform(vals, operation) {
+    return vals.map(operation);
 }
 
-function clamp(value, minimum, maximum) {
-    return Math.min(maximum, Math.max(minimum, value));
+function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
 }
 
-Consider values be [-4, 2, 7, 15];
-Consider normalized be transform(values, value => clamp(value, 0, 10));
-Consider labels be transform(normalized, value => value + " points");
+Consider vals be [-4, 2, 7, 15];
+Consider normalized be transform(vals, val => clamp(val, 0, 10));
+Consider labels be transform(normalized, val => val + " points");
 
 application.Display({
-    original: values,
+    original: vals,
     normalized: normalized,
     labels: labels
 });

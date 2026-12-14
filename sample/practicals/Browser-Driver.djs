@@ -2,8 +2,7 @@
 // Run once with ChromeDriver, EdgeDriver, and FirefoxDriver selected by the .NET host.
 // Requires no external website; data: URLs keep the test self-contained.
 use deal/web;
-
-(function() {
+{
     if (!browser)
         throw new Error("A configured DEAL browser provider is required.");
 
@@ -36,11 +35,11 @@ use deal/web;
     if (!current)
         throw new Error(driverName + " did not resolve a current tab after closing the active tab.");
 
-    return {
+    Print {
         driver: driverName,
         initialTabId: initialTab ? initialTab.Id : null,
         closedTabId: opened.Id,
         currentTabId: current.Id,
         tabCountAfterClose: browser.Tabs.Count
     };
-})();
+}

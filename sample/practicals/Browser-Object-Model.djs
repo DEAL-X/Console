@@ -4,7 +4,7 @@
 // File picker checks require browser support, a secure context, and user activation.
 use deal/web;
 
-(async function{
+{
     const anchor = browser.Open("about:blank");
     const opened = browser.Open("https://example.com/");
 
@@ -21,8 +21,8 @@ use deal/web;
         throw new Error("document.title did not return a synchronous string.");
     if (typeof href !== "string" || !href.includes("example.com"))
         throw new Error("location.href did not return a synchronous string.");
-    if (typeof width !== "number")
-        throw new Error("window.innerWidth did not return a number.");
+    if (typeof width !== "bigint")
+        throw new Error(width+" window.innerWidth did not return a number.");
     if (typeof online !== "boolean")
         throw new Error("navigator.onLine did not return a boolean.");
 
@@ -47,7 +47,7 @@ use deal/web;
     // load() replaces the document; navigate() adds a history entry.
     browser.Tab.Load("https://example.com/");
     browser.Tab.Navigate("https://example.org/");
-    browser.Tab.Back();
+    browser.Tab.GoBack();
 
     // Closing the current tab should make the newly selected tab current.
     browser.Tab.Close();
@@ -59,7 +59,7 @@ use deal/web;
         throw new Error("Browser runtime version information was not returned.");
 
     browser.Close();
-    return {
+    Print {
         passed: true,
         title: title,
         href: href,
@@ -68,10 +68,10 @@ use deal/web;
         tabCountBeforeClose: tabs.Count || tabs.length,
         browserVersion: version.ToString()
     };
-})();
 
-// Optional manual checks. These invoke Chromium's native file pickers.
-// const selected = browser.Tab.Open(JSON.stringify({ multiple: true }));
-// const fileInfo = selected[0].GetFile();
-// const saveHandle = browser.Tab.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
-// saveHandle.WriteText("Created through the native File System Access API.");
+    // Optional manual checks. These invoke Chromium's native file pickers.
+    // const selected = browser.Tab.Open(JSON.stringify({ multiple: true }));
+    // const fileInfo = selected[0].GetFile();
+    // const saveHandle = browser.Tab.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
+    // saveHandle.WriteText("Created through the native File System Access API.");
+}

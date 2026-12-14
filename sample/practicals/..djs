@@ -8,7 +8,7 @@ Handler.folder(
     true,
     true,
     "Sample",
-    false,
+    true,
     true,
     false
 );

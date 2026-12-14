@@ -3,8 +3,7 @@
 use deal/web;
 use deal/data/local;
 use console/snippet;
-
-(async function () {
+{
     let path = temporary path "test.html";
     local write(path, "<html><head><title>Test</title></head><body>Test HTML File</body></html>");
 
@@ -14,5 +13,5 @@ use console/snippet;
     if (title !== "Test")
         throw new Error("The selected browser did not load the local file. Expected 'Test', got: " + title);
 
-    return { url: browser.Tab.Url, title: title };
-})();
+    Print { url: browser.Tab.Url, title: title };
+}

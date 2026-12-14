@@ -1,7 +1,8 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
+use deal/core;
 use deal/web;
 
-(async function () {
+(async function() {
     const controller = new AbortController();
     const pending = fetchAsync("https://example.com/", {
         signal: controller.signal,

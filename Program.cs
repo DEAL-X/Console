@@ -38,18 +38,6 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.OutputEncoding =
             System.Console.InputEncoding = System.Text.Encoding.UTF8;
 
-            if (args.Any(arg => string.Equals(arg, "--test-resource-interop", StringComparison.OrdinalIgnoreCase)))
-            {
-                System.Environment.ExitCode = SampleRegressionTests.RunResourceInterop();
-                return;
-            }
-
-            if (args.Any(arg => string.Equals(arg, "--test-samples", StringComparison.OrdinalIgnoreCase)))
-            {
-                System.Environment.ExitCode = SampleRegressionTests.Run();
-                return;
-            }
-
             Initial();
             if (args.Length > 0)
                 foreach (var arg in args)
@@ -284,6 +272,10 @@ namespace MiMFa.Engine.DEAL.Console
             else DisplayJson(value, maxDepth:4);
         }
 
+        public static void RunTests(bool resourceInterop = false)
+        {
+            System.Environment.ExitCode = resourceInterop ? SampleRegressionTests.RunResourceInterop() : SampleRegressionTests.Run();
+        }
 
         private static void Logging(Engine engine, Core.LogEventArgs e)
         {

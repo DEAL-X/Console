@@ -13,5 +13,5 @@ Handler.files([
     "Course",
     false,
     true,
-    true
+    false
 );

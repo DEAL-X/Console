@@ -91,13 +91,13 @@ DEAL's `WILL` structure composes a Promise returned by an asynchronous operation
 ```deal
 Will fetchAsync("https://example.com/data");
 then begin:
-    return data.jsonAsync();
+    return argument jsonAsync();
 end;
 then begin:
-    Print(data);
+    Print argument;
 end;
 otherwise begin:
-    Log.error(reason);
+    Log.error argument;
 end;
 ```
 

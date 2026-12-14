@@ -8,16 +8,16 @@ Use console;
 // WILL chains the Promise returned by fetchAsync() and then jsonAsync().
 Will fetchAsync("https://jsonplaceholder.typicode.com/posts?_limit=1");
 then begin:
-    return data.jsonAsync();
+    return argument jsonAsync();
 end;
 then begin:
-    Print(data[0].title);
+    Print argument[0].title;
 end;
 otherwise begin:
-    Log.error(reason);
+    Log error its;
 end;
 anyway begin:
-    Print("The Fetch Promise chain has settled.");
+    Print "The Fetch Promise chain has settled.";
 end;
 
 // STAY can synchronously wait for a host .NET Task.

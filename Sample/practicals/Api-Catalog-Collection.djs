@@ -6,13 +6,14 @@
 Use deal/core;
 Use deal/web;
 Use deal/data/file;
+Use deal/data/log;
 Use console;
 
-fetch https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
-    if !data.ok, return log error reason or ("Catalog request failed with HTTP " + data.status);
+fetchAsync https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
+    if !argument.ok, return log error (last argument) or ("Catalog request failed with HTTP " + data.status);
 
-    data.json(), then begin:
-        const catalog be data.map(post => ({
+    argument jsonAsync(), then begin:
+        const catalog be argument map(post => ({
             id: post.id,
             title: String(post.title || "").trim(),
             summary: String(post.body || "").replace(/\s+/g, " ").trim()
@@ -22,10 +23,10 @@ fetch https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
         output fields be catalog;
 
         Print {
-            received: data.length,
+            received: argument length,
             saved: output.count,
             first: catalog[0] || null
         };
     end;
 end;
-Otherwise log error reason;
+Otherwise log error argument;

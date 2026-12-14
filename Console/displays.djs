@@ -1,7 +1,7 @@
 ﻿use deal/core;
 
-// To convert then write an object
-command print(object = null) => application.Display(object);
+// To convert then write an obj
+command print(obj = null) => application.Display(obj);
 
 // To write a message
 command write(message = null) => console.Write(message??"");
