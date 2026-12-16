@@ -4,7 +4,7 @@
 
 Use deal/core;
 Use deal/data;
-Use deal/select;
+Use deal/query;
 Use console;
 
 {

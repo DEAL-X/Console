@@ -1,9 +1,9 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
 use deal/web;
 {
-    const tab = browser.Open("www.example.com");
-    const title = tab.Window.Document.Title;
-    const url = tab.Window.Location.Href;
+    const tab = browser.open("www.example.com");
+    const title = tab.window.document.title;
+    const url = tab.window.location.href;
 
     if (typeof title !== "string" || !title)
         throw new Error("The document title property did not return a synchronous string.");

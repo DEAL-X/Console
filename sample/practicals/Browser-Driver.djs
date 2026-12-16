@@ -6,29 +6,29 @@ use deal/web;
     if (!browser)
         throw new Error("A configured DEAL browser provider is required.");
 
-    const driverName = String(browser.Driver.Name);
-    const initialTab = browser.Tab;
-    const opened = browser.Open("data:text/html,%3Ctitle%3EDEAL%20driver%20smoke%3C/title%3E%3Ch1%3Edriver%20smoke%3C/h1%3E");
+    const driverName be String(browser driver name);
+    const initialTab be browser tab;
+    const opened = browser open "data:text/html,%3Ctitle%3EDEAL%20driver%20smoke%3C/title%3E%3Ch1%3Edriver%20smoke%3C/h1%3E";
 
     if (!opened)
         throw new Error(driverName + " did not open a new tab.");
     if (String(opened.Title) !== "DEAL driver smoke")
         throw new Error(driverName + " did not expose the new page title.");
 
-    opened.Navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
-    if (String(opened.Title) !== "DEAL driver navigated")
+    opened navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
+    if (String(opened title) !== "DEAL driver navigated")
         throw new Error(driverName + " did not navigate the page.");
 
     const tabs = browser.Tabs;
-    if (!tabs || typeof tabs.Count !== "number" || tabs.Count < 1)
+    if (not tabs or typeof tabs.count !== "number" or tabs.Count < 1)
         throw new Error(driverName + " did not return the browser tab collection.");
 
-    if (!browser.Activate(opened))
+    if (!browser activate(opened))
         throw new Error(driverName + " could not activate the test tab.");
-    if (!browser.Tab || browser.Tab.Id !== opened.Id)
+    if (!browser.tab or browser.tab.id is not equals opened.id)
         throw new Error(driverName + " did not update the current-tab reference after activation.");
 
-    if (!opened.Close())
+    if (!opened.close())
         throw new Error(driverName + " could not close the test tab.");
 
     const current = browser.Tab;
@@ -37,9 +37,9 @@ use deal/web;
 
     Print {
         driver: driverName,
-        initialTabId: initialTab ? initialTab.Id : null,
-        closedTabId: opened.Id,
-        currentTabId: current.Id,
-        tabCountAfterClose: browser.Tabs.Count
+        initialTabId: initialTab ? initialTab id : null,
+        closedTabId: opened id,
+        currentTabId: current id,
+        tabCountAfterClose: browser tabs count
     };
 }

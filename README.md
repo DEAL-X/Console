@@ -8,7 +8,7 @@ Start with the [Console sample collection](Sample/README.md). It contains a numb
 
 ## Built-in collection instructions
 
-`select` and `collect` are built-in DEAL **Start instructions**, following the same token/parse/assemble route as other start instructions; they are not registered as function keywords. `distinct` remains a collection suffix instruction. Ordinary property selection and collection no longer require `Use deal/select;`:
+`select` and `collect` are built-in DEAL **Start instructions**, following the same token/parse/assemble route as other start instructions; they are not registered as function keywords. `distinct` remains a collection suffix instruction. Ordinary property selection and collection no longer require `Use deal/query;`:
 
 ```deal
 Consider selected be select Path, Name from files;
@@ -16,7 +16,7 @@ Consider uniqueRecords be records distinct by Path, Name;
 Consider summary be collect({ Category: "files" }, { Count: selected.length });
 ```
 
-Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/select` module when you need its additional `select all`, `select any`, or `select one` selector operations.
+Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/query` module when you need its additional `select all`, `select any`, or `select one` selector operations.
 
 ## Query collections with DEAL
 

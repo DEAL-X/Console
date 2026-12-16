@@ -4,14 +4,14 @@ use deal/web;
 use deal/data/local;
 use console/snippet;
 {
-    let path = temporary path "test.html";
+    let path be temporary path "test.html";
     local write(path, "<html><head><title>Test</title></head><body>Test HTML File</body></html>");
 
-    browser.Load(path);
-    const title = browser.Tab.Window.Document.Title;
+    load (path);
+    const title be document title;
 
     if (title !== "Test")
         throw new Error("The selected browser did not load the local file. Expected 'Test', got: " + title);
 
-    Print { url: browser.Tab.Url, title: title };
+    Print { url: tab url, title: title };
 }

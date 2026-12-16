@@ -5,38 +5,38 @@
 use deal/web;
 
 {
-    const anchor = browser.Open("about:blank");
-    const opened = browser.Open("https://example.com/");
+    const anchor = browser open("about:blank");
+    const opened = browser open("https://example.com/");
 
-    if (!opened || !opened.Id)
+    if (!opened || !opened.id)
         throw new Error("browser.open() did not return a BrowserTab.");
 
     // Browser properties return native values synchronously.
-    const title = opened.Window.Document.Title;
-    const href = opened.Window.Location.Href;
-    const width = opened.Window.InnerWidth;
-    const online = opened.Window.Navigator.Online;
+    const title = opened.window.document.title;
+    const href = opened.window.location.href;
+    const width = opened.window.innerWidth;
+    const online = opened.window.navigator.online;
 
-    if (typeof title !== "string" || !title.toLowerCase().includes("example"))
+    if (typeof title !== "string" or !title.toLowerCase().includes("example"))
         throw new Error("document.title did not return a synchronous string.");
-    if (typeof href !== "string" || !href.includes("example.com"))
+    if (typeof href !== "string" or !href.includes("example.com"))
         throw new Error("location.href did not return a synchronous string.");
     if (typeof width !== "bigint")
-        throw new Error(width+" window.innerWidth did not return a number.");
+        throw new Error("window.innerWidth did not return a number.");
     if (typeof online !== "boolean")
         throw new Error("navigator.onLine did not return a boolean.");
 
     // Explicit Async methods remain awaitable; browser convenience methods are synchronous.
-    opened.Window.Storage.Local.SetItem("deal.browser.smoke", "ok");
-    const stored = opened.Window.Storage.Local.GetItem("deal.browser.smoke");
+    opened.window.storage.local.setItem("deal.browser.smoke", "ok");
+    const stored = opened.window.storage.local.getItem("deal.browser.smoke");
     if (stored !== "ok")
         throw new Error("The localStorage proxy did not round-trip a value.");
 
-    const tabs = browser.Tabs;
+    const tabs = browser.tabs;
     if (!Array.isArray(tabs) && typeof tabs.Count !== "number")
         throw new Error("browser.tabs did not return a synchronous collection.");
 
-    const fetched = browser.Tabs.Get(opened.Id);
+    const fetched = browser.tabs.get(opened.id);
     if (fetched.Id !== opened.Id)
         throw new Error("browser.tabs.get() returned the wrong tab.");
 
@@ -45,27 +45,27 @@ use deal/web;
         throw new Error("browser.tab did not follow browser.activate().");
 
     // load() replaces the document; navigate() adds a history entry.
-    browser.Tab.Load("https://example.com/");
-    browser.Tab.Navigate("https://example.org/");
-    browser.Tab.GoBack();
+    browser.tab.load("https://example.com/");
+    browser.tab.navigate("https://example.org/");
+    browser.tab.goback();
 
     // Closing the current tab should make the newly selected tab current.
-    browser.Tab.Close();
-    if (!browser.Tab || browser.Tab.Id !== anchor.Id)
+    browser.tab.close();
+    if (!browser.tab || browser.tab.id !== anchor.id)
         throw new Error("browser.tab did not refer to the tab selected after closing the current tab.");
 
-    const version = browser.Runtime.GetVersion();
+    const version = browser.runtime.getVersion();
     if (!version)
         throw new Error("Browser runtime version information was not returned.");
 
-    browser.Close();
+    browser.close();
     Print {
         passed: true,
         title: title,
         href: href,
         width: width,
         online: online,
-        tabCountBeforeClose: tabs.Count || tabs.length,
+        tabCountBeforeClose: tabs.Count or tabs.length,
         browserVersion: version.ToString()
     };
 

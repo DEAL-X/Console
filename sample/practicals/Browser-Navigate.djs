@@ -2,11 +2,11 @@
 // browser.Tab is now available immediately (auto-creates a tab if needed).
 use deal/web;
 {
-    browser.Navigate("https://example.org/");
-    const url = browser.Tab.Url;
+    browser navigate("https://example.org/");
+    const url = browser tab url;
 
     if (typeof url !== "string" || !url.includes("example.org"))
-        throw new Error("browser.Tab.Navigate() did not navigate the current tab.");
+        throw new Error("browser tab navigate() did not navigate the current tab.");
 
     Print { url: url };
 }
