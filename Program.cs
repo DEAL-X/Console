@@ -20,7 +20,7 @@ namespace MiMFa.Engine.DEAL.Console
     {
         public static int DisplayMode { get; set; } = 9;
         public static bool IsAlive { get; set; } = false;
-        public static JavaScript.Engine Engine { get; set; }
+        public static DEAL.JS.Engine Engine { get; set; }
         public static V8ScriptEngine Interpreter { get; set; }
         public static PromiseManager Tasks { get; set; }
         public static Dictionary<string, object> Environment { get; set; }  = new Dictionary<string, object>();
@@ -269,7 +269,7 @@ namespace MiMFa.Engine.DEAL.Console
                 value is IEnumerable<string> ||
                 value is IEnumerable<IEnumerable<string>>
             ) DisplaySpecial(value);
-            else DisplayJson(value, maxDepth:4);
+            else if(!(value is Undefined)) DisplayJson(value, maxDepth:4);
         }
 
         public static void RunTests(bool resourceInterop = false)
