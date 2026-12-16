@@ -213,29 +213,58 @@
           "lib/netstandard1.6/System.Text.RegularExpressions.dll": {}
         }
       },
-      "MiMFa DEAL - Engine/1.0.0": {
-        "type": "project",
-        "framework": ".NETStandard,Version=v2.0",
-        "compile": {
-          "bin/placeholder/MiMFa DEAL - Engine.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/MiMFa DEAL - Engine.dll": {}
-        }
-      },
-      "MiMFa DEAL.JS - Engine/1.0.0": {
+      "MiMFa.DEAL.Agent/1.0.0": {
         "type": "project",
         "framework": ".NETStandard,Version=v2.0",
         "dependencies": {
-          "MiMFa DEAL - Engine": "1.0.0",
+          "MiMFa.DEAL.Engine": "1.0.0",
+          "MiMFa.DEAL.JS-Engine": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/MiMFa.DEAL.Agent.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/MiMFa.DEAL.Agent.dll": {}
+        }
+      },
+      "MiMFa.DEAL.AI-Studio/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "dependencies": {
+          "MiMFa.DEAL.Agent": "1.0.0",
+          "MiMFa.DEAL.Engine": "1.0.0",
+          "MiMFa.DEAL.JS-Engine": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/MiMFa.DEAL.AI-Studio.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/MiMFa.DEAL.AI-Studio.dll": {}
+        }
+      },
+      "MiMFa.DEAL.Engine/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "compile": {
+          "bin/placeholder/MiMFa.DEAL.Engine.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/MiMFa.DEAL.Engine.dll": {}
+        }
+      },
+      "MiMFa.DEAL.JS-Engine/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "dependencies": {
+          "MiMFa.DEAL.Engine": "1.0.0",
           "Microsoft.CSharp": "4.7.0",
           "Newtonsoft.Json": "13.0.4"
         },
         "compile": {
-          "bin/placeholder/MiMFa DEAL.JS - Engine.dll": {}
+          "bin/placeholder/MiMFa.DEAL.JS-Engine.dll": {}
         },
         "runtime": {
-          "bin/placeholder/MiMFa DEAL.JS - Engine.dll": {}
+          "bin/placeholder/MiMFa.DEAL.JS-Engine.dll": {}
         }
       }
     }
@@ -897,12 +926,22 @@
         "system.text.regularexpressions.nuspec"
       ]
     },
-    "MiMFa DEAL - Engine/1.0.0": {
+    "MiMFa.DEAL.Agent/1.0.0": {
+      "type": "project",
+      "path": "../MiMFa DEAL - Agent/MiMFa DEAL - Agent.csproj",
+      "msbuildProject": "../MiMFa DEAL - Agent/MiMFa DEAL - Agent.csproj"
+    },
+    "MiMFa.DEAL.AI-Studio/1.0.0": {
+      "type": "project",
+      "path": "../MiMFa DEAL - AI-Studio/MiMFa DEAL - AI-Studio.csproj",
+      "msbuildProject": "../MiMFa DEAL - AI-Studio/MiMFa DEAL - AI-Studio.csproj"
+    },
+    "MiMFa.DEAL.Engine/1.0.0": {
       "type": "project",
       "path": "../MiMFa DEAL - Engine/MiMFa DEAL - Engine.csproj",
       "msbuildProject": "../MiMFa DEAL - Engine/MiMFa DEAL - Engine.csproj"
     },
-    "MiMFa DEAL.JS - Engine/1.0.0": {
+    "MiMFa.DEAL.JS-Engine/1.0.0": {
       "type": "project",
       "path": "../MiMFa DEAL.JS - Engine/MiMFa DEAL.JS - Engine.csproj",
       "msbuildProject": "../MiMFa DEAL.JS - Engine/MiMFa DEAL.JS - Engine.csproj"
@@ -910,8 +949,10 @@
   },
   "projectFileDependencyGroups": {
     "net5.0": [
-      "MiMFa DEAL - Engine >= 1.0.0",
-      "MiMFa DEAL.JS - Engine >= 1.0.0",
+      "MiMFa.DEAL.AI-Studio >= 1.0.0",
+      "MiMFa.DEAL.Agent >= 1.0.0",
+      "MiMFa.DEAL.Engine >= 1.0.0",
+      "MiMFa.DEAL.JS-Engine >= 1.0.0",
       "Microsoft.CSharp >= 4.7.0",
       "Microsoft.ClearScript >= 7.5.1.1",
       "Microsoft.ClearScript.V8 >= 7.5.1.1",
@@ -953,6 +994,12 @@
         "net5.0": {
           "targetAlias": "net5.0",
           "projectReferences": {
+            "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - Agent\\MiMFa DEAL - Agent.csproj": {
+              "projectPath": "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - Agent\\MiMFa DEAL - Agent.csproj"
+            },
+            "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - AI-Studio\\MiMFa DEAL - AI-Studio.csproj": {
+              "projectPath": "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - AI-Studio\\MiMFa DEAL - AI-Studio.csproj"
+            },
             "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - Engine\\MiMFa DEAL - Engine.csproj": {
               "projectPath": "D:\\Product\\Technology\\MiMFa DEAL\\MiMFa DEAL - Engine\\MiMFa DEAL - Engine.csproj"
             },

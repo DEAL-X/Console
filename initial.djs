@@ -1,10 +1,9 @@
 ﻿use deal/core;
 use deal/data;
 use deal/make;
-use deal/query;
 use console;
 
-application.Display("DEAL's core, data, make and optional selector extensions are initialized!");
+application.Display("DEAL's core, data and make are initialized!");
 
 command switchMode(name = "SwitchMode") {
 	if(application.Has(name)) return application.Remove(name);

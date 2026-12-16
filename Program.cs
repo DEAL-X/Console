@@ -87,8 +87,8 @@ namespace MiMFa.Engine.DEAL.Console
                     "System.Web",
                     "System.Windows",
                     "Newtonsoft.Json",
-                    "MiMFa DEAL - Engine",
-                    "MiMFa DEAL.JS - Engine"
+                    "MiMFa.DEAL.Engine",
+                    "MiMFa.DEAL.JS-Engine"
                )
             );
 

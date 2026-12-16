@@ -8,38 +8,37 @@ use deal/web;
 
     const driverName be String(browser driver name);
     const initialTab be browser tab;
-    const opened = browser open "data:text/html,%3Ctitle%3EDEAL%20driver%20smoke%3C/title%3E%3Ch1%3Edriver%20smoke%3C/h1%3E";
+    const openedTab = browser open "data:text/html,%3Ctitle%3EDEAL%20driver%20smoke%3C/title%3E%3Ch1%3Edriver%20smoke%3C/h1%3E";
 
-    if (!opened)
+    if (!openedTab)
         throw new Error(driverName + " did not open a new tab.");
-    if (String(opened.Title) !== "DEAL driver smoke")
+    if (String(openedTab.Title) !== "DEAL driver smoke")
         throw new Error(driverName + " did not expose the new page title.");
 
-    opened navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
-    if (String(opened title) !== "DEAL driver navigated")
+    openedTab navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
+    if (String(openedTab title) !== "DEAL driver navigated")
         throw new Error(driverName + " did not navigate the page.");
 
-    const tabs = browser.Tabs;
-    if (not tabs or typeof tabs.count !== "number" or tabs.Count < 1)
+    if (not browser.Tabs or typeof browser.Tabs.count !== "number" or browser.Tabs.Count < 1)
         throw new Error(driverName + " did not return the browser tab collection.");
 
-    if (!browser activate(opened))
+    if (!browser activate(openedTab))
         throw new Error(driverName + " could not activate the test tab.");
-    if (!browser.tab or browser.tab.id is not equals opened.id)
+    if (!browser.tab or browser.tab.id is not equals openedTab.id)
         throw new Error(driverName + " did not update the current-tab reference after activation.");
 
-    if (!opened.close())
+    if (!openedTab.close())
         throw new Error(driverName + " could not close the test tab.");
 
-    const current = browser.Tab;
-    if (!current)
-        throw new Error(driverName + " did not resolve a current tab after closing the active tab.");
+    const currentTab = browser.Tab;
+    if (!currentTab)
+        throw new Error(driverName + " did not resolve a currentTab tab after closing the active tab.");
 
     Print {
         driver: driverName,
         initialTabId: initialTab ? initialTab id : null,
-        closedTabId: opened id,
-        currentTabId: current id,
+        closedTabId: openedTab id,
+        currentTabId: currentTab id,
         tabCountAfterClose: browser tabs count
     };
 }
