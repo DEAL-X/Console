@@ -3,12 +3,13 @@ Use console/handler;
 
 Handler.folder(
     application.Engine.Resource.Normalize("./"),
-    "DEAL.JS Practical Course",
-    true,
-    true,
-    true,
-    "Sample",
-    true,
-    true,
-    false
+    title: "DEAL.JS Practical Course",
+    unit: "Sample",
+    alwaysPrint: true,
+    allowExecute: true,
+    allowCompile: true,
+    allowPrint: true,
+    allowClear: true,
+    allowRepeat: false,
+    allowAll: true
 );

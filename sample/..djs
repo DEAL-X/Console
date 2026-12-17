@@ -6,12 +6,13 @@ Handler.files([
         "Sample/Practicals",
         "Sample/Tutorials"
     ],
-    "DEAL.JS Samples",
-    true,
-    false,
-    false,
-    "Course",
-    false,
-    true,
-    false
+    title: "DEAL.JS Samples",
+    unit: "Course",
+    alwaysPrint: false,
+    allowExecute: true,
+    allowCompile: false,
+    allowPrint: false,
+    allowClear: true,
+    allowRepeat: false,
+    allowAll: false
 );
