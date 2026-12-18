@@ -11,7 +11,7 @@ on:
       - "MiMFa DEAL - Console.csproj"
       - ".github/workflows/sample-compatibility.yml"
   push:
-    branches: [main]
+    branches: [main, development]
     paths:
       - "Program.cs"
       - "Console/**"
