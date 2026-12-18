@@ -38,6 +38,12 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.OutputEncoding =
             System.Console.InputEncoding = System.Text.Encoding.UTF8;
 
+            if (args.Length == 1 && string.Equals(args[0], "--test-samples", StringComparison.OrdinalIgnoreCase))
+            {
+                System.Environment.ExitCode = SampleRegressionTests.Run();
+                return;
+            }
+
             Initial();
             if (args.Length > 0)
                 foreach (var arg in args)
