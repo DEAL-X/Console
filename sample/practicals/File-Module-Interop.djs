@@ -1,4 +1,4 @@
-Use deal/data;
+Use /deal/data;
 
 {
     Consider path is temporary path "deal-file-module-interop-smoke.txt";
