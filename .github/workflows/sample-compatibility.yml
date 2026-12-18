@@ -21,7 +21,12 @@ on:
       - "Program.cs"
       - "Console/**"
       - "Sample/**"
-      - "Test/SampleRegressionTests.cs"
+      - "sample/**"
+      - "Test/**"
+      - "test/**"
+      - "README.md"
+      - "Sample/README.md"
+      - "sample/README.md"
       - "MiMFa DEAL - Console.csproj"
       - ".github/workflows/sample-compatibility.yml"
 
