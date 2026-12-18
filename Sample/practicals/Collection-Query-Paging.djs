@@ -2,8 +2,8 @@
 // Learning goals: combine WHERE, ORDER BY, LIMIT, SELECT, and COLLECT.
 // This practical uses only in-memory example records, not scraped/article data.
 
-Use deal/core;
-Use console;
+Use /deal/core;
+Use /console;
 {
     Variable products be [
         { sku: "P-100", name: "Notebook", category: "stationery", price: 4.5, stock: 40 },
