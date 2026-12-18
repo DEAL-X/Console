@@ -1,7 +1,7 @@
 // Tutorial 13: define and await asynchronous JavaScript functions.
 // Learning notes: Promise.all starts the independent record loads together and awaits their combined result.
 // Change the IDs and inspect how the active-record filter changes the output.
-Use deal/core;
+Use /deal/core;
 
 async function loadRecord(id) {
     const record = await Promise.resolve({
