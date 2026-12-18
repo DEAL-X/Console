@@ -1,5 +1,6 @@
 // Practical: calculate stock value and identify products that need reordering.
 Use /deal/core;
+Use /deal/query/select;
 
 {
     Consider products be [
@@ -13,7 +14,7 @@ Use /deal/core;
         (total, product) => total + product.stock * product.price,
         0
     );
-    Consider reorderList be salect name, stock, reorderAt as reorder_at from products where stock <= reorderAt;
+    Consider reorderList be select name, stock, reorderAt as reorder_at from products where stock <= reorderAt;
 
     Print {
         product_count: products.length,
