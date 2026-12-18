@@ -1,5 +1,5 @@
-﻿use deal/core;
-use deal/data/file;
+﻿use /deal/core;
+use /deal/data/file;
 use ./displays;
 
 command Snippet = {};
