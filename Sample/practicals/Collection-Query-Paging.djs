@@ -3,6 +3,7 @@
 // This practical uses only in-memory example records, not scraped/article data.
 
 Use /deal/core;
+Use /deal/query/select;
 Use /console;
 {
     Variable products be [
