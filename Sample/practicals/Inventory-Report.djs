@@ -1,5 +1,5 @@
 // Practical: calculate stock value and identify products that need reordering.
-Use deal/core;
+Use /deal/core;
 
 {
     Consider products be [
