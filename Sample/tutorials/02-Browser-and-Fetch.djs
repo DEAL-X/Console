@@ -3,8 +3,8 @@
 // Run only with the Console browser prerequisite configured; compare synchronous calls with Async variants.
 // Browser navigation, Fetch, and buffered response-body readers are synchronous by default.
 
-Use deal/core;
-Use deal/web;
+Use /deal/core;
+Use /deal/web;
 
 // Open returns a BrowserTab immediately. The host's default driver is Chrome.
 Consider tab be browser open https://example.com/;
