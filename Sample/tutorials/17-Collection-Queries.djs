@@ -2,8 +2,8 @@
 // Learning goals: filter records with WHERE, sort with ORDER BY, and page with LIMIT.
 // All data is local and deterministic; this lesson does not depend on external article/API data.
 
-Use deal/core;
-Use console;
+Use /deal/core;
+Use /console;
 
 Consider records be [
     { a: 2, b: 22, c: 230 },
