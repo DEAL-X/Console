@@ -1,7 +1,7 @@
 // Tutorial 10: combine conditions and iteration.
 // Learning notes: each score is tested from the highest threshold downward.
 // Order matters: once a condition matches, the later branches are not evaluated.
-Use deal/core;
+Use /deal/core;
 
 Consider scores be [92, 67, 81, 49, 75, 100];
 Consider results be [];
