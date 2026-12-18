@@ -1,4 +1,4 @@
-﻿use deal/core;
+﻿use /deal/core;
 
 // To convert then write an obj
 command print(obj = null) => application.Display(obj);
