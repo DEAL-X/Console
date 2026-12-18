@@ -2,10 +2,10 @@
 // HOW TO USE:
 // Use Sample/practicals/Folder;
 
-Use deal/core;
-Use deal/data/local;
-Use deal/query;
-Use console/displays;
+Use /deal/core;
+Use /deal/data/local;
+Use /deal/query;
+Use /console/displays;
 
 {
 	Let dir be prompt "Input the search directory path: ";
