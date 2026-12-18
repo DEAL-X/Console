@@ -48,11 +48,11 @@ namespace MiMFa.Engine.DEAL.Console
             try
             {
                 RunResourceInteropSmokeTest(
-                    Path.Combine(Directory.GetCurrentDirectory(), "Test", "runtimes", "Resource-Interop-Smoke-Test.js"),
+                    Path.Combine(Directory.GetCurrentDirectory(), "sample", "practicals", "Resource-Interop.js"),
                     failures
                 );
                 RunFileModuleInteropSmokeTest(
-                    Path.Combine(Directory.GetCurrentDirectory(), "Test", "runtimes", "File-Module-Interop-Smoke-Test.djs"),
+                    Path.Combine(Directory.GetCurrentDirectory(), "sample", "practicals", "File-Module-Interop.djs"),
                     failures
                 );
             }
@@ -110,7 +110,6 @@ namespace MiMFa.Engine.DEAL.Console
                         initialized = true;
                         if (Directory.Exists(engineRoot))
                         {
-                            Program.Engine.Resource.ApplicationRootDirectory = engineRoot;
                             Program.Engine.Resource.CurrentDirectory = engineRoot;
                             Environment.CurrentDirectory = engineRoot;
                         }
@@ -162,11 +161,11 @@ namespace MiMFa.Engine.DEAL.Console
                 }
 
                 RunResourceInteropSmokeTest(
-                    Path.Combine(root, "Test", "runtimes", "Resource-Interop-Smoke-Test.js"),
+                    Path.Combine(root, "sample", "practicals", "Resource-Interop.js"),
                     failures
                 );
                 RunFileModuleInteropSmokeTest(
-                    Path.Combine(root, "Test", "runtimes", "File-Module-Interop-Smoke-Test.djs"),
+                    Path.Combine(root, "sample", "practicals", "File-Module-Interop.djs"),
                     failures
                 );
             }
@@ -201,7 +200,6 @@ namespace MiMFa.Engine.DEAL.Console
                 string engineRoot = Path.GetFullPath(Path.Combine(originalCurrentDirectory, "..", "MiMFa DEAL.JS - Engine"));
                 if (Directory.Exists(engineRoot))
                 {
-                    Program.Engine.Resource.ApplicationRootDirectory = engineRoot;
                     Program.Engine.Resource.CurrentDirectory = engineRoot;
                     Environment.CurrentDirectory = engineRoot;
                 }
