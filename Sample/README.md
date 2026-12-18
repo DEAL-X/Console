@@ -62,6 +62,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 ## Host requirements
 
 - The Console host sets `ApplicationRootDirectory` to `AppContext.BaseDirectory`; use `/deal/...`, `/console/...`, and `/Sample/...` for resources installed with the application. Unprefixed paths such as `fixtures/data.json` remain relative to the process working directory.
+- Samples that use the optional `Select` namespace should explicitly import `Use /deal/query/select;`; built-in SELECT/COLLECT syntax remains compiler functionality.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
 - `./` and `../` resolve relative to the source file declaring the resource request. File examples use the shared File and Local modules; their implementation calls `application.Engine.Resource` directly.
 - The automated sample compatibility workflow compiles every .djs sample and executes the deterministic local scenarios, including the collection-query lesson and practical. Browser and external-network scenarios are compile-checked only. The collection-query examples use in-memory records; article/scraped datasets are intentionally not used in this learning path.
