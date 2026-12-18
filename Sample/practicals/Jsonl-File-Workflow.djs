@@ -2,10 +2,10 @@
 // HOW TO USE:
 // Use Sample/practicals/Jsonl-File-Workflow;
 
-Use deal/core;
-Use deal/data;
-Use deal/query;
-Use console;
+Use /deal/core;
+Use /deal/data;
+Use /deal/query;
+Use /console;
 
 {
     Consider records be [
