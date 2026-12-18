@@ -1,8 +1,8 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
 // browser.Tab is now available immediately (auto-creates a tab if needed).
-use deal/web;
-use deal/data/local;
-use console/snippet;
+use /deal/web;
+use /deal/data/local;
+use /console/snippet;
 {
     let path be temporary path "test.html";
     local write(path, "<html><head><title>Test</title></head><body>Test HTML File</body></html>");
