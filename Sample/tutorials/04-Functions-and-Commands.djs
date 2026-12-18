@@ -2,8 +2,8 @@
 // Learning notes: calculateTotal is ordinary JavaScript; describeCart is a DEAL command.
 // This mixed style is intentional: DEAL and JavaScript interoperate in one source file.
 
-Use deal/core;
-Use console;
+Use /deal/core;
+Use /console;
 
 function calculateTotal(items) {
     return items.reduce((total, item) => total + item.price * item.count, 0);
