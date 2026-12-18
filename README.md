@@ -23,7 +23,7 @@ Bare identifiers before `from` are treated as property names. Quoted selectors r
 Use `where` to filter, `order by` to sort on one or more keys, and `limit offset, count` to page the result. Clause separators are commas:
 
 ```deal
-Use deal/core;
+Use /deal/core;
 
 Consider records be [
     { a: 2, b: 22, c: 230 },
@@ -40,6 +40,26 @@ Consider largeValues be [7, 5, 1, 3, 6, 5, 9, 1] where > 5;
 The `LIMIT` offset is zero-based. For the first query, sorting puts the `a = 4` record first; offset 1 and count 2 therefore return the `a = 2` record followed by the `a = 1, b = 21` record. The scalar `WHERE` example returns `[7, 6, 9]`.
 
 See [Tutorial 17 — Collection Queries](Sample/tutorials/17-Collection-Queries.djs) and [Collection Query Paging](Sample/practicals/Collection-Query-Paging.djs) for annotated, executable examples. The sample dataset is local and illustrative; article and scraped datasets are deliberately excluded until their syntax and data model are aligned.
+
+## Resource Address Resolution
+
+The Console host configures `ApplicationRootDirectory` to `AppContext.BaseDirectory`. Use a leading slash when a resource belongs to the installed application tree; use an unprefixed path only when it is intentionally relative to the process working directory.
+
+| Address | Meaning |
+|---|---|
+| `/deal/core` | Application-root-relative |
+| `deal/core` | Process working-directory-relative |
+| `./modules/core` | Relative to the requesting source file |
+| `../shared/core` | Relative to the parent of the requesting source file |
+| `~/Documents/project` | User-home-relative |
+| `C:\\Projects\\DEAL` or `\\\\server\\share\\DEAL` | Absolute local path |
+| `https://example.com/deal/core` | Absolute remote URL |
+
+When a remote URL is the base context, `/assets/core.js` resolves from that URL's origin root, `./modules/core.js` and `../shared/core.js` resolve relative to the remote source, and `//cdn.example.com/core.js` inherits its scheme. Plain names such as `deal/core` remain local process-working-directory-relative paths, even while a remote module is being compiled.
+
+Use `Use /deal/core;`, `Use /console;`, and `Use /Sample;` for bundled application resources. Keep `./` and `../` for dependencies beside or above the source file. Do not add a slash mechanically: choose the form that matches the intended base.
+
+See the [canonical Engine resource-address specification](https://github.com/DEAL-X/Engine/blob/development/docs/RESOURCE-ADDRESS-RESOLUTION.md) and the [DEAL.JS quick-start guide](https://github.com/DEAL-X/DEAL-JS/blob/development/SAMPLE.md) for the full local/remote contract.
 
 ## Browser prerequisite
 
