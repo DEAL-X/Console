@@ -43,6 +43,11 @@ namespace MiMFa.Engine.DEAL.Console
                 System.Environment.ExitCode = SampleRegressionTests.Run();
                 return;
             }
+            if (args.Length == 1 && string.Equals(args[0], "--test-resource-interop", StringComparison.OrdinalIgnoreCase))
+            {
+                System.Environment.ExitCode = SampleRegressionTests.RunResourceInterop();
+                return;
+            }
 
             Initial();
             if (args.Length > 0)
