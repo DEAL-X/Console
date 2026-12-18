@@ -1,5 +1,5 @@
 // Practical: validate incoming records and separate accepted and rejected data.
-Use deal/core;
+Use /deal/core;
 
 {
     Consider incoming be [
