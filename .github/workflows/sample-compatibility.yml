@@ -80,5 +80,6 @@ jobs:
         run: dotnet run --project "MiMFa DEAL - Console.csproj" --configuration Release --no-build -- --test-samples
 
       - name: Run resource-provider interop smoke tests
+        if: always()
         working-directory: Console
         run: dotnet run --project "MiMFa DEAL - Console.csproj" --configuration Release --no-build -- --test-resource-interop
