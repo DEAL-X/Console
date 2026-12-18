@@ -110,6 +110,7 @@ namespace MiMFa.Engine.DEAL.Console
                         initialized = true;
                         if (Directory.Exists(engineRoot))
                         {
+                            Program.Engine.Resource.ApplicationRootDirectory = engineRoot;
                             Program.Engine.Resource.CurrentDirectory = engineRoot;
                             Environment.CurrentDirectory = engineRoot;
                         }
@@ -200,6 +201,7 @@ namespace MiMFa.Engine.DEAL.Console
                 string engineRoot = Path.GetFullPath(Path.Combine(originalCurrentDirectory, "..", "MiMFa DEAL.JS - Engine"));
                 if (Directory.Exists(engineRoot))
                 {
+                    Program.Engine.Resource.ApplicationRootDirectory = engineRoot;
                     Program.Engine.Resource.CurrentDirectory = engineRoot;
                     Environment.CurrentDirectory = engineRoot;
                 }
