@@ -66,3 +66,4 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
 - `./` and `../` resolve relative to the source file declaring the resource request. File examples use the shared File and Local modules; their implementation calls `application.Engine.Resource` directly.
 - The automated sample compatibility workflow compiles every .djs sample and executes the deterministic local scenarios, including the collection-query lesson and practical. Browser and external-network scenarios are compile-checked only. The collection-query examples use in-memory records; article/scraped datasets are intentionally not used in this learning path.
+- CI also runs `--test-resource-interop`, which exercises the Resource API and the local File-module integration independently of the sample catalog.
