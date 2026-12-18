@@ -1,5 +1,5 @@
-﻿use deal/make;
-use deal/make/string;
+﻿use /deal/make;
+use /deal/make/string;
 use ./dialogs;
 
 command open(question = "Path to open: ", defValue = "") => prompt(question, defValue);
