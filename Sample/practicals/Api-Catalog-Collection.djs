@@ -3,11 +3,11 @@
 // HOW TO USE:
 // Use Sample/practicals/Api-Catalog-Collection;
 
-Use deal/core;
-Use deal/web;
-Use deal/data/file;
-Use deal/data/log;
-Use console;
+Use /deal/core;
+Use /deal/web;
+Use /deal/data/file;
+Use /deal/data/log;
+Use /console;
 
 fetchAsync https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
     if !argument.ok, return log error (last argument) or ("Catalog request failed with HTTP " + data.status);
