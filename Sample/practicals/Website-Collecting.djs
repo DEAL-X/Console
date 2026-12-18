@@ -3,8 +3,8 @@
 // HOW TO USE:
 // Use Sample/practicals/Website-Collecting;
 
-Use deal/core;
-Use deal/web;
+Use /deal/core;
+Use /deal/web;
 
 {
     Consider sources be [
