@@ -1,4 +1,4 @@
-Use deal/core;
+Use /deal/core;
 use ./dialogs;
 use ./displays;
 
