@@ -1,5 +1,5 @@
 // Practical: summarize a small task board by status and priority.
-Use deal/core;
+Use /deal/core;
 
 {
     Consider tasks be [
