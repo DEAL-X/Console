@@ -4,7 +4,7 @@
 // This small example demonstrates DEAL's natural command syntax.
 // Load the core module so the lesson's built-in DEAL commands are explicit.
 
-Use deal/core;
+Use /deal/core;
 
 Consider vals be [10, 20, 30, "test"];
 For each item of vals,
