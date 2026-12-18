@@ -1,5 +1,5 @@
-Use deal/core;
-Use console/handler;
+Use /deal/core;
+Use /console/handler;
 
 Handler.folder(
     application.Engine.Resource.Normalize("./"),
