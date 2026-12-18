@@ -1,6 +1,6 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
 // browser.Tab is now available immediately (auto-creates a tab if needed).
-use deal/web;
+use /deal/web;
 {
     browser navigate("https://example.org/");
     const url = browser tab url;
