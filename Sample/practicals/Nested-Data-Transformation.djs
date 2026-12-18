@@ -1,5 +1,5 @@
 // Practical: flatten nested department data and calculate team totals.
-Use deal/core;
+Use /deal/core;
 
 {
     Consider departments be [
