@@ -4,7 +4,7 @@
 // SELECT projects properties, COLLECT merges object fields, and DISTINCT removes duplicates.
 // Compare DISTINCT BY name with DISTINCT BY name, language to see how the key changes.
 
-Use deal/core;
+Use /deal/core;
 
 Consider people be [
     { name: "Ada", language: "Analytical Engine", active: true },
