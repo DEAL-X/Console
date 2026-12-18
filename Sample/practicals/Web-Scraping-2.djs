@@ -4,10 +4,10 @@
 // HOW TO USE:
 // Use Sample/practicals/Web-Scraping-2;
 
-Use deal/core;
-Use deal/web;
-Use deal/data/file;
-Use console;
+Use /deal/core;
+Use /deal/web;
+Use /deal/data/file;
+Use /console;
 
 {
     const query = "DSL";
