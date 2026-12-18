@@ -1,10 +1,11 @@
 // Tutorial: built-in SELECT, COLLECT, and DISTINCT collection instructions.
 // SELECT and COLLECT are compiler Start instructions, not imported function commands.
-// This tutorial intentionally omits Use deal/query; that module is only for optional selectors.
+// SELECT and COLLECT remain compiler instructions; this import supplies their Select runtime helpers.
 // SELECT projects properties, COLLECT merges object fields, and DISTINCT removes duplicates.
 // Compare DISTINCT BY name with DISTINCT BY name, language to see how the key changes.
 
 Use /deal/core;
+Use /deal/query/select;
 
 Consider people be [
     { name: "Ada", language: "Analytical Engine", active: true },
