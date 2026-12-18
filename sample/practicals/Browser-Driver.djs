@@ -1,7 +1,7 @@
 // Cross-driver smoke test for the common browser/session API.
 // Run once with ChromeDriver, EdgeDriver, and FirefoxDriver selected by the .NET host.
 // Requires no external website; data: URLs keep the test self-contained.
-use deal/web;
+use /deal/web;
 {
     if (!browser)
         throw new Error("A configured DEAL browser provider is required.");
