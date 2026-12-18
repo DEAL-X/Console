@@ -2,7 +2,7 @@
 // Run this sample in the ClearScript host after loading the DEAL web library.
 // The cross-driver common API test is Browser-Driver-Smoke-Test.js.
 // File picker checks require browser support, a secure context, and user activation.
-use deal/web;
+use /deal/web;
 
 {
     const anchor = browser open("about:blank");
