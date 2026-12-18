@@ -1,4 +1,4 @@
-﻿use deal/core;
+﻿use /deal/core;
 use ./snippet;
 
 command compile() => application.Engine.Compile(...Snippet.handler(...arguments)).Content;
