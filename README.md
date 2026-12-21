@@ -20,7 +20,7 @@ Bare identifiers before `from` are treated as property names. Quoted selectors r
 
 ## Query collections with DEAL
 
-Use `where` to filter, `order by` to sort on one or more keys, and `limit offset, count` to page the result. Clause separators are commas:
+Use `where` to filter, `order by` to sort on one or more keys, and `limit count, offset` to page the result. Clause separators are commas:
 
 ```deal
 Use /deal/core;
@@ -32,7 +32,7 @@ Consider records be [
     { a: 4, b: 24, c: 140 }
 ];
 
-Consider middle be records order by a des, b asc, limit 1, 2;
+Consider middle be records order by a des, b asc, limit 2, 1;
 Consider matching be records where a is 1 and b > 2, order by b, limit 1;
 Consider largeValues be [7, 5, 1, 3, 6, 5, 9, 1] where > 5;
 ```

@@ -25,7 +25,7 @@ Use /console;
     Consider sortedProducts be availableElectronics order by price asc, name asc;
 
     // Step 3 — LIMIT uses offset,count. This page starts at the first row.
-    Consider firstPage be sortedProducts limit 0, 10;
+    Consider firstPage be sortedProducts limit 10, 0;
 
     // Step 4 — SELECT returns only the fields needed by this view.
     Consider productCards be select sku, name, price from firstPage;
