@@ -15,7 +15,7 @@ use deal/web;
     const title = opened.window.document.title;
     const href = opened.window.location.href;
     const width = opened.window.innerWidth;
-    const online = opened.window.navigator.online;
+    const online = opened.window.navigator.onLine;
 
     if (typeof title !== "string" or !title.toLowerCase().includes("example"))
         throw new Error("document.title did not return a synchronous string.");
@@ -27,10 +27,10 @@ use deal/web;
         throw new Error("navigator.onLine did not return a boolean.");
 
     // Explicit Async methods remain awaitable; browser convenience methods are synchronous.
-    opened.window.storage.local.setItem("deal.browser.smoke", "ok");
-    const stored = opened.window.storage.local.getItem("deal.browser.smoke");
+    opened.window.localStorage.setItem("deal.browser.smoke", "ok");
+    const stored = opened.window.localStorage.getItem("deal.browser.smoke");
     if (stored !== "ok")
-        throw new Error("The localStorage proxy did not round-trip a value.");
+        throw new Error("The window.localStorage proxy did not round-trip a value.");
 
     const tabs = browser.tabs;
     if (!Array.isArray(tabs) && typeof tabs.Count !== "number")
