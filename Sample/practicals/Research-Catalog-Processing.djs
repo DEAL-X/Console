@@ -26,7 +26,8 @@ Use /deal/data;
     const seen = new Set();
 
     function normalizeText(value) {
-        return value == null ? "" : String(value).normalize("NFKC").trim().replace(/\s+/g, " ");
+        if (value == null) return "";
+        return String(value).normalize("NFKC").replaceAll("\t", " ").replaceAll("\r", " ").replaceAll("\n", " ").trim().split(" ").filter(Boolean).join(" ");
     }
 
     function reject(record, reason) {
