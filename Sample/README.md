@@ -61,7 +61,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 
 ## Host requirements
 
-- The Console host sets `ApplicationRootDirectory` to `AppContext.BaseDirectory`; use `/deal/...`, `/console/...`, and `/Sample/...` for resources installed with the application. Unprefixed paths such as `fixtures/data.json` remain relative to the process working directory.
+- The Console host sets `ApplicationDirectory` to `AppContext.BaseDirectory`; use `/deal/...`, `/console/...`, and `/Sample/...` for resources installed with the application. Unprefixed paths such as `fixtures/data.json` remain relative to the process working directory.
 - Samples that use the optional `Select` namespace should explicitly import `Use /deal/query/select;`; built-in SELECT/COLLECT syntax remains compiler functionality. The DEAL.JS project includes this module in its host output so the application-root import is available to Console and other referencing applications.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
 - `./` and `../` resolve relative to the source file declaring the resource request. File examples use the shared File and Local modules; their implementation calls `application.Engine.Resource` directly.

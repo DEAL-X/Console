@@ -43,7 +43,7 @@ See [Tutorial 17 — Collection Queries](Sample/tutorials/17-Collection-Queries.
 
 ## Resource Address Resolution
 
-The Console host configures `ApplicationRootDirectory` to `AppContext.BaseDirectory`. Use a leading slash when a resource belongs to the installed application tree; use an unprefixed path only when it is intentionally relative to the process working directory.
+The Console host configures `ApplicationDirectory` to `AppContext.BaseDirectory`. Use a leading slash when a resource belongs to the installed application tree; use an unprefixed path only when it is intentionally relative to the process working directory.
 
 | Address | Meaning |
 |---|---|
