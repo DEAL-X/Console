@@ -24,7 +24,7 @@ Use /console;
     // The second key makes equal-price ordering deterministic.
     Consider sortedProducts be availableElectronics order by price asc, name asc;
 
-    // Step 3 — LIMIT uses offset,count. This page starts at the first row.
+    // Step 3 — LIMIT uses count,offset. This page returns up to ten rows from offset zero.
     Consider firstPage be sortedProducts limit 10, 0;
 
     // Step 4 — SELECT returns only the fields needed by this view.
@@ -46,5 +46,5 @@ Use /console;
     Print report;
 
     // Extension: remove the category condition, sort by stock descending, and
-    // set LIMIT to 1, 3 to inspect the next three products in the sorted list.
+    // set LIMIT to 3, 1 to inspect the next three products after the first row in the sorted list.
 }
