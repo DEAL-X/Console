@@ -1,6 +1,6 @@
 // Chromium-specific object-model smoke test for ChromeDriver and EdgeDriver.
 // Run this sample in the ClearScript host after loading the DEAL web library.
-// The cross-driver common API test is Browser-Driver-Smoke-Test.js.
+// The cross-driver common API test is Browser-Driver.djs.
 // File picker checks require browser support, a secure context, and user activation.
 use /deal/web;
 
@@ -33,7 +33,7 @@ use /deal/web;
         throw new Error("The window.localStorage proxy did not round-trip a value.");
 
     const tabs = browser.tabs;
-    if (!Array.isArray(tabs) && typeof tabs.Count !== "number")
+    if (!Array.isArray(tabs) && typeof tabs.count !== "number")
         throw new Error("browser.tabs did not return a synchronous collection.");
 
     const fetched = browser.tabs.get(opened.id);
