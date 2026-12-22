@@ -11,9 +11,8 @@ namespace MiMFa.Engine.DEAL.Console
         // Collection samples import /deal/query/select for the optional Select namespace; SELECT itself remains a compiler instruction.
         private static readonly HashSet<string> ExecutableSamples = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "practicals/Compare.djs",
-            "practicals/File.djs",
-            "practicals/Folder.djs",
+            "practicals/Comparer.djs",
+            "practicals/Shopping-Cart.djs",
             "practicals/Research-Catalog-Processing.djs",
             "practicals/Collection-Processing.djs",
             "practicals/Collection-Query-Paging.djs",
@@ -24,17 +23,17 @@ namespace MiMFa.Engine.DEAL.Console
             "practicals/Task-Board.djs",
             "practicals/Nested-Data-Transformation.djs",
             "practicals/Json-Configuration.djs",
-            "tutorials/1/01-Getting-Started.djs",
-            "tutorials/3/03-Commands.djs",
-            "tutorials/4/04-Functions-and-Commands.djs",
+            "tutorials/01-Getting-Started.djs",
+            "tutorials/03-Commands.djs",
+            "tutorials/04-Functions-and-Commands.djs",
             "tutorials/05-Selection-and-Collections.djs",
-            "tutorials/7/07-File-and-Resources.djs",
-            "tutorials/8/08-Strings-and-Templates.djs",
-            "tutorials/9/09-Objects-and-Properties.djs",
-            "tutorials/10/10-Conditions-and-Loops.djs",
-            "tutorials/11/11-Error-Handling.djs",
-            "tutorials/12/12-Functions-and-Callbacks.djs",
-            "tutorials/14/14-Array-Operations.djs",
+            "tutorials/07-File-and-Resources.djs",
+            "tutorials/08-Strings-and-Templates.djs",
+            "tutorials/09-Objects-and-Properties.djs",
+            "tutorials/10-Conditions-and-Loops.djs",
+            "tutorials/11-Error-Handling.djs",
+            "tutorials/12-Functions-and-Callbacks.djs",
+            "tutorials/14-Array-Operations.djs",
             "tutorials/16-Synchronous-Response-Body.djs",
             "tutorials/17-Collection-Queries.djs"
         };
@@ -100,7 +99,7 @@ namespace MiMFa.Engine.DEAL.Console
                 {
                     string relative = Path.GetRelativePath(sampleRoot, path).Replace('\\', '/');
                     bool execute = ExecutableSamples.Contains(relative);
-                    bool needsEmptyPrompt = relative.Equals("practicals/File.djs", StringComparison.OrdinalIgnoreCase);
+                    bool needsEmptyPrompt = relative.Equals("practicals/Shopping-Cart.djs", StringComparison.OrdinalIgnoreCase);
                     System.Console.SetIn(new StringReader(needsEmptyPrompt ? Environment.NewLine : string.Empty));
 
                     bool initialized = false;
