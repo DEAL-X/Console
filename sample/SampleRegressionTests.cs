@@ -8,7 +8,7 @@ namespace MiMFa.Engine.DEAL.Console
 {
     public static class SampleRegressionTests
     {
-        // The collection tutorial executes without importing deal/select; the module is reserved for optional selector commands.
+        // Collection samples import /deal/query/select for the optional Select namespace; SELECT itself remains a compiler instruction.
         private static readonly HashSet<string> ExecutableSamples = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "practicals/Compare.djs",
@@ -48,11 +48,11 @@ namespace MiMFa.Engine.DEAL.Console
             try
             {
                 RunResourceInteropSmokeTest(
-                    Path.Combine(Directory.GetCurrentDirectory(), "Test", "runtimes", "Resource-Interop-Smoke-Test.js"),
+                    Path.Combine(Directory.GetCurrentDirectory(), "sample", "practicals", "Resource-Interop.js"),
                     failures
                 );
                 RunFileModuleInteropSmokeTest(
-                    Path.Combine(Directory.GetCurrentDirectory(), "Test", "runtimes", "File-Module-Interop-Smoke-Test.djs"),
+                    Path.Combine(Directory.GetCurrentDirectory(), "sample", "practicals", "File-Module-Interop.djs"),
                     failures
                 );
             }
@@ -161,11 +161,11 @@ namespace MiMFa.Engine.DEAL.Console
                 }
 
                 RunResourceInteropSmokeTest(
-                    Path.Combine(root, "Test", "runtimes", "Resource-Interop-Smoke-Test.js"),
+                    Path.Combine(root, "sample", "practicals", "Resource-Interop.js"),
                     failures
                 );
                 RunFileModuleInteropSmokeTest(
-                    Path.Combine(root, "Test", "runtimes", "File-Module-Interop-Smoke-Test.djs"),
+                    Path.Combine(root, "sample", "practicals", "File-Module-Interop.djs"),
                     failures
                 );
             }

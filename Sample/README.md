@@ -11,9 +11,9 @@ The sample collection is organized as a learning path and by purpose:
 
 From the Console host, use one of these directories:
 
-- Use Sample; — browse all tutorials and practicals.
-- Use Sample/tutorials; — browse the numbered tutorial sequence.
-- Use Sample/practicals; — browse practical workflows.
+- Use /Sample; — browse all tutorials and practicals.
+- Use /Sample/tutorials; — browse the numbered tutorial sequence.
+- Use /Sample/practicals; — browse practical workflows.
 
 Each launcher lists the available source files with numbers. Enter a number, then choose whether to execute the selected sample. Choosing No compiles the source and prints the generated JavaScript without executing it.
 
@@ -48,7 +48,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Collection-Processing — filter, project unquoted property names, remove duplicate records by key, and aggregate structured records.
 - Collection-Query-Paging — combine native filtering, multi-key ordering, paging, projection, and aggregation using local example data.
 - Jsonl-File-Workflow — round-trip JavaScript records through the File.records property.
-- Web-Scraping-1 — reuse one browser tab to collect page titles and heading markup.
+- Web-Scraping-1 — reuse one browser.tab to collect page titles and heading markup.
 - Web-Scraping-2 — collect a bounded number of search-result pages and persist unique records.
 - Website-Collecting — fetch JSON from multiple endpoints.
 - Api-Catalog-Collection — normalize a small public JSON API response and save a JSONL snapshot.
@@ -61,7 +61,9 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 
 ## Host requirements
 
-- Run samples from the Console application's working directory so deal/, Console/, and Sample/ paths resolve.
+- The Console host sets `ApplicationRootDirectory` to `AppContext.BaseDirectory`; use `/deal/...`, `/console/...`, and `/Sample/...` for resources installed with the application. Unprefixed paths such as `fixtures/data.json` remain relative to the process working directory.
+- Samples that use the optional `Select` namespace should explicitly import `Use /deal/query/select;`; built-in SELECT/COLLECT syntax remains compiler functionality. The DEAL.JS project includes this module in its host output so the application-root import is available to Console and other referencing applications.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
-- File examples use the shared File and Local modules; their implementation calls application.Engine.Resource directly, and ordinary JavaScript values are passed to the targeted resource overloads without a separate conversion wrapper.
+- `./` and `../` resolve relative to the source file declaring the resource request. File examples use the shared File and Local modules; their implementation calls `application.Engine.Resource` directly.
 - The automated sample compatibility workflow compiles every .djs sample and executes the deterministic local scenarios, including the collection-query lesson and practical. Browser and external-network scenarios are compile-checked only. The collection-query examples use in-memory records; article/scraped datasets are intentionally not used in this learning path.
+- CI also runs `--test-resource-interop`, which exercises the Resource API and the local File-module integration independently of the sample catalog.

@@ -1,4 +1,4 @@
-﻿use deal/core;
+﻿use /deal/core;
 
 // To open an application or restart current-one
 command restart() {

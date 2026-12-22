@@ -1,4 +1,4 @@
-Use deal/data;
+Use /deal/data;
 
 {
     Consider path is temporary path "deal-file-module-interop-smoke.txt";
@@ -17,7 +17,7 @@ Use deal/data;
         throw new Error "The resource API did not preserve a direct string argument.";
     else print "The file module works correctly!";
 
-    myFile delete it;
-    binaryFile delete it;
-    application Engine Resource Delete (textPath);
+    application.Engine.Resource.Delete(path);
+    application.Engine.Resource.Delete(path + ".bin");
+    application.Engine.Resource.Delete(textPath);
 }

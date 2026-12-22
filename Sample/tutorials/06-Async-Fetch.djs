@@ -3,9 +3,9 @@
 // Inspect response.ok before consuming the body; this example requires network access.
 // Requires network access to the public JSONPlaceholder test API.
 
-Use deal/core;
-Use deal/web;
-Use console;
+Use /deal/core;
+Use /deal/web;
+Use /console;
 
 Consider response be await fetchAsync("https://jsonplaceholder.typicode.com/posts?_limit=3");
 If !response.ok,

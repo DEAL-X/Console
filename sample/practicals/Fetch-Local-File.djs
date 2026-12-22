@@ -1,6 +1,6 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
-use deal/web;
-use console/snippet;
+use /deal/web;
+use /console/snippet;
 
 {
     let path = temporary path "test.html";

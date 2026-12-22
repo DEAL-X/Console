@@ -1,4 +1,4 @@
-﻿use deal/core;
+﻿use /deal/core;
 use ./displays;
 
 // To write a message line

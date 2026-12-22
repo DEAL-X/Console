@@ -38,6 +38,17 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.OutputEncoding =
             System.Console.InputEncoding = System.Text.Encoding.UTF8;
 
+            if (args.Length == 1 && string.Equals(args[0], "--test-samples", StringComparison.OrdinalIgnoreCase))
+            {
+                System.Environment.ExitCode = SampleRegressionTests.Run();
+                return;
+            }
+            if (args.Length == 1 && string.Equals(args[0], "--test-resource-interop", StringComparison.OrdinalIgnoreCase))
+            {
+                System.Environment.ExitCode = SampleRegressionTests.RunResourceInterop();
+                return;
+            }
+
             Initial();
             if (args.Length > 0)
                 foreach (var arg in args)
@@ -52,6 +63,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static void Initial()
         {
             Engine = new JS.Engine();
+            Engine.Resource.ApplicationRootDirectory = AppContext.BaseDirectory;
 
             IsAlive = true;
             Interpreter = new V8ScriptEngine(
@@ -67,7 +79,7 @@ namespace MiMFa.Engine.DEAL.Console
                 V8ScriptEngineFlags.EnableTaskPromiseConversion
             );
 
-            Interpreter.DocumentSettings.SearchPath = System.Environment.CurrentDirectory + Path.DirectorySeparatorChar;
+            Interpreter.DocumentSettings.SearchPath = AppContext.BaseDirectory + Path.DirectorySeparatorChar;
             Interpreter.DocumentSettings.AccessFlags = DocumentAccessFlags.EnableFileLoading;
 
             Interpreter.AddHostType("application", typeof(Program));
@@ -103,13 +115,13 @@ namespace MiMFa.Engine.DEAL.Console
             System.Console.WriteLine("©️ MiMFa Corporation. All rights reserved.");
             System.Console.WriteLine("Visit the DEAL project at https://www.deal.mimfa.net.");
 
-            var path = Engine.Resource.Normalize("initial.djs");
+            var path = Engine.Resource.Normalize("/initial.djs");
             if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             System.Console.WriteLine("");
         }
         public static void Survival()
         {
-            var path = Engine.Resource.Normalize("survival.djs");
+            var path = Engine.Resource.Normalize("/survival.djs");
             if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             else
             {
@@ -119,7 +131,7 @@ namespace MiMFa.Engine.DEAL.Console
         }
         public static void Final()
         {
-            var path = Engine.Resource.Normalize("final.djs");
+            var path = Engine.Resource.Normalize("/final.djs");
             if (Engine.Resource.Exists(path)) Display(Engine.Execute(new Input(null, path)));
             else
             {

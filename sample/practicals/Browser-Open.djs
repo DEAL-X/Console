@@ -1,5 +1,5 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
-use deal/web;
+use /deal/web;
 {
     const tab = browser.open("www.example.com");
     const title = tab.window.document.title;

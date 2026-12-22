@@ -1,4 +1,4 @@
-use deal/core;
+use /deal/core;
 
 {
     // Regression coverage for built-in SELECT projection aliases.

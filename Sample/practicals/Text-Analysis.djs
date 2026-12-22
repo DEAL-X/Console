@@ -1,5 +1,5 @@
 // Practical: normalize text and build a word-frequency table.
-Use deal/core;
+Use /deal/core;
 
 {
     Consider source be "DEAL makes intent clear. Clear intent makes reliable programs.";

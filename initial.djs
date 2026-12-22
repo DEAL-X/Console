@@ -1,7 +1,7 @@
-﻿use deal/core;
-use deal/data;
-use deal/make;
-use console;
+﻿use /deal/core;
+use /deal/data;
+use /deal/make;
+use /console;
 
 application.Display("DEAL's core, data and make are initialized!");
 

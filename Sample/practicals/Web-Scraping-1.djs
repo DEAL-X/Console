@@ -3,9 +3,9 @@
 // HOW TO USE:
 // Use Sample/practicals/Web-Scraping-1;
 
-Use deal/core;
-Use deal/web;
-Use console;
+Use /deal/core;
+Use /deal/web;
+Use /console;
 
 {
     Consider urls be [

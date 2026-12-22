@@ -4,10 +4,10 @@
 // HOW TO USE:
 // Use Sample/practicals/Web-Scraping-2;
 
-Use deal/core;
-Use deal/web;
-Use deal/data/file;
-Use console;
+Use /deal/core;
+Use /deal/web;
+Use /deal/data/file;
+Use /console;
 
 {
     const query = "DSL";
@@ -22,7 +22,7 @@ Use console;
         tab.Navigate(address);
         pageCount++;
 
-        const cards = JSON.parse(tab.Window.Document.QuerySelectorAll("div[data-rpos]") || "[]");
+        const cards = JSON.parse(tab.window.document.querySelectorAll("div[data-rpos]") || "[]");
         for each markup of cards, begin:
             Consider linkMatch be /<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(markup);
             If linkMatch,
@@ -36,7 +36,7 @@ Use console;
                 normalFile.append(record);
         End;
 
-        const nextMarkup = tab.Window.Document.QuerySelector("a#pnnext");
+        const nextMarkup = tab.window.document.querySelector("a#pnnext");
         const nextMatch = nextMarkup && /href=["']([^"']+)["']/i.exec(nextMarkup);
         if (nextMatch) {
             const nextUrl = nextMatch[1];

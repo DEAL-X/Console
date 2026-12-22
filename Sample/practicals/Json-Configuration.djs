@@ -1,7 +1,7 @@
 // Practical: persist and restore a JSON configuration file.
-Use deal/core;
-Use deal/data/temporary;
-Use deal/data/file;
+Use /deal/core;
+Use /deal/data/temporary;
+Use /deal/data/file;
 
 {
     Consider settings be {

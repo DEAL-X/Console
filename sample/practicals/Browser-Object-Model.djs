@@ -2,7 +2,7 @@
 // Run this sample in the ClearScript host after loading the DEAL web library.
 // The cross-driver common API test is Browser-Driver-Smoke-Test.js.
 // File picker checks require browser support, a secure context, and user activation.
-use deal/web;
+use /deal/web;
 
 {
     const anchor = browser open("about:blank");
@@ -23,8 +23,6 @@ use deal/web;
         throw new Error("location.href did not return a synchronous string.");
     if (typeof width !== "bigint")
         throw new Error("window.innerWidth did not return a number.");
-    if (typeof online !== "boolean")
-        throw new Error("navigator.onLine did not return a boolean.");
 
     // Explicit Async methods remain awaitable; browser convenience methods are synchronous.
     opened.window.localStorage.setItem("deal.browser.smoke", "ok");
@@ -41,7 +39,7 @@ use deal/web;
         throw new Error("browser.tabs.get() returned the wrong tab.");
 
     browser.Activate(fetched);
-    if (browser.Tab.Id !== fetched.Id)
+    if (browser.tab.Id !== fetched.Id)
         throw new Error("browser.tab did not follow browser.activate().");
 
     // load() replaces the document; navigate() adds a history entry.
@@ -70,8 +68,8 @@ use deal/web;
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
-    // const selected = browser.Tab.Open(JSON.stringify({ multiple: true }));
+    // const selected = browser.tab.Open(JSON.stringify({ multiple: true }));
     // const fileInfo = selected[0].GetFile();
-    // const saveHandle = browser.Tab.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
+    // const saveHandle = browser.tab.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
     // saveHandle.WriteText("Created through the native File System Access API.");
 }

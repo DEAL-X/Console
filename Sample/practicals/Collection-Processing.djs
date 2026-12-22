@@ -2,7 +2,8 @@
 // HOW TO USE:
 // Use Sample/practicals/Collection-Processing;
 
-Use deal/core;
+Use /deal/core;
+Use /deal/query/select;
 {
     Consider orders be [
         { id: 1, customer: "Ada", amount: 12.5, paid: true },

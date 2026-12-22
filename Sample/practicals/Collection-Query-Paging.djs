@@ -2,8 +2,9 @@
 // Learning goals: combine WHERE, ORDER BY, LIMIT, SELECT, and COLLECT.
 // This practical uses only in-memory example records, not scraped/article data.
 
-Use deal/core;
-Use console;
+Use /deal/core;
+Use /deal/query/select;
+Use /console;
 {
     Variable products be [
         { sku: "P-100", name: "Notebook", category: "stationery", price: 4.5, stock: 40 },
@@ -24,7 +25,7 @@ Use console;
     Consider sortedProducts be availableElectronics order by price asc, name asc;
 
     // Step 3 — LIMIT uses offset,count. This page starts at the first row.
-    Consider firstPage be sortedProducts limit 0, 10;
+    Consider firstPage be sortedProducts limit 10, 0;
 
     // Step 4 — SELECT returns only the fields needed by this view.
     Consider productCards be select sku, name, price from firstPage;

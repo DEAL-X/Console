@@ -1,6 +1,6 @@
 // Interactive entry point for the complete sample collection.
-Use deal/core;
-Use console/handler;
+Use /deal/core;
+Use /console/handler;
 
 Handler.files([
         "Sample/Practicals",

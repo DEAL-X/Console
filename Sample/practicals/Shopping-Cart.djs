@@ -1,9 +1,9 @@
 // HOW TO USE:
 // Use Sample/practicals/File;
 
-Use deal/core;
-Use deal/data;
-Use console/displays;
+Use /deal/core;
+Use /deal/data;
+Use /console/displays;
 
 {
 	Consider myCart variable be file temporary path "file-1-sample.txt";

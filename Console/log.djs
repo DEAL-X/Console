@@ -1,4 +1,4 @@
-﻿use deal/data/log;
+﻿use /deal/data/log;
 
 // Ensure the Log namespace exists before extending it in the Console host.
 globalThis.Log = globalThis.Log || {};

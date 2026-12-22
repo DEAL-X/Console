@@ -5,9 +5,9 @@
 // HOW TO USE:
 // Use Sample/practicals/Research-Catalog-Processing;
 
-Use deal/core;
-Use deal/make;
-Use deal/data;
+Use /deal/core;
+Use /deal/make;
+Use /deal/data;
 
 {
     const retrievedAt = "2026-11-11T00:00:00Z";

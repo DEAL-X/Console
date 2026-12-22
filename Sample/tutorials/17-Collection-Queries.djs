@@ -2,8 +2,8 @@
 // Learning goals: filter records with WHERE, sort with ORDER BY, and page with LIMIT.
 // All data is local and deterministic; this lesson does not depend on external article/API data.
 
-Use deal/core;
-Use console;
+Use /deal/core;
+Use /console;
 
 Consider records be [
     { a: 2, b: 22, c: 230 },
@@ -14,8 +14,8 @@ Consider records be [
 
 // ORDER BY accepts multiple keys. The first key is the primary sort.
 // "des" sorts a descending; "asc" sorts b ascending.
-// LIMIT offset, count skips the first sorted record and returns the next two.
-Consider middleValues be records order by a des, b asc, limit 1, 2;
+// LIMIT count, offset skips the first sorted record and returns the next two.
+Consider middleValues be records order by a des, b asc, limit 2, 1;
 
 // With this data, the sorted order starts with a=4, then a=2, then a=1/b=21.
 // Therefore the middle page contains the a=2 record and the a=1,b=21 record.
