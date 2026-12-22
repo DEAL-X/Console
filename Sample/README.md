@@ -41,9 +41,9 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 
 ## Practical workflows
 
-- Compare — compare text values using the Console host.
-- File — append structured cart records, search them, and calculate totals interactively.
-- Folder — inspect the included fixture directory and select matching paths.
+- Comparer — compare text values using the Console host.
+- Shopping-Cart — append structured cart records, search them, and calculate totals interactively.
+- Search-in-Folder — inspect a local directory and select matching paths; it prompts for the directory and search expression.
 - Research-Catalog-Processing — normalize, validate, deduplicate, and persist accepted/rejected records without live acquisition.
 - Collection-Processing — filter, project unquoted property names, remove duplicate records by key, and aggregate structured records.
 - Collection-Query-Paging — combine native filtering, multi-key ordering, paging, projection, and aggregation using local example data.
