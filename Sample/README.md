@@ -35,7 +35,7 @@ Each launcher lists the available source files with numbers. Enter a number, the
 14. Array operations — map, filter, and reduce.
 15. WILL and STAY — Promise composition and waiting for host Tasks.
 16. Synchronous Response bodies — direct body readers, asynchronous counterparts, and body-consumption checks.
-17. Collection queries — native `where`, multi-key `order by`, and `limit offset, count` syntax with executable assertions.
+17. Collection queries — native `where`, multi-key `order by`, and `limit count, offset` syntax with executable assertions.
 
 Start with lessons 1–5 for the language foundations and built-in data shaping. Continue through browser, files, strings, objects, control flow, errors, functions, and async lessons. Lesson 17 introduces declarative collection querying after you understand records and arrays.
 
