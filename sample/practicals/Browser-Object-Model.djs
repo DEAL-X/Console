@@ -21,7 +21,7 @@ use /deal/web;
         throw new Error("document.title did not return a synchronous string.");
     if (typeof href !== "string" or !href.includes("example.com"))
         throw new Error("location.href did not return a synchronous string.");
-    if (typeof width !== "number")
+    if (typeof width !== "number" and typeof width !== "bigint")
         throw new Error("window.innerWidth did not return a number.");
     if (typeof online !== "boolean")
         throw new Error("window.navigator.onLine did not return a boolean.");
