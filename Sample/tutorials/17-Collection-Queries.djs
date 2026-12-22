@@ -42,11 +42,11 @@ if (filteredAndPaged.length !== 1 || filteredAndPaged[0].b !== 21)
 if (JSON.stringify(largeValues) !== JSON.stringify([7, 6, 9]))
     throw new Error("Scalar WHERE returned an unexpected result: " + JSON.stringify(largeValues));
 
-console.WriteLine(JSON.stringify({
+Print {
     middle_values: middleValues,
     filtered_and_paged: filteredAndPaged,
     large_values: largeValues
-}, null, 2));
+};
 
 // Practice: change the offset to 0, reverse one sort direction, then add a
 // third condition to WHERE. Predict the result before running the sample.

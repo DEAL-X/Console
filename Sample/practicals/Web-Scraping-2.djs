@@ -2,7 +2,7 @@
 // This sample intentionally uses the BrowserDocument HTML-string API rather
 // than treating its serialized QuerySelectorAll result as live DOM elements.
 // HOW TO USE:
-// Use Sample/practicals/Web-Scraping-2;
+// Use /Sample/practicals/Web-Scraping-2;
 
 Use /deal/core;
 Use /deal/web;

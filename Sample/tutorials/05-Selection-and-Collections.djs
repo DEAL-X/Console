@@ -24,16 +24,17 @@ Consider uniqueNames be people distinct by name;
 Consider uniquePeople be people distinct by name, language;
 Consider uniqueValues be [1, 1, 2, 2, 3] distinct;
 
-Consider summary be collect({ category: "people" }, { count: people.length });
+Consider summary be collect({ Category: "people" }, { Count: people.length });
 
 if  
     * selected.length !== 5 or names.length !== 5 or activeNames.length !== 3
     * or uniqueNames.length !== 3 or uniquePeople.length !== 4
     * or uniquePeople[2].active !== false
     * or uniqueValues.length !== 3 or typeof summary === "undefined"
-    * or summary.category !== "people" or summary.count !== 5,
+    * or summary.Category !== "people" or summary.Count !== 5,
     throw new Error("Built-in collection instruction regression failed: " + JSON.stringify({
         selected, names, uniqueNames, uniquePeople, uniqueValues,
+        summary: summary,
         summaryType: typeof summary,
         collectType: typeof Select.collect
     }));

@@ -3,7 +3,7 @@
 // the DEAL research article. It performs no live acquisition.
 // The output is split into accepted JSONL records and an explicit rejection log.
 // HOW TO USE:
-// Use Sample/practicals/Research-Catalog-Processing;
+// Use /Sample/practicals/Research-Catalog-Processing;
 
 Use /deal/core;
 Use /deal/make;
@@ -26,7 +26,8 @@ Use /deal/data;
     const seen = new Set();
 
     function normalizeText(value) {
-        return value == null ? "" : String(value).normalize("NFKC").trim().replace(/\s+/g, " ");
+        if (value == null) return "";
+        return String(value).normalize("NFKC").replaceAll("\t", " ").replaceAll("\r", " ").replaceAll("\n", " ").trim().split(" ").filter(Boolean).join(" ");
     }
 
     function reject(record, reason) {
@@ -43,22 +44,22 @@ Use /deal/data;
         Consider priceText be normalizeText(raw.price);
         Consider discount be Number(raw.discount);
 
-        If !id,
+        if (!id) {
             reject(raw, "missing_identifier");
-        Else if seen.has(id),
+        } else if (seen.has(id)) {
             reject(raw, "duplicate_identifier");
-        Else if priceText is empty,
+        } else if (priceText === "") {
             seen.add(id);
             reject(raw, "missing_price");
-        Else if !Number.isFinite(Number(priceText)) || Number(priceText) < 0,
+        } else if (!Number.isFinite(Number(priceText)) || Number(priceText) < 0) {
             seen.add(id);
             reject(raw, "invalid_price");
-        Else if !Number.isFinite(discount) || discount < 0 || discount > 100,
+        } else if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
             seen.add(id);
             reject(raw, "out_of_range_discount");
-        Else,
+        } else {
             seen.add(id);
-            Append accepted, {
+            accepted.push({
                 id: id,
                 title: title,
                 price: Number(priceText),
@@ -67,7 +68,8 @@ Use /deal/data;
                 source_url: raw.source_url,
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
-            };
+            });
+        }
 
     // Guard the fixture contract: two accepted records and three explicit rejections.
     if (accepted.length !== 2 || rejected.length !== 3)

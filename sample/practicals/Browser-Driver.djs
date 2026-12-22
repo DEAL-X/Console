@@ -12,14 +12,14 @@ use /deal/web;
 
     if (!openedTab)
         throw new Error(driverName + " did not open a new tab.");
-    if (String(openedTab.Title) !== "DEAL driver smoke")
+    if (String(openedTab.title) !== "DEAL driver smoke")
         throw new Error(driverName + " did not expose the new page title.");
 
     openedTab navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
     if (String(openedTab title) !== "DEAL driver navigated")
         throw new Error(driverName + " did not navigate the page.");
 
-    if (not browser.tabs or typeof browser.tabs.count !== "number" or browser.tabs.Count < 1)
+    if (not browser.tabs or typeof browser.tabs.count !== "number" or browser.tabs.count < 1)
         throw new Error(driverName + " did not return the browser.tab collection.");
 
     if (!browser activate(openedTab))
@@ -38,7 +38,7 @@ use /deal/web;
         driver: driverName,
         initialTabId: initialTab ? initialTab id : null,
         closedTabId: openedTab id,
-        currentTabId: currentTab id,
+        currentTabId: currentTab.id,
         tabCountAfterClose: browser.tabs count
     };
 }

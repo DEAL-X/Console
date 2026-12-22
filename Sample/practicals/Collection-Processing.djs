@@ -1,6 +1,6 @@
 // Practical: filter, transform, aggregate, and select structured records.
 // HOW TO USE:
-// Use Sample/practicals/Collection-Processing;
+// Use /Sample/practicals/Collection-Processing;
 
 Use /deal/core;
 Use /deal/query/select;

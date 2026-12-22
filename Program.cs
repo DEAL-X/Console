@@ -63,7 +63,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static void Initial()
         {
             Engine = new JS.Engine();
-            Engine.Resource.ApplicationRootDirectory = AppContext.BaseDirectory;
+            Engine.Resource.ApplicationDirectory = AppContext.BaseDirectory;
 
             IsAlive = true;
             Interpreter = new V8ScriptEngine(

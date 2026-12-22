@@ -37,13 +37,13 @@ Consider matching be records where a is 1 and b > 2, order by b, limit 1;
 Consider largeValues be [7, 5, 1, 3, 6, 5, 9, 1] where > 5;
 ```
 
-The `LIMIT` offset is zero-based. For the first query, sorting puts the `a = 4` record first; offset 1 and count 2 therefore return the `a = 2` record followed by the `a = 1, b = 21` record. The scalar `WHERE` example returns `[7, 6, 9]`.
+The `LIMIT` offset is zero-based. For the first query, sorting puts the `a = 4` record first; count 2 and offset 1 therefore return the `a = 2` record followed by the `a = 1, b = 21` record. The scalar `WHERE` example returns `[7, 6, 9]`.
 
 See [Tutorial 17 — Collection Queries](Sample/tutorials/17-Collection-Queries.djs) and [Collection Query Paging](Sample/practicals/Collection-Query-Paging.djs) for annotated, executable examples. The sample dataset is local and illustrative; article and scraped datasets are deliberately excluded until their syntax and data model are aligned.
 
 ## Resource Address Resolution
 
-The Console host configures `ApplicationRootDirectory` to `AppContext.BaseDirectory`. Use a leading slash when a resource belongs to the installed application tree; use an unprefixed path only when it is intentionally relative to the process working directory.
+The Console host configures `ApplicationDirectory` to `AppContext.BaseDirectory`. Use a leading slash when a resource belongs to the installed application tree; use an unprefixed path only when it is intentionally relative to the process working directory.
 
 | Address | Meaning |
 |---|---|
@@ -74,25 +74,27 @@ Start Chrome or Edge with remote debugging enabled. For example:
 
 The profile directory is intentionally separate from the user's everyday profile. Chromium may refuse remote debugging against the default profile in recent versions. Keep the debugging endpoint bound to localhost; do not expose port 9222 to an untrusted network.
 
-## JavaScript examples
+## DEAL examples
 
-```javascript
-const response = fetch("https://example.com/");
-console.log(response.status, response.ok);
-const html = response.text();
+```deal
+Use /deal/core;
+Use /deal/web;
 
-const posted = fetch("https://example.com/api", {
+Consider response be fetch("https://example.com/");
+Print response.status;
+Print response.ok;
+Consider html be response.text();
+
+Consider posted be fetch("https://example.com/api", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "DEAL" })
 });
-```
 
-```javascript
-const page = load("https://example.com/");
-console.log(page.Title);
-console.log(page.Evaluate("document.title"));
-console.log(page.GetDocumentHtml());
+Consider page be browser.load("https://example.com/");
+Print page.title;
+Print page.evaluate("document.title");
+Print page.getDocumentHtml();
 ```
 
 Use `fetchAsync()`, response readers such as `jsonAsync()`/`textAsync()`, and browser methods such as `loadAsync()` when a Promise is needed. Compose them with JavaScript `await` or DEAL's `WILL` structure. The non-`Async` forms are synchronous and block until the operation completes.
@@ -142,7 +144,7 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - `redirect: "follow"` is supported by the transport's default handler. `manual` and `error` are not yet implemented with full browser semantics.
 - `AbortSignal` cancellation is bridged through the injected host object's `Abort` method; host cancellation/timeout exceptions are thrown by synchronous calls and reject the corresponding asynchronous calls.
 - `FormData`, `Blob`, URLSearchParams bodies, browser-managed cookies, and opaque responses require further parity work before claiming full browser Fetch conformance.
-- Browser page objects are remote CDP proxies, not local DOM `Window` objects. Use `Evaluate`, `GetDocumentHtml`, and `GetDocumentText` for synchronous access; their explicitly named `...Async()` counterparts remain available.
+- Browser `window` and `document` objects are remote protocol-backed proxies, not local in-process DOM objects. Native properties, nested objects, indexed access, assignments, and method calls are exposed through `browser.window`; these synchronous operations still communicate with the selected browser. Use `page.evaluate(...)` when one explicit page-side script is clearer. Explicit `...Async()` counterparts remain available.
 - `load()` creates a new tab in the already-running Chromium instance. It does not silently attach to an arbitrary existing tab.
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
