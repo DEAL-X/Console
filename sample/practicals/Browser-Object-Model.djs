@@ -21,7 +21,7 @@ use /deal/web;
         throw new Error("document.title did not return a synchronous string.");
     if (typeof href !== "string" or !href.includes("example.com"))
         throw new Error("location.href did not return a synchronous string.");
-    if (typeof width !== "bigint")
+    if (typeof width !== "number")
         throw new Error("window.innerWidth did not return a number.");
     if (typeof online !== "boolean")
         throw new Error("window.navigator.onLine did not return a boolean.");
@@ -37,17 +37,17 @@ use /deal/web;
         throw new Error("browser.tabs did not return a synchronous collection.");
 
     const fetched = browser.tabs.get(opened.id);
-    if (fetched.Id !== opened.Id)
+    if (fetched.id !== opened.id)
         throw new Error("browser.tabs.get() returned the wrong tab.");
 
-    browser.Activate(fetched);
-    if (browser.tab.Id !== fetched.Id)
+    browser.activate(fetched);
+    if (browser.tab.id !== fetched.id)
         throw new Error("browser.tab did not follow browser.activate().");
 
     // load() replaces the document; navigate() adds a history entry.
     browser.tab.load("https://example.com/");
     browser.tab.navigate("https://example.org/");
-    browser.tab.goback();
+    browser.tab.goBack();
 
     // Closing the current tab should make the newly selected tab current.
     browser.tab.close();
@@ -65,8 +65,8 @@ use /deal/web;
         href: href,
         width: width,
         online: online,
-        tabCountBeforeClose: tabs.Count or tabs.length,
-        browserVersion: version.ToString()
+        tabCountBeforeClose: tabs.count || tabs.length,
+        browserVersion: String(version)
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
