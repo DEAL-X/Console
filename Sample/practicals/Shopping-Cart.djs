@@ -3,6 +3,7 @@
 
 Use /deal/core;
 Use /deal/data;
+Use /deal/query/select;
 Use /console/displays;
 
 {
