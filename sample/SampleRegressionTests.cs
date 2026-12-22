@@ -9,6 +9,7 @@ namespace MiMFa.Engine.DEAL.Console
     public static class SampleRegressionTests
     {
         // Collection samples import /deal/query/select for the optional Select namespace; SELECT itself remains a compiler instruction.
+        // Paths are relative to Sample; only deterministic scenarios run in CI.
         private static readonly HashSet<string> ExecutableSamples = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "practicals/Comparer.djs",
