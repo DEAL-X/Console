@@ -1,6 +1,6 @@
 // Practical: inspect a local fixture directory and select matching files.
 // HOW TO USE:
-// Use Sample/practicals/Folder;
+// Use /Sample/practicals/Search-in-Folder;
 
 Use /deal/core;
 Use /deal/data/local;
