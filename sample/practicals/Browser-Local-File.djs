@@ -13,5 +13,10 @@ use /console/snippet;
     if (title !== "Test")
         throw new Error("The selected browser did not load the local file. Expected 'Test', got: " + title);
 
-    Print { url: browser tab url, title: title };
+    Print {
+        url: browser tab url,
+        title: title,
+        loaded: browser.tab.IsLoaded,
+        completed: browser.tab.IsCompleted
+    };
 }
