@@ -28,6 +28,8 @@ myFile clear by;
 myFile.clear by;
 ```
 
+Use `by` for empty calls. `it` and `its` are current-context identifier aliases, not empty-call markers.
+
 ## Tutorials
 
 1. Getting started — variables, iteration, and declarative instructions.
