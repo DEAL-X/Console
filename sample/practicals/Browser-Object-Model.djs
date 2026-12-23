@@ -11,7 +11,7 @@ use /deal/web;
     if (!opened || !opened.id)
         throw new Error("browser.open() did not return a BrowserPage.");
 
-    // BrowserPage combines page identity and all page/document operations.
+    // BrowserPage combines page identity and document operations; navigation returns the same page.
     if (typeof opened.IsLoaded !== "boolean" || typeof opened.IsCompleted !== "boolean")
         throw new Error("BrowserPage document readiness/completion properties are unavailable.");
     const documentHtml = opened.GetDocumentHtml();
@@ -79,8 +79,8 @@ use /deal/web;
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
-    // const selected = browser.page.Open(JSON.stringify({ multiple: true }));
+    // const selected = browser.page.OpenFiles(JSON.stringify({ multiple: true }));
     // const fileInfo = selected[0].GetFile();
-    // const saveHandle = browser.page.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
+    // const saveHandle = browser.page.SaveFile(JSON.stringify({ suggestedName: "deal-output.txt" }));
     // saveHandle.WriteText("Created through the native File System Access API.");
 }
