@@ -12,10 +12,10 @@ Use /console;
 {
     Let query be "DSL";
     Let page be browser open "about:blank";
-    Let output be new File(Temporary.path("google-serp-" + query + ".jsonl"));
+    Let output be new File (Temporary path `google-serp-${query}.jsonl`);
 
     // Start a fresh JSONL file. Each append below writes one complete record.
-    output.clear();
+    output clear();
 
     Let address be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
     Let visitedPages be [];
