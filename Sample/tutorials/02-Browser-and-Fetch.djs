@@ -6,19 +6,19 @@
 Use /deal/core;
 Use /deal/web;
 
-// Open returns a BrowserTab immediately. The host's default driver is Chrome.
-Consider tab be browser open https://example.com/;
-Consider pageTitle be tab Title;
-Consider pageUrl be tab Url;
-Consider documentReady be tab IsLoaded;
-Consider pageCompleted be tab IsCompleted;
-Consider documentText be tab GetDocumentText();
-Consider firstHeading be tab Window Document QuerySelector "h1";
+// Open returns a BrowserPage immediately. The host's default driver is Chrome.
+Consider page be browser open https://example.com/;
+Consider pageTitle be page Title;
+Consider pageUrl be page Url;
+Consider documentReady be page IsLoaded;
+Consider pageCompleted be page IsCompleted;
+Consider documentText be page GetDocumentText();
+Consider firstHeading be page Window Document QuerySelector "h1";
 Print { loaded: documentReady, completed: pageCompleted, documentLength: documentText.length };
 
 // Browser convenience methods are synchronous.
-tab Navigate https://example.org/;
-tab GoBack();
+page Navigate https://example.org/;
+page GoBack();
 
 // Fetch and response-body readers return their values directly.
 Consider response be fetch https://example.com/;

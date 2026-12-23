@@ -7,11 +7,11 @@ use /deal/web;
         throw new Error("A configured DEAL browser provider is required.");
 
     const driverName be String(browser driver name);
-    const initialTab be browser.tab;
+    const initialTab be browser.page;
     const openedTab = browser open "data:text/html,%3Ctitle%3EDEAL%20driver%20smoke%3C/title%3E%3Ch1%3Edriver%20smoke%3C/h1%3E";
 
     if (!openedTab)
-        throw new Error(driverName + " did not open a new tab.");
+        throw new Error(driverName + " did not open a new page.");
     if (String(openedTab.title) !== "DEAL driver smoke")
         throw new Error(driverName + " did not expose the new page title.");
 
@@ -19,29 +19,29 @@ use /deal/web;
     if (String(openedTab title) !== "DEAL driver navigated")
         throw new Error(driverName + " did not navigate the page.");
     if (typeof openedTab.IsLoaded !== "boolean" || typeof openedTab.IsCompleted !== "boolean")
-        throw new Error(driverName + " did not expose BrowserTab completion properties.");
+        throw new Error(driverName + " did not expose BrowserPage completion properties.");
 
-    if (not browser.tabs or typeof browser.tabs.count !== "number" or browser.tabs.count < 1)
-        throw new Error(driverName + " did not return the browser.tab collection.");
+    if (not browser.pages or typeof browser.pages.count !== "number" or browser.pages.count < 1)
+        throw new Error(driverName + " did not return the browser.page collection.");
 
     if (!browser activate(openedTab))
-        throw new Error(driverName + " could not activate the test tab.");
-    if (!browser.tab or browser.tab.id is not equals openedTab.id)
-        throw new Error(driverName + " did not update the current-tab reference after activation.");
+        throw new Error(driverName + " could not activate the test page.");
+    if (!browser.page or browser.page.id is not equals openedTab.id)
+        throw new Error(driverName + " did not update the current-page reference after activation.");
 
     if (!openedTab.close())
-        throw new Error(driverName + " could not close the test tab.");
+        throw new Error(driverName + " could not close the test page.");
 
-    const currentTab = browser.tab;
+    const currentTab = browser.page;
     if (!currentTab)
-        throw new Error(driverName + " did not resolve a currentTab tab after closing the active tab.");
+        throw new Error(driverName + " did not resolve a currentTab page after closing the active page.");
 
     Print {
         driver: driverName,
         initialTabId: initialTab ? initialTab id : null,
         closedTabId: openedTab id,
         currentTabId: currentTab.id,
-        tabCountAfterClose: browser.tabs count,
+        tabCountAfterClose: browser.pages count,
         isLoaded: currentTab.IsLoaded,
         isCompleted: currentTab.IsCompleted
     };

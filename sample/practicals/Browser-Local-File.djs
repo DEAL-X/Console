@@ -1,5 +1,5 @@
 // Run after the host initializes the engine, selects a browser driver, and loads deal/web/fetch.js.
-// browser.tab is now available immediately (auto-creates a tab if needed).
+// browser.page is now available immediately (auto-creates a page if needed).
 use /deal/web;
 use /deal/data/local;
 use /console/snippet;
@@ -14,9 +14,9 @@ use /console/snippet;
         throw new Error("The selected browser did not load the local file. Expected 'Test', got: " + title);
 
     Print {
-        url: browser tab url,
+        url: browser page url,
         title: title,
-        loaded: browser.tab.IsLoaded,
-        completed: browser.tab.IsCompleted
+        loaded: browser.page.IsLoaded,
+        completed: browser.page.IsCompleted
     };
 }
