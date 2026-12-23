@@ -39,14 +39,14 @@ Use /deal/data/file;
         });
     }
 
-    for each raw of sourceRecords,
-        Consider id be normalizeText(raw.id);
-        Consider title be normalizeText(raw.title);
-        Consider priceText be normalizeText(raw.price);
-        Consider discount be Number(raw.discount);
+    for each sourceRecord of sourceRecords,
+        Consider id be normalizeText(sourceRecord.id);
+        Consider title be normalizeText(sourceRecord.title);
+        Consider priceText be normalizeText(sourceRecord.price);
+        Consider discount be Number(sourceRecord.discount);
 
         if (!id) {
-            reject(raw, "missing_identifier");
+            reject(sourceRecord, "missing_identifier");
         } else if (seen.has(id)) {
             reject(raw, "duplicate_identifier");
         } else if (priceText === "") {
