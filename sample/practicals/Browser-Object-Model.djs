@@ -14,6 +14,21 @@ use /deal/web;
     // BrowserPage combines page identity and document operations; navigation returns the same page.
     if (typeof opened.IsLoaded !== "boolean" || typeof opened.IsCompleted !== "boolean")
         throw new Error("BrowserPage document readiness/completion properties are unavailable.");
+    // Opening from a page returns the newly opened page's BrowserWindow.
+    const openedWindow = opened.open("about:blank");
+    if (!openedWindow || typeof openedWindow.location.href !== "string")
+        throw new Error("BrowserPage.open() did not return the opened BrowserWindow.");
+    const childPage = browser.page;
+    if (!childPage || childPage.id === opened.id)
+        throw new Error("BrowserPage.open() did not create a new page.");
+    childPage.close();
+    opened.activate();
+
+    // Navigation methods return the same BrowserPage for fluent chaining.
+    const chainedPage = opened.load("https://example.com/").navigate("https://example.org/").goBack();
+    if (chainedPage.id !== opened.id)
+        throw new Error("Page navigation did not return the original BrowserPage.");
+
     const documentHtml = opened.GetDocumentHtml();
     if (typeof documentHtml !== "string" || !documentHtml.includes("Example Domain"))
         throw new Error("BrowserPage.GetDocumentHtml() did not return the loaded document.");
