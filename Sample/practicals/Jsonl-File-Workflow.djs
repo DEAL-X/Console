@@ -15,7 +15,7 @@ Use /console;
         { id: 3, name: "Edsger", active: true }
     ];
 
-    Consider file be File(Temporary.path("deal-jsonl-workflow.jsonl"));
+    Consider file be new File(Temporary.path("deal-jsonl-workflow.jsonl"));
     file records = records;
 
     Consider restored be array from(file records);
