@@ -8,6 +8,7 @@
 Use /deal/core;
 Use /deal/make;
 Use /deal/data;
+Use /deal/data/file;
 
 {
     const retrievedAt = "2026-11-11T00:00:00Z";
