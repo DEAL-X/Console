@@ -3,10 +3,13 @@
 use /deal/web;
 {
     browser navigate("https://example.org/");
-    const url = browser tab url;
+    const tab = browser.tab;
+    const url = tab url;
+    const isLoaded = tab IsLoaded;
+    const isCompleted = tab IsCompleted;
 
     if (typeof url !== "string" || !url.includes("example.org"))
         throw new Error("browser.tab navigate() did not navigate the current tab.");
 
-    Print { url: url };
+    Print { url: url, loaded: isLoaded, completed: isCompleted };
 }
