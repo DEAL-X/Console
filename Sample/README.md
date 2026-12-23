@@ -51,7 +51,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Browser-Object-Model — use the shared BrowserModelBase API; Browser.Open creates a page, BrowserPage.Open resets history and navigates the same page, and the navigation methods return BrowserPage.
 - Browser-Driver — verify the unified BrowserPage API across Chrome, Edge, and Firefox.
 - Web-Scraping-1 — reuse one browser.page to collect page titles and heading markup.
-- Web-Scraping-2 — collect a bounded number of search-result pages and persist unique records.
+- Web-Scraping-2 — follow Google SERP pagination, extract unique result titles, URLs, displayed URLs, and descriptions, and append each result to a JSONL file.
 - Website-Collecting — fetch JSON from multiple endpoints.
 - Api-Catalog-Collection — normalize a small public JSON API response and save a JSONL snapshot.
 - Inventory-Report — calculate inventory value and identify items below reorder levels.
