@@ -73,7 +73,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Task-Board — summarize work by status and priority.
 - Nested-Data-Transformation — flatten nested data and calculate grouped totals.
 - Json-Configuration — persist and restore a JSON configuration file.
-- By-Invocation — execute constructor arguments, mixed positional/named function arguments, and empty method calls with the `by` instruction; its runtime assertion verifies that the first positional argument is preserved, and it is included in the deterministic sample regression set.
+- By-Invocation — execute constructor arguments, mixed positional/named function arguments, empty calls, and suffix-style method calls with the `by` instruction; runtime assertions verify argument preservation and method invocation, and it is included in the deterministic sample regression set.
 
 ## Host requirements
 
