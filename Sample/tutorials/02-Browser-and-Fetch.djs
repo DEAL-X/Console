@@ -16,7 +16,7 @@ Consider documentText be page GetDocumentText();
 Consider firstHeading be page Window Document QuerySelector "h1";
 Print { loaded: documentReady, completed: pageCompleted, documentLength: documentText.length };
 
-// Browser convenience methods are synchronous.
+// BrowserPage navigation methods are synchronous.
 page Navigate https://example.org/;
 page GoBack();
 
