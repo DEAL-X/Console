@@ -65,7 +65,7 @@ Use /deal/data/file;
                 title: title,
                 price: Number(priceText),
                 discount: discount,
-                final_price: Number((Number(priceText) * (1 - discount / 100)).toFixed(2)),
+                final_price: Number((Number(priceText) * (1 - discount * 0.01)).toFixed(2)),
                 source_url: raw.source_url,
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
