@@ -14,17 +14,14 @@ use /deal/web;
     // BrowserPage combines page identity and document operations; navigation returns the same page.
     if (typeof opened.IsLoaded !== "boolean" || typeof opened.IsCompleted !== "boolean")
         throw new Error("BrowserPage document readiness/completion properties are unavailable.");
-    // Opening from a page returns the newly opened page's BrowserWindow.
-    const openedWindow = opened.open("about:blank");
-    if (!openedWindow || typeof openedWindow.location.href !== "string")
-        throw new Error("BrowserPage.open() did not return the opened BrowserWindow.");
-    const childPage = browser.page;
-    if (!childPage || childPage.id === opened.id)
-        throw new Error("BrowserPage.open() did not create a new page.");
-    childPage.close();
+    // BrowserPage.open() navigates this same page and replaces its previous history.
+    const reopened = opened.open("about:blank");
+    if (!reopened || reopened.id !== opened.id || reopened !== opened)
+        throw new Error("BrowserPage.open() did not return the same BrowserPage.");
+    opened.load("https://example.com/");
     opened.activate();
 
-    // Navigation methods return the same BrowserPage for fluent chaining.
+    // Open, Load, and navigation methods return the same BrowserPage for fluent chaining.
     const chainedPage = opened.load("https://example.com/").navigate("https://example.org/").goBack();
     if (chainedPage.id !== opened.id)
         throw new Error("Page navigation did not return the original BrowserPage.");
@@ -68,9 +65,9 @@ use /deal/web;
     if (browser.page.id !== fetched.id)
         throw new Error("browser.page did not follow BrowserPage.activate().");
 
-    // load() replaces the document; navigate() adds a history entry.
-    browser.page.load("https://example.com/");
-    browser.page.navigate("https://example.org/");
+    // open() replaces the page's previous history; load()/navigate() navigate normally and add history.
+    browser.page.open("https://example.com/");
+    browser.page.load("https://example.org/");
     browser.page.goBack();
 
     // Closing the current page should make the newly selected page current.
