@@ -3,11 +3,12 @@
 
 Use /deal/core;
 Use /deal/data;
+Use /deal/data/file;
 Use /deal/query/select;
 Use /console/displays;
 
 {
-	Consider myCart variable be file temporary path "file-1-sample.txt";
+	Consider myCart variable be new File(temporary path "file-1-sample.txt");
 	myCart append {Name:"Snakes", Count:2, Price:2, Brand:"Guau"};
 	myCart append {Name:"Chocolate", Count:5, Price:2.5, Type:"V", Unit:"Kilo", Desc:"90% coca"};
 	myCart append {Name:"Beverage", Count:3, Price:1.2, Brand:"CocaCola", Desc:"1.5L"};
