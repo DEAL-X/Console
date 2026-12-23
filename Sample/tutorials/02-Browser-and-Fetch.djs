@@ -12,8 +12,9 @@ Consider pageTitle be tab Title;
 Consider pageUrl be tab Url;
 Consider documentReady be tab IsLoaded;
 Consider pageCompleted be tab IsCompleted;
+Consider documentText be tab GetDocumentText();
 Consider firstHeading be tab Window Document QuerySelector "h1";
-Print { loaded: documentReady, completed: pageCompleted };
+Print { loaded: documentReady, completed: pageCompleted, documentLength: documentText.length };
 
 // Browser convenience methods are synchronous.
 tab Navigate https://example.org/;
