@@ -12,7 +12,8 @@ Consider records be [
     { a: 4, b: 24, c: 140 }
 ];
 
-// ORDER BY accepts multiple keys. The first key is the primary sort.
+// ORDER BY accepts multiple keys. The first key is the primary sort; stable
+// secondary-key sorts are applied first so the primary key remains dominant.
 // "des" sorts a descending; "asc" sorts b ascending.
 // LIMIT count, offset skips the first sorted record and returns the next two.
 Consider middleValues be records order by a des, b asc, limit 2, 1;
