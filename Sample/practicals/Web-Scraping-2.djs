@@ -1,6 +1,6 @@
-// Practical: collect search-result cards across a bounded number of pages.
-// This sample intentionally uses the BrowserDocument HTML-string API rather
-// than treating its serialized QuerySelectorAll result as live DOM elements.
+// Practical: collect Google search results from every available SERP page.
+// Extracts each organic result and appends it as one JSONL record.
+// Requires an installed Chrome browser and network access.
 // HOW TO USE:
 // Use /Sample/practicals/Web-Scraping-2;
 
@@ -10,49 +10,104 @@ Use /deal/data/file;
 Use /console;
 
 {
-    const query = "DSL";
-    const page = browser.open("about:blank");
-    const normalFile = File(Temporary.path("normal-serp.jsonl"));
-    const finalFile = File(Temporary.path("final-serp.jsonl"));
-    let address = "https://www.google.com/search?q=" + encodeURIComponent(query);
-    let pageCount = 0;
+    Consider query be "DSL";
+    Consider page be browser.open("about:blank");
+    Consider output be File(Temporary.path("google-serp-" + query + ".jsonl"));
 
-    // Keep the example bounded; a live search page can change its markup at any time.
-    while address and pageCount < 3, begin:
-        page.Navigate(address);
-        pageCount++;
+    // Start a fresh JSONL file. Each append below writes one complete record.
+    output.clear();
 
-        const cards = JSON.parse(page.window.document.querySelectorAll("div[data-rpos]") || "[]");
-        for each markup of cards, begin:
-            Consider linkMatch be /<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(markup);
-            If linkMatch,
-                Consider descriptionMatch be /<div[^>]*data-sncf=["']1["'][^>]*>([\s\S]*?)<\/div>/i.exec(markup);
-                Consider record be {
-                    query: query,
-                    title: linkMatch[2].replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").trim(),
-                    description: descriptionMatch ? descriptionMatch[1].replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").trim() : "",
-                    url: linkMatch[1]
-                };
-                normalFile.append(record);
+    Consider address be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
+    Consider visitedPages be [];
+    Consider pageCount be 0;
+    Consider resultCount be 0;
+
+    // Follow Google's next-page link until no further SERP page is available.
+    While address, begin:
+        If visitedPages.indexOf(address) >= 0,
+            address = null;
+        Else, begin:
+            Append visitedPages, address;
+            page.Navigate(address, 60000);
+            pageCount = pageCount + 1;
+
+            // QuerySelectorAll returns serialized HTML strings, not live DOM elements.
+            Consider cards be JSON.parse(page.window.document.querySelectorAll("div.MjjYud") || "[]");
+
+            For each markup of cards, begin:
+                Consider linkMatch be /<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(markup);
+
+                If linkMatch, begin:
+                    Consider descriptionMatch be /<div[^>]*class=["'][^"']*\bVwiC3b\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(markup);
+                    Consider displayMatch be /<cite\b[^>]*>([\s\S]*?)<\/cite>/i.exec(markup);
+
+                    Consider title be linkMatch[2]
+                        .replace(/<[^>]*>/g, " ")
+                        .replace(/&amp;/g, "&")
+                        .replace(/&quot;/g, """")
+                        .replace(/&#39;/g, "'")
+                        .replace(/&lt;/g, "<")
+                        .replace(/&gt;/g, ">")
+                        .replace(/&nbsp;/g, " ")
+                        .replace(/\s+/g, " ")
+                        .trim();
+
+                    Consider description be descriptionMatch
+                        ? descriptionMatch[1]
+                            .replace(/<[^>]*>/g, " ")
+                            .replace(/&amp;/g, "&")
+                            .replace(/&quot;/g, """")
+                            .replace(/&#39;/g, "'")
+                            .replace(/&lt;/g, "<")
+                            .replace(/&gt;/g, ">")
+                            .replace(/&nbsp;/g, " ")
+                            .replace(/\s+/g, " ")
+                            .trim()
+                        : "";
+
+                    Consider displayedUrl be displayMatch
+                        ? displayMatch[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim()
+                        : "";
+
+                    resultCount = resultCount + 1;
+
+                    output.append({
+                        query: query,
+                        page: pageCount,
+                        rank: resultCount,
+                        title: title,
+                        url: linkMatch[1].replace(/&amp;/g, "&"),
+                        displayedUrl: displayedUrl,
+                        description: description,
+                        source: "Google",
+                        searchPage: address
+                    });
+                End;
+            End;
+
+            // Google normally exposes the next page through a#pnnext.
+            Consider nextMarkup be page.window.document.querySelector("a#pnnext");
+            Consider nextMatch be nextMarkup
+                ? /href=["']([^"']+)["']/i.exec(nextMarkup)
+                : null;
+
+            If nextMatch, begin:
+                Consider nextUrl be nextMatch[1].replace(/&amp;/g, "&");
+                address = /^https?:/i.test(nextUrl)
+                    ? nextUrl
+                    : "https://www.google.com" + nextUrl;
+            End;
+            Else,
+                address = null;
         End;
-
-        const nextMarkup = page.window.document.querySelector("a#pnnext");
-        const nextMatch = nextMarkup && /href=["']([^"']+)["']/i.exec(nextMarkup);
-        if (nextMatch) {
-            const nextUrl = nextMatch[1];
-            address = /^https?:/i.test(nextUrl) ? nextUrl : "https://www.google.com" + nextUrl;
-        } else address = null;
     End;
 
-    // Re-read the JSONL file, remove duplicate URLs, and persist the final records.
-    const finalRecords = [];
-    const seen = new Set();
-    For each record of normalFile.records,
-        If record.url and !seen.has(record.url), begin:
-            seen.add(record.url);
-            Append finalRecords, record;
-        end;
+    page.close();
 
-    finalFile.records = finalRecords;
-    Print { pages: pageCount, records: finalRecords };
+    Print {
+        query: query,
+        pagesVisited: pageCount,
+        resultsSaved: resultCount,
+        outputFile: output.path
+    };
 }
