@@ -27,7 +27,7 @@ command Snippet = function () {
 		console WriteLine("Write your multilines code snippet, then leave two lines empty to execute:");
 		path = Snippet.path;
 		let emp = 0;
-		let f = file path;
+		let f = new File(path);
 		f write "";
 		do {
 			let line = console ReadLine();
@@ -58,7 +58,7 @@ command Snippet.handler(content = null, source = null){
 	if(!content && !source){
 		source = Snippet.path;
 		let emp = 0;
-		let f = file source;
+		let f = new File(source);
 		f write "";
 		do {
 			let line = console ReadLine();
