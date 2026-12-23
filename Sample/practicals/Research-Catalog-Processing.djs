@@ -40,15 +40,15 @@ Use /deal/data/file;
     }
 
     For each item of sourceRecords,
-        Consider id be normalizeText(record.id);
+        Consider id be normalizeText(item.id);
         Consider title be normalizeText(item.title);
         Consider priceText be normalizeText(item.price);
         Consider discount be Number(item.discount);
 
         if (!id) {
-            reject(record, "missing_identifier");
+            reject(item, "missing_identifier");
         } else if (seen.has(id)) {
-            reject(raw, "duplicate_identifier");
+            reject(item, "duplicate_identifier");
         } else if (priceText === "") {
             seen.add(id);
             reject(raw, "missing_price");
@@ -66,7 +66,7 @@ Use /deal/data/file;
                 price: Number(priceText),
                 discount: discount,
                 final_price: Number((Number(priceText) * (1 - discount * 0.01)).toFixed(2)),
-                source_url: raw.source_url,
+                source_url: item.source_url,
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
             });
