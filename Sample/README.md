@@ -25,6 +25,7 @@ The compiler's `by` instruction starts an argument list without parentheses. It 
 myFile be new File by path, "utf8";
 myFunc by "data", path: "/test";
 myFile clear by;
+myFile.clear by;
 ```
 
 ## Tutorials
