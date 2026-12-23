@@ -31,19 +31,19 @@ Use /deal/data/file;
         return String(value).normalize("NFKC").replaceAll("\t", " ").replaceAll("\r", " ").replaceAll("\n", " ").trim().split(" ").filter(Boolean).join(" ");
     }
 
-    function reject(record, reason) {
+    function reject(entry, reason) {
         rejected.push({
             source_url: record.source_url,
-            identifier: normalizeText(record.id),
+            identifier: normalizeText(entry.id),
             reason: reason
         });
     }
 
-    For each record of sourceRecords,
+    For each entry of sourceRecords,
         Consider id be normalizeText(record.id);
-        Consider title be normalizeText(record.title);
-        Consider priceText be normalizeText(record.price);
-        Consider discount be Number(record.discount);
+        Consider title be normalizeText(entry.title);
+        Consider priceText be normalizeText(entry.price);
+        Consider discount be Number(entry.discount);
 
         if (!id) {
             reject(record, "missing_identifier");
