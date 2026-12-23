@@ -11,7 +11,7 @@ Print result;
 
 // Constructor arguments are emitted as a normal JavaScript new-expression.
 Consider path be Temporary.path("by-invocation.txt");
-Consider myFile be new File by path, "utf8";
+Consider myFile be new File by path;
 
 // A trailing BY invokes the member with an empty argument list.
 myFile clear by;
