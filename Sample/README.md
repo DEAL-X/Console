@@ -47,7 +47,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Research-Catalog-Processing — normalize, validate, deduplicate, and persist accepted/rejected records without live acquisition.
 - Collection-Processing — filter, project unquoted property names, remove duplicate records by key, and aggregate structured records.
 - Collection-Query-Paging — combine native filtering, multi-key ordering, paging, projection, and aggregation using local example data.
-- Jsonl-File-Workflow — round-trip JavaScript records through the File.records property.
+- Jsonl-File-Workflow — round-trip JavaScript records through instances of the File class and its records property.
 - Browser-Object-Model — use the shared BrowserModelBase API; Browser.Open creates a page, BrowserPage.Open resets history and navigates the same page, and the navigation methods return BrowserPage.
 - Browser-Driver — verify the unified BrowserPage API across Chrome, Edge, and Firefox.
 - Web-Scraping-1 — reuse one browser.page to collect page titles and heading markup.
