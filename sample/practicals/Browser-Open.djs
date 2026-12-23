@@ -10,5 +10,11 @@ use /deal/web;
     if (typeof url !== "string" || !url.includes("example.com"))
         throw new Error("The location href property did not return a synchronous URL.");
 
-    Print { url: tab.url, title: title, tabId: tab.id };
+    Print {
+        url: tab.url,
+        title: title,
+        tabId: tab.id,
+        loaded: tab.IsLoaded,
+        completed: tab.IsCompleted
+    };
 }
