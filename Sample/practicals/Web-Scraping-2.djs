@@ -26,11 +26,11 @@ Use /console;
     // Follow Google's next-page link until no further SERP page is available.
     While address, begin:
         If visitedPages.indexOf(address) >= 0,
-            address = null;
+            address be null;
         Else, begin:
             Append visitedPages, address;
             page.Navigate(address, 60000);
-            pageCount = pageCount + 1;
+            pageCount be pageCount + 1;
 
             // QuerySelectorAll returns serialized HTML strings, not live DOM elements.
             Consider cards be JSON.parse(page.window.document.querySelectorAll("div.MjjYud") || "[]");
@@ -75,7 +75,7 @@ Use /console;
                             ? displayMatch[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim()
                             : "";
 
-                        resultCount = resultCount + 1;
+                        resultCount be resultCount + 1;
 
                         output.append({
                             query: query,
@@ -100,12 +100,12 @@ Use /console;
 
             If nextMatch, begin:
                 Consider nextUrl be nextMatch[1].replace(/&amp;/g, "&");
-                address = /^https?:/i.test(nextUrl)
+                address be /^https?:/i.test(nextUrl)
                     ? nextUrl
                     : "https://www.google.com" + nextUrl;
             End;
             Else,
-                address = null;
+                address be null;
         End;
     End;
 
