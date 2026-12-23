@@ -6,6 +6,18 @@ DEAL is a **declarative**, **user-friend**, **deterministic**, **explicit**, **h
 
 Start with the [Console sample collection](Sample/README.md). It contains a numbered DEAL-first tutorial path, practical workflows, and host-specific run instructions.
 
+## BY invocation instruction
+
+Use the DEAL `by` instruction to invoke a constructor, function, or method without writing parentheses. It accepts positional and named arguments, and a trailing `by` invokes a method with no arguments:
+
+```deal
+myFile be new File by path, "utf8";
+myFunc by "data", path: "/test";
+myFile clear by;
+```
+
+The constructor compiles to `new File(path, "utf8")`. Calls containing named arguments use `DEAL.invoke` so positional values and named values share the compiler's parameter-metadata handling. Empty member calls compile to ordinary JavaScript method calls.
+
 ## Built-in collection instructions
 
 `select` and `collect` are built-in DEAL **Start instructions**, following the same token/parse/assemble route as other start instructions; they are not registered as function keywords. `distinct` remains a collection suffix instruction. Ordinary property selection and collection no longer require `Use deal/query;`:
