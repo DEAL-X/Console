@@ -2,5 +2,7 @@
 use /deal/web;
 
 Will loadAsync("http://mimfa.net");
-then Log success "finished";
+then begin:
+    Log success ("finished; current tab completed: " + browser.tab.IsCompleted);
+end;
 otherwise Log error argument;
