@@ -47,9 +47,9 @@ use /deal/web;
     if (fetched.id !== opened.id)
         throw new Error("browser.pages.get() returned the wrong page.");
 
-    browser.activate(fetched);
+    fetched.activate();
     if (browser.page.id !== fetched.id)
-        throw new Error("browser.page did not follow browser.activate().");
+        throw new Error("browser.page did not follow BrowserPage.activate().");
 
     // load() replaces the document; navigate() adds a history entry.
     browser.page.load("https://example.com/");
