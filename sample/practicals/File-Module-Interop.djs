@@ -1,10 +1,13 @@
 Use /deal/data;
+Use /deal/data/file;
 
 {
     Consider path is temporary path "deal-file-module-interop-smoke.txt";
     Consider textPath is temporary path "deal-resource-string-interop-smoke.txt";
 
     Consider myFile is new File(path);
+    if (!(myFile instanceof File)) throw new Error("File construction did not create a File instance.");
+
     myFile lines = ["first", "second"];
     if (myFile count !== 2) throw new Error("myFile.lines did not pass a JavaScript array to SetFileLines.");
 
