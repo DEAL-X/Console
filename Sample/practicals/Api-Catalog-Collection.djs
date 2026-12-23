@@ -19,7 +19,7 @@ fetchAsync https://jsonplaceholder.typicode.com/posts?_limit=5, then begin:
             summary: String(post.body || "").replace(/\s+/g, " ").trim()
         }));
 
-        const output be File(Temporary path "deal-api-catalog.jsonl");
+        const output be new File(Temporary path "deal-api-catalog.jsonl");
         output fields be catalog;
 
         Print {
