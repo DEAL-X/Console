@@ -4,6 +4,7 @@
 
 Use /deal/core;
 Use /deal/data;
+Use /deal/data/file;
 Use /deal/query;
 Use /deal/query/select;
 Use /console;
