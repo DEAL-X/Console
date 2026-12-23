@@ -19,6 +19,7 @@ Use /console;
 
     Consider address be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
     Consider visitedPages be [];
+    Consider seenUrls be [];
     Consider pageCount be 0;
     Consider resultCount be 0;
 
@@ -38,50 +39,56 @@ Use /console;
                 Consider linkMatch be /<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(markup);
 
                 If linkMatch, begin:
-                    Consider descriptionMatch be /<div[^>]*class=["'][^"']*\bVwiC3b\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(markup);
-                    Consider displayMatch be /<cite\b[^>]*>([\s\S]*?)<\/cite>/i.exec(markup);
+                    Consider resultUrl be linkMatch[1].replace(/&amp;/g, "&");
 
-                    Consider title be linkMatch[2]
-                        .replace(/<[^>]*>/g, " ")
-                        .replace(/&amp;/g, "&")
-                        .replace(/&quot;/g, """")
-                        .replace(/&#39;/g, "'")
-                        .replace(/&lt;/g, "<")
-                        .replace(/&gt;/g, ">")
-                        .replace(/&nbsp;/g, " ")
-                        .replace(/\s+/g, " ")
-                        .trim();
+                    If seenUrls.indexOf(resultUrl) < 0, begin:
+                        Append seenUrls, resultUrl;
 
-                    Consider description be descriptionMatch
-                        ? descriptionMatch[1]
+                        Consider descriptionMatch be /<div[^>]*class=["'][^"']*\bVwiC3b\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(markup);
+                        Consider displayMatch be /<cite\b[^>]*>([\s\S]*?)<\/cite>/i.exec(markup);
+
+                        Consider title be linkMatch[2]
                             .replace(/<[^>]*>/g, " ")
                             .replace(/&amp;/g, "&")
-                            .replace(/&quot;/g, """")
+                            .replace(/&quot;/g, String.fromCharCode(34))
                             .replace(/&#39;/g, "'")
                             .replace(/&lt;/g, "<")
                             .replace(/&gt;/g, ">")
                             .replace(/&nbsp;/g, " ")
                             .replace(/\s+/g, " ")
-                            .trim()
-                        : "";
+                            .trim();
 
-                    Consider displayedUrl be displayMatch
-                        ? displayMatch[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim()
-                        : "";
+                        Consider description be descriptionMatch
+                            ? descriptionMatch[1]
+                                .replace(/<[^>]*>/g, " ")
+                                .replace(/&amp;/g, "&")
+                                .replace(/&quot;/g, String.fromCharCode(34))
+                                .replace(/&#39;/g, "'")
+                                .replace(/&lt;/g, "<")
+                                .replace(/&gt;/g, ">")
+                                .replace(/&nbsp;/g, " ")
+                                .replace(/\s+/g, " ")
+                                .trim()
+                            : "";
 
-                    resultCount = resultCount + 1;
+                        Consider displayedUrl be displayMatch
+                            ? displayMatch[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim()
+                            : "";
 
-                    output.append({
-                        query: query,
-                        page: pageCount,
-                        rank: resultCount,
-                        title: title,
-                        url: linkMatch[1].replace(/&amp;/g, "&"),
-                        displayedUrl: displayedUrl,
-                        description: description,
-                        source: "Google",
-                        searchPage: address
-                    });
+                        resultCount = resultCount + 1;
+
+                        output.append({
+                            query: query,
+                            page: pageCount,
+                            rank: resultCount,
+                            title: title,
+                            url: resultUrl,
+                            displayedUrl: displayedUrl,
+                            description: description,
+                            source: "Google",
+                            searchPage: address
+                        });
+                    End;
                 End;
             End;
 
