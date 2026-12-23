@@ -29,6 +29,8 @@ use /deal/web;
     if (chainedPage.id !== opened.id)
         throw new Error("Page navigation did not return the original BrowserPage.");
 
+    const isLoaded = opened.IsLoaded;
+    const isCompleted = opened.IsCompleted;
     const documentHtml = opened.GetDocumentHtml();
     if (typeof documentHtml !== "string" || !documentHtml.includes("Example Domain"))
         throw new Error("BrowserPage.GetDocumentHtml() did not return the loaded document.");
@@ -89,8 +91,8 @@ use /deal/web;
         online: online,
         pageCountBeforeClose: pages.count || pages.length,
         browserVersion: String(version),
-        isLoaded: opened.IsLoaded,
-        isCompleted: opened.IsCompleted
+        isLoaded: isLoaded,
+        isCompleted: isCompleted
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
