@@ -9,14 +9,14 @@ use /deal/web;
     const opened = browser open("https://example.com/");
 
     if (!opened || !opened.id)
-        throw new Error("browser.open() did not return a BrowserTab.");
+        throw new Error("browser.open() did not return a BrowserPage.");
 
-    // BrowserTab combines tab identity and all page/document operations.
+    // BrowserPage combines page identity and all page/document operations.
     if (typeof opened.IsLoaded !== "boolean" || typeof opened.IsCompleted !== "boolean")
-        throw new Error("BrowserTab document readiness/completion properties are unavailable.");
+        throw new Error("BrowserPage document readiness/completion properties are unavailable.");
     const documentHtml = opened.GetDocumentHtml();
     if (typeof documentHtml !== "string" || !documentHtml.includes("Example Domain"))
-        throw new Error("BrowserTab.GetDocumentHtml() did not return the loaded document.");
+        throw new Error("BrowserPage.GetDocumentHtml() did not return the loaded document.");
 
     // Browser properties return native values synchronously.
     const title = opened.window.document.title;
@@ -39,27 +39,27 @@ use /deal/web;
     if (stored !== "ok")
         throw new Error("The window.localStorage proxy did not round-trip a value.");
 
-    const tabs = browser.tabs;
-    if (!Array.isArray(tabs) && typeof tabs.count !== "number")
-        throw new Error("browser.tabs did not return a synchronous collection.");
+    const pages = browser.pages;
+    if (!Array.isArray(pages) && typeof pages.count !== "number")
+        throw new Error("browser.pages did not return a synchronous collection.");
 
-    const fetched = browser.tabs.get(opened.id);
+    const fetched = browser.pages.get(opened.id);
     if (fetched.id !== opened.id)
-        throw new Error("browser.tabs.get() returned the wrong tab.");
+        throw new Error("browser.pages.get() returned the wrong page.");
 
     browser.activate(fetched);
-    if (browser.tab.id !== fetched.id)
-        throw new Error("browser.tab did not follow browser.activate().");
+    if (browser.page.id !== fetched.id)
+        throw new Error("browser.page did not follow browser.activate().");
 
     // load() replaces the document; navigate() adds a history entry.
-    browser.tab.load("https://example.com/");
-    browser.tab.navigate("https://example.org/");
-    browser.tab.goBack();
+    browser.page.load("https://example.com/");
+    browser.page.navigate("https://example.org/");
+    browser.page.goBack();
 
-    // Closing the current tab should make the newly selected tab current.
-    browser.tab.close();
-    if (!browser.tab || browser.tab.id !== anchor.id)
-        throw new Error("browser.tab did not refer to the tab selected after closing the current tab.");
+    // Closing the current page should make the newly selected page current.
+    browser.page.close();
+    if (!browser.page || browser.page.id !== anchor.id)
+        throw new Error("browser.page did not refer to the page selected after closing the current page.");
 
     const version = browser.runtime.getVersion();
     if (!version)
@@ -72,15 +72,15 @@ use /deal/web;
         href: href,
         width: width,
         online: online,
-        tabCountBeforeClose: tabs.count || tabs.length,
+        tabCountBeforeClose: pages.count || pages.length,
         browserVersion: String(version),
         isLoaded: opened.IsLoaded,
         isCompleted: opened.IsCompleted
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
-    // const selected = browser.tab.Open(JSON.stringify({ multiple: true }));
+    // const selected = browser.page.Open(JSON.stringify({ multiple: true }));
     // const fileInfo = selected[0].GetFile();
-    // const saveHandle = browser.tab.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
+    // const saveHandle = browser.page.Save(JSON.stringify({ suggestedName: "deal-output.txt" }));
     // saveHandle.WriteText("Created through the native File System Access API.");
 }
