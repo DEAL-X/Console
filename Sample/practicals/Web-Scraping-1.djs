@@ -1,7 +1,7 @@
 // Practical: collect page titles and heading markup from several websites.
 // Requires an installed Chrome browser (the default Browser driver).
 // HOW TO USE:
-// Use /Sample/practicals/Web-Scraping-1;
+// Use /sample/practicals/Web-Scraping-1;
 
 Use /deal/core;
 Use /deal/web;

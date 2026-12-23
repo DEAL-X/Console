@@ -1,5 +1,5 @@
 // HOW TO USE:
-// Use /Sample/practicals/Shopping-Cart;
+// Use /sample/practicals/Shopping-Cart;
 
 Use /deal/core;
 Use /deal/data;

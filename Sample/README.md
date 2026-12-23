@@ -12,8 +12,8 @@ The sample collection is organized as a learning path and by purpose:
 From the Console host, use one of these directories:
 
 - Use /Sample; — browse all tutorials and practicals.
-- Use /Sample/tutorials; — browse the numbered tutorial sequence.
-- Use /Sample/practicals; — browse practical workflows.
+- Use /sample/tutorials; — browse the numbered tutorial sequence.
+- Use /sample/practicals; — browse practical workflows.
 
 Each launcher lists the available source files with numbers. Enter a number, then choose whether to execute the selected sample. Choosing No compiles the source and prints the generated JavaScript without executing it.
 

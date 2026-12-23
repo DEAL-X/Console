@@ -1,7 +1,7 @@
 // Practical: fetch a small JSON catalog and persist a normalized JSONL snapshot.
 // Requires network access to the public JSONPlaceholder test API.
 // HOW TO USE:
-// Use /Sample/practicals/Api-Catalog-Collection;
+// Use /sample/practicals/Api-Catalog-Collection;
 
 Use /deal/core;
 Use /deal/web;

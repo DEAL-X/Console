@@ -3,7 +3,7 @@
 // the DEAL research article. It performs no live acquisition.
 // The output is split into accepted JSONL records and an explicit rejection log.
 // HOW TO USE:
-// Use /Sample/practicals/Research-Catalog-Processing;
+// Use /sample/practicals/Research-Catalog-Processing;
 
 Use /deal/core;
 Use /deal/make;
