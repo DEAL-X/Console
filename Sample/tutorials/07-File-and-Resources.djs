@@ -5,7 +5,7 @@ Use /deal/core;
 Use /deal/data/temporary;
 Use /deal/data/file;
 
-Consider notes be File(Temporary.path("deal-tutorial-notes.txt"));
+Consider notes be new File(Temporary.path("deal-tutorial-notes.txt"));
 notes.write("DEAL.JS tutorial notes");
 notes.append("First note");
 notes.append("Second note");
