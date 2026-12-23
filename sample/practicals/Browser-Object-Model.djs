@@ -11,6 +11,13 @@ use /deal/web;
     if (!opened || !opened.id)
         throw new Error("browser.open() did not return a BrowserTab.");
 
+    // BrowserTab combines tab identity and all page/document operations.
+    if (typeof opened.IsLoaded !== "boolean" || typeof opened.IsCompleted !== "boolean")
+        throw new Error("BrowserTab document readiness/completion properties are unavailable.");
+    const documentHtml = opened.GetDocumentHtml();
+    if (typeof documentHtml !== "string" || !documentHtml.includes("Example Domain"))
+        throw new Error("BrowserTab.GetDocumentHtml() did not return the loaded document.");
+
     // Browser properties return native values synchronously.
     const title = opened.window.document.title;
     const href = opened.window.location.href;
@@ -66,7 +73,9 @@ use /deal/web;
         width: width,
         online: online,
         tabCountBeforeClose: tabs.count || tabs.length,
-        browserVersion: String(version)
+        browserVersion: String(version),
+        isLoaded: opened.IsLoaded,
+        isCompleted: opened.IsCompleted
     };
 
     // Optional manual checks. These invoke Chromium's native file pickers.
