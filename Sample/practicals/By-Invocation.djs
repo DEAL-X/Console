@@ -7,6 +7,8 @@ function myFunc(data, path) => data + path;
 
 // Positional and named arguments are normalized through DEAL.invoke.
 Consider result be myFunc by "data", path: "/test";
+If result !== "data/test",
+    throw new Error("BY did not preserve the first positional argument: " + result);
 Print result;
 
 // Constructor arguments are emitted as a normal JavaScript new-expression.
