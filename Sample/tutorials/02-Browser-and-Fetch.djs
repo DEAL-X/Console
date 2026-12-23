@@ -10,7 +10,10 @@ Use /deal/web;
 Consider tab be browser open https://example.com/;
 Consider pageTitle be tab Title;
 Consider pageUrl be tab Url;
+Consider documentReady be tab IsLoaded;
+Consider pageCompleted be tab IsCompleted;
 Consider firstHeading be tab Window Document QuerySelector "h1";
+Print { loaded: documentReady, completed: pageCompleted };
 
 // Browser convenience methods are synchronous.
 tab Navigate https://example.org/;
