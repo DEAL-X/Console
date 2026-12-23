@@ -17,6 +17,16 @@ From the Console host, use one of these directories:
 
 Each launcher lists the available source files with numbers. Enter a number, then choose whether to execute the selected sample. Choosing No compiles the source and prints the generated JavaScript without executing it.
 
+## Function and method invocation
+
+The compiler's `by` instruction starts an argument list without parentheses. It supports constructor calls, mixed positional/named function arguments, and empty method calls:
+
+```deal
+myFile be new File by path, "utf8";
+myFunc by "data", path: "/test";
+myFile clear by;
+```
+
 ## Tutorials
 
 1. Getting started — variables, iteration, and declarative instructions.
