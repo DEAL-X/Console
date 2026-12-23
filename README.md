@@ -14,6 +14,7 @@ Use the DEAL `by` instruction to invoke a constructor, function, or method witho
 myFile be new File by path, "utf8";
 myFunc by "data", path: "/test";
 myFile clear by;
+myFile.clear by;
 ```
 
 The constructor compiles to `new File(path, "utf8")`. Calls containing named arguments use `DEAL.invoke` so positional values and named values share the compiler's parameter-metadata handling. Empty member calls compile to ordinary JavaScript method calls.
