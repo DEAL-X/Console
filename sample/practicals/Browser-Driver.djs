@@ -18,6 +18,8 @@ use /deal/web;
     openedTab navigate("data:text/html,%3Ctitle%3EDEAL%20driver%20navigated%3C/title%3E%3Cp%3Ecommon%20navigation%3C/p%3E");
     if (String(openedTab title) !== "DEAL driver navigated")
         throw new Error(driverName + " did not navigate the page.");
+    if (typeof openedTab.IsLoaded !== "boolean" || typeof openedTab.IsCompleted !== "boolean")
+        throw new Error(driverName + " did not expose BrowserTab completion properties.");
 
     if (not browser.tabs or typeof browser.tabs.count !== "number" or browser.tabs.count < 1)
         throw new Error(driverName + " did not return the browser.tab collection.");
@@ -39,6 +41,8 @@ use /deal/web;
         initialTabId: initialTab ? initialTab id : null,
         closedTabId: openedTab id,
         currentTabId: currentTab.id,
-        tabCountAfterClose: browser.tabs count
+        tabCountAfterClose: browser.tabs count,
+        isLoaded: currentTab.IsLoaded,
+        isCompleted: currentTab.IsCompleted
     };
 }
