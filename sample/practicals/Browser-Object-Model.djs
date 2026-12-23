@@ -72,7 +72,7 @@ use /deal/web;
         href: href,
         width: width,
         online: online,
-        tabCountBeforeClose: pages.count || pages.length,
+        pageCountBeforeClose: pages.count || pages.length,
         browserVersion: String(version),
         isLoaded: opened.IsLoaded,
         isCompleted: opened.IsCompleted

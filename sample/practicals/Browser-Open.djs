@@ -13,7 +13,7 @@ use /deal/web;
     Print {
         url: page.url,
         title: title,
-        tabId: page.id,
+        pageId: page.id,
         loaded: page.IsLoaded,
         completed: page.IsCompleted
     };

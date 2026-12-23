@@ -2,7 +2,7 @@
 // browser.page is now available immediately (auto-creates a page if needed).
 use /deal/web;
 {
-    browser navigate("https://example.org/");
+    browser.page navigate("https://example.org/");
     const page = browser.page;
     const url = page url;
     const isLoaded = page IsLoaded;
