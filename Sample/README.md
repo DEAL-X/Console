@@ -70,6 +70,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Task-Board — summarize work by status and priority.
 - Nested-Data-Transformation — flatten nested data and calculate grouped totals.
 - Json-Configuration — persist and restore a JSON configuration file.
+- By-Invocation — demonstrate constructor arguments, mixed positional/named function arguments, and empty method calls with the `by` instruction.
 
 ## Host requirements
 
