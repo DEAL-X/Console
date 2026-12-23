@@ -39,7 +39,7 @@ Use /deal/data/file;
         });
     }
 
-    for each record of sourceRecords,
+    For each record of sourceRecords,
         Consider id be normalizeText(record.id);
         Consider title be normalizeText(record.title);
         Consider priceText be normalizeText(record.price);
