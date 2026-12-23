@@ -17,7 +17,7 @@ Use /console/displays;
 	myCart append {Name:"Chocolate", Count:0.75, Price:2, Type:"V", Unit:"Kilo", Desc:"80% coca"};
 
 	print "The myCart variable is a file contains:";
-	print myCart read it;
+	print myCart read by;
 	Variable query be null;
 	do {
 		query be (prompt "Search a word in cart to compute the price (leave empty to jump): ")?.toLowerCase();
