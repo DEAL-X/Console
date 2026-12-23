@@ -17,4 +17,9 @@ Consider myFile be new File by path;
 
 // A trailing BY invokes the member with an empty argument list.
 myFile clear by;
-Print "Constructor and empty method invocation completed.";
+
+// BY also supports suffix-style member access.
+Consider trimmed be " data ".trim by;
+If trimmed !== "data",
+    throw new Error("BY did not compile a suffix-method invocation correctly.");
+Print "Constructor, empty method, and suffix-method invocations completed.";
