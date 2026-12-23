@@ -11,7 +11,7 @@ Use /console;
 
 {
     const query = "DSL";
-    const tab = browser.open("about:blank");
+    const page = browser.open("about:blank");
     const normalFile = File(Temporary.path("normal-serp.jsonl"));
     const finalFile = File(Temporary.path("final-serp.jsonl"));
     let address = "https://www.google.com/search?q=" + encodeURIComponent(query);
@@ -19,10 +19,10 @@ Use /console;
 
     // Keep the example bounded; a live search page can change its markup at any time.
     while address and pageCount < 3, begin:
-        tab.Navigate(address);
+        page.Navigate(address);
         pageCount++;
 
-        const cards = JSON.parse(tab.window.document.querySelectorAll("div[data-rpos]") || "[]");
+        const cards = JSON.parse(page.window.document.querySelectorAll("div[data-rpos]") || "[]");
         for each markup of cards, begin:
             Consider linkMatch be /<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(markup);
             If linkMatch,
@@ -36,7 +36,7 @@ Use /console;
                 normalFile.append(record);
         End;
 
-        const nextMarkup = tab.window.document.querySelector("a#pnnext");
+        const nextMarkup = page.window.document.querySelector("a#pnnext");
         const nextMatch = nextMarkup && /href=["']([^"']+)["']/i.exec(nextMarkup);
         if (nextMatch) {
             const nextUrl = nextMatch[1];

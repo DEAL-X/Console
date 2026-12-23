@@ -14,14 +14,14 @@ Use /console;
     ];
     Consider results be [];
 
-    // Open one tab and reuse the same BrowserTab for each address.
-    Consider tab be browser.open("about:blank");
+    // Open one page and reuse the same BrowserPage for each address.
+    Consider page be browser.open("about:blank");
     For each url of urls,
         Try,
-            tab.Navigate(url);
-            Consider title be tab.Title;
-            Consider headings be tab.Window.Document.QuerySelectorAll("h1, h2, h3");
-            Append results, { url: tab.Url, title: title, headings: JSON.parse(headings || "[]") };
+            page.Navigate(url);
+            Consider title be page.Title;
+            Consider headings be page.Window.Document.QuerySelectorAll("h1, h2, h3");
+            Append results, { url: page.Url, title: title, headings: JSON.parse(headings || "[]") };
         Catch problem,
             Log.warning "Could not scrape " + url + ": " + problem;
 

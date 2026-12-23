@@ -91,12 +91,12 @@ Consider posted be fetch("https://example.com/api", {
     body: JSON.stringify({ name: "DEAL" })
 });
 
-Consider tab be browser.load("https://example.com/");
-Print tab.title;
-Print tab.evaluate("document.title");
-Print tab.getDocumentHtml();
-Print tab.IsLoaded;
-Print tab.IsCompleted;
+Consider page be browser.page.load("https://example.com/");
+Print page.title;
+Print page.evaluate("document.title");
+Print page.getDocumentHtml();
+Print page.IsLoaded;
+Print page.IsCompleted;
 ```
 
 Use `fetchAsync()`, response readers such as `jsonAsync()`/`textAsync()`, and browser methods such as `loadAsync()` when a Promise is needed. Compose them with JavaScript `await` or DEAL's `WILL` structure. The non-`Async` forms are synchronous and block until the operation completes.
@@ -146,9 +146,9 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - `redirect: "follow"` is supported by the transport's default handler. `manual` and `error` are not yet implemented with full browser semantics.
 - `AbortSignal` cancellation is bridged through the injected host object's `Abort` method; host cancellation/timeout exceptions are thrown by synchronous calls and reject the corresponding asynchronous calls.
 - `FormData`, `Blob`, URLSearchParams bodies, browser-managed cookies, and opaque responses require further parity work before claiming full browser Fetch conformance.
-- The public `BrowserTab` object combines tab identity, document evaluation, navigation, and file-picker operations; there is no separate public `BrowserPage` wrapper. The internal `BrowserTabSession` is only the protocol transport/session implementation.
+- The public `BrowserPage` object combines page identity, document evaluation, navigation, and file-picker operations; there is no separate public `BrowserPage` wrapper. The internal `BrowserPageSession` is only the protocol transport/session implementation.
 - Browser `window` and `document` objects are remote protocol-backed proxies, not local in-process DOM objects. Native properties, nested objects, indexed access, assignments, and method calls are exposed through `browser.window`; these synchronous operations still communicate with the selected browser. Use `page.evaluate(...)` when one explicit page-side script is clearer. Explicit `...Async()` counterparts remain available.
-- `load()` creates a new tab in the already-running Chromium instance. It does not silently attach to an arbitrary existing tab.
+- `load()` creates a new page in the already-running Chromium instance. It does not silently attach to an arbitrary existing page.
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
 The browser connection uses the Chrome DevTools Protocol over WebSocket and does not add Playwright, Selenium, or a second browser runtime.
