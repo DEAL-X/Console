@@ -66,7 +66,7 @@ Use /console;
             For each item of projected, begin:
                 If item.url and not seenUrls.has(item.url), begin:
                     seenUrls.add(item.url);
-                    resultCount = resultCount + 1;
+                    resultCount be resultCount + 1;
 
                     output.append({
                         query: query,
