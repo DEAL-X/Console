@@ -54,7 +54,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 
 ## Practical workflows
 
-- Comparer — compare text values using the Console host.
+- Selector-Operations — exercise `all`, `any`, `one`, nested property paths, object predicates, `select` projections, and array-like DOM collections using deterministic fixtures.\n- Comparer — compare text values using the Console host.
 - Shopping-Cart — append structured cart records, search them, and calculate totals interactively.
 - Search-in-Folder — inspect a local directory and select matching paths; it prompts for the directory and search expression.
 - Research-Catalog-Processing — normalize, validate, deduplicate, and persist accepted/rejected records without live acquisition.
@@ -64,7 +64,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 - Browser-Object-Model — use the shared BrowserPage API inherited by Browser; Browser.Open creates a page, BrowserPage.Open resets history and navigates the same page, and the navigation methods return BrowserPage.
 - Browser-Driver — verify the unified BrowserPage API across Chrome, Edge, and Firefox.
 - Web-Scraping-1 — reuse one browser.page to collect page titles and heading markup.
-- Web-Scraping-2 — follow Google SERP pagination, extract unique result titles, URLs, displayed URLs, and descriptions, and append each result to a JSONL file.
+- Web-Scraping-2 — use `all`, `one`, `any`, and built-in `select` against live browser DOM elements; follow Google SERP pagination and save unique titles, URLs, displayed URLs, and descriptions as JSONL without regex or XPath parsing.
 - Website-Collecting — fetch JSON from multiple endpoints.
 - Api-Catalog-Collection — normalize a small public JSON API response and save a JSONL snapshot.
 - Inventory-Report — calculate inventory value and identify items below reorder levels.
@@ -78,7 +78,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 ## Host requirements
 
 - The Console host sets `ApplicationDirectory` to `AppContext.BaseDirectory`; use `/deal/...`, `/console/...`, and `/Sample/...` for resources installed with the application. Unprefixed paths such as `fixtures/data.json` remain relative to the process working directory.
-- Samples that use the optional `Select` namespace should explicitly import `Use /deal/query/select;`; built-in SELECT/COLLECT syntax remains compiler functionality. The DEAL.JS project includes this module in its host output so the application-root import is available to Console and other referencing applications.
+- Samples that use the optional `Select` namespace should explicitly import `Use /deal/query/select;`; built-in SELECT/COLLECT syntax remains compiler functionality. Selector commands are loaded with `Use /deal/query;`; `all` returns every match, `one` returns the first match or null, and `any` returns a scalar only when exactly one match exists. The DEAL.JS project includes this module in its host output so the application-root import is available to Console and other referencing applications.
 - Browser practicals require a working browser driver and an installed browser. Network examples require network access.
 - `browser.open(url)` creates a new page and returns a `BrowserPage`; `browser.page.open(url)` navigates the same page after clearing its complete history. `browser.load(url)` and `browser.page.load(url)` navigate the current page normally. The shared navigation methods return the affected `BrowserPage` for chaining. Full-history reset is supported by Chrome and Edge; Firefox's current WebDriver BiDi session does not expose the required reset operation. File picker operations are named `OpenFiles` and `SaveFile`. `browser.pages` is the collection of page handles. `IsLoaded` reports document readiness, while `IsCompleted` reports the page completion monitor state after document readiness, tracked requests/resources, and a quiet DOM interval.
 - `./` and `../` resolve relative to the source file declaring the resource request. File examples import `Use /deal/data/file;` and instantiate the class with `new File(path)`; its methods and properties delegate to `application.Engine.Resource`.
