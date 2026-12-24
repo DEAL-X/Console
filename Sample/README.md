@@ -54,7 +54,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 
 ## Practical workflows
 
-- Selector-Operations — exercise `all`, `any`, `one`, nested property paths, object predicates, `select` projections, and array-like DOM collections using deterministic fixtures.
+- Selector-Operations — exercise `all`, `any`, `one`, nested property paths, recursive object predicates, regular-expression matching, `select` projections, and array-like DOM collections using deterministic fixtures.
 - Comparer — compare text values using the Console host.
 - Shopping-Cart — append structured cart records, search them, and calculate totals interactively.
 - Search-in-Folder — inspect a local directory and select matching paths; it prompts for the directory and search expression.
