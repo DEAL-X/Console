@@ -20,7 +20,7 @@ Use /console;
     Consider document be page.window.document;
 
     // A deterministic page verifies the actions loaded by /deal/web.
-    document.body.innerHTML = '<main><h1>DEAL.JS actions</h1><input id="query"><button id="run" onclick="document.querySelector(\'#status\').textContent = document.querySelector(\'#query\').value">Apply</button><p id="status"></p></main>';
+    document.body.innerHTML = '<main><h1>DEAL.JS actions</h1><form id="form" onsubmit="event.preventDefault(); document.querySelector(\'#status\').textContent = document.querySelector(\'#query\').value + \' submitted\'"><input id="query"><button id="run" type="button" onclick="document.querySelector(\'#status\').textContent = document.querySelector(\'#query\').value">Apply</button></form><p id="status"></p></main>';
 
     Consider searchBox be one("#query", document);
     Consider runButton be one("#run", document);
@@ -32,7 +32,11 @@ Use /console;
     click(runButton);
 
     If one("#status", document).textContent is not "DEAL.JS",
-        throw "The web action commands did not dispatch the expected DOM interaction.";
+        throw "The click action did not dispatch the expected DOM interaction.";
+
+    submit(one("#form", document));
+    If one("#status", document).textContent is not "DEAL.JS submitted",
+        throw "The submit action did not submit the form.";
 
     // Scrape each website with DEAL selectors; no serialized HTML or regex parsing.
     For each url of urls,
