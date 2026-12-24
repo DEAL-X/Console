@@ -51,13 +51,13 @@ Use /deal/data/file;
             reject(item, "duplicate_identifier");
         } else if (priceText === "") {
             seen.add(id);
-            reject(raw, "missing_price");
+            reject(item, "missing_price");
         } else if (!Number.isFinite(Number(priceText)) || Number(priceText) < 0) {
             seen.add(id);
-            reject(raw, "invalid_price");
+            reject(item, "invalid_price");
         } else if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
             seen.add(id);
-            reject(raw, "out_of_range_discount");
+            reject(item, "out_of_range_discount");
         } else {
             seen.add(id);
             accepted.push({
