@@ -31,19 +31,19 @@ Use /deal/data/file;
         return String(value).normalize("NFKC").replaceAll("\t", " ").replaceAll("\r", " ").replaceAll("\n", " ").trim().split(" ").filter(Boolean).join(" ");
     }
 
-    function reject(item, reason) {
+    function reject(record, reason) {
         rejected.push({
             source_url: record.source_url,
-            identifier: normalizeText(item.id),
+            identifier: normalizeText(record.id),
             reason: reason
         });
     }
 
-    For each item of sourceRecords,
-        Consider id be normalizeText(item.id);
-        Consider title be normalizeText(item.title);
-        Consider priceText be normalizeText(item.price);
-        Consider discount be Number(item.discount);
+    For each raw of sourceRecords,
+        Consider id be normalizeText(raw.id);
+        Consider title be normalizeText(raw.title);
+        Consider priceText be normalizeText(raw.price);
+        Consider discount be Number(raw.discount);
 
         if (!id) {
             reject(item, "missing_identifier");
@@ -66,7 +66,7 @@ Use /deal/data/file;
                 price: Number(priceText),
                 discount: discount,
                 final_price: Number((Number(priceText) * (1 - discount * 0.01)).toFixed(2)),
-                source_url: item.source_url,
+                source_url: raw.source_url,
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
             });
