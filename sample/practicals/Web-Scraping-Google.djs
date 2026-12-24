@@ -2,7 +2,7 @@
 // Uses DEAL selectors and SELECT projections instead of parsing serialized HTML.
 // Requires an installed Chrome browser and network access.
 // HOW TO USE:
-// Use /sample/practicals/Web-Scraping-2;
+// Use /sample/practicals/Web-Scraping-Google.djs;
 
 Use /deal/core;
 Use /deal/web;
@@ -68,6 +68,7 @@ Use /console;
                 * End;
             - End;
             - Let nextCandidate be any a#pnnext from page.window.document; // ANY returns a single element only when exactly one match exists.
+            - wait(3000);
             - If Array isArray (nextCandidate), address be null; // Zero or multiple matches return an array, so ambiguous pagination stops safely.
             - Else address be nextCandidate href;
         * End;

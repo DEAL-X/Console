@@ -59,12 +59,13 @@ command Handler.files(
     let selectedNumber = null;
     do{
         print "";
-        selectedNumber = Number(prompt `Input the ${unit} Number: `);
+        sel = prompt `Input the ${unit} Number: `;
+        selectedNumber = Number(sel);
         print "";
         if (Number.isInteger(selectedNumber))
             if(selectedNumber >= 1 && selectedNumber <= paths.length)
                 exec(paths[selectedNumber - 1]);
-            else if(allowAll && selectedNumber == 0) {
+            else if(allowAll && sel === "0" && selectedNumber == 0) {
                 let autoConfirm = 0;
                 for(const selectedPath of paths) 
                     autoConfirm = exec(selectedPath, autoConfirm);
