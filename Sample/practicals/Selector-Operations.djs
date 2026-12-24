@@ -49,7 +49,7 @@ Use /console;
         or activePeople.length !== 2
         or matchingPeople.length !== 2
         or firstName !== "Ada"
-        or exactlyOne.name !== "Only"
+        or exactlyOne !== "Only"
         or !Array.isArray(multiple)
         or multiple.length !== 3
         or projected.length !== 3
