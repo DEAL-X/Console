@@ -18,6 +18,8 @@ Use /console;
     Consider cities be all (["profile", "city"] from people);
     Consider activePeople be all ({ active: true } from people);
     Consider matchingPeople be all (person => person.active from people);
+    Consider nestedMatches be all ({ profile: { city: "London" } } from people);
+    Consider namesStartingWithA be all (RegExp("^A", "i") from names);
 
     // ONE returns the first match; ANY returns a scalar only for exactly one match.
     Consider firstName be one ("name" from people);
@@ -48,6 +50,9 @@ Use /console;
         or cities[1] !== "New York"
         or activePeople.length !== 2
         or matchingPeople.length !== 2
+        or nestedMatches.length !== 1
+        or nestedMatches[0].name !== "Ada"
+        or namesStartingWithA.length !== 1
         or firstName !== "Ada"
         or exactlyOne !== "Only"
         or !Array.isArray(multiple)
@@ -59,7 +64,8 @@ Use /console;
         or oneNode.textContent !== "first",
         throw new Error("Selector operations regression failed: " + JSON.stringify({
             names, cities, activeCount: activePeople.length,
-            predicateCount: matchingPeople.length, firstName,
+            predicateCount: matchingPeople.length, nestedMatches,
+            namesStartingWithA, firstName,
             exactlyOne, multiple, projected, allNodes, oneNode
         }));
 
@@ -67,6 +73,8 @@ Use /console;
         names: names,
         cities: cities,
         active_people: activePeople,
+        nested_matches: nestedMatches,
+        names_starting_with_a: namesStartingWithA,
         first_match: firstName,
         any_single_match: exactlyOne,
         projected: projected,
