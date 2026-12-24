@@ -39,7 +39,7 @@ Use /deal/data/file;
         });
     }
 
-    For each raw of sourceRecords,
+    For each raw of sourceRecords, Begin:
         Consider id be normalizeText(raw.id);
         Consider title be normalizeText(raw.title);
         Consider priceText be normalizeText(raw.price);
@@ -71,6 +71,8 @@ Use /deal/data/file;
                 schema_version: schemaVersion
             });
         }
+
+    End;
 
     // Guard the fixture contract: two accepted records and three explicit rejections.
     if (accepted.length !== 2 || rejected.length !== 3)
