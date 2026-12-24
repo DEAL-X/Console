@@ -1,5 +1,5 @@
 // Practical: collect Google search results from every available SERP page.
-// Uses DEAL selectors and SELECT projections instead of parsing serialized HTML.
+// Uses DEAL selectors, DOM actions, and SELECT projections instead of parsing serialized HTML.
 // Requires an installed Chrome browser and network access.
 // HOW TO USE:
 // Use /sample/practicals/Web-Scraping-Google.djs;
@@ -32,53 +32,61 @@ Use /console;
             - visitedPages add that address;
             - page Navigate by address with 60000ms;
             - pageCount be pageCount + 1;
-            - Let cards be all div.MjjYud from page.window.document; // ALL returns live element proxies; it also handles array-like remote NodeLists.
+
+            // Dismiss Google's optional consent prompt when it is present.
+            - Let consentButton be one "button#L2AGLb" from page.window.document;
+            - If consentButton, click consentButton;
+
+            - Let cards be all "div.MjjYud" from page.window.document;
             - Let extracted be [];
             - For each card of cards, begin:
-                * Let heading be one h3 from card; // ONE returns the first matching element, or null when it does not exist.
-                * Let link be one a:has(h3) from card;
+                * Let heading be one "h3" from card;
+                * Let link be one "a:has(h3)" from card;
                 * If heading and link, begin:
-                    - Let descriptionElement be one .VwiC3b from card;
-                    - Let displayedUrlElement be one cite from card;
-                    - Append into extracted, 
+                    - Let descriptionElement be one ".VwiC3b" from card;
+                    - Let displayedUrlElement be one "cite" from card;
+                    - Append into extracted,
                         {
                             title: heading.innerText.trim(),
                             url: link.href,
-                            displayedUrl: displayedUrlElement? displayedUrlElement innerText trim that else "",
-                            description: descriptionElement? descriptionElement innerText trim that else ""
+                            displayedUrl: displayedUrlElement ? displayedUrlElement.innerText.trim() : "",
+                            description: descriptionElement ? descriptionElement.innerText.trim() : ""
                         };
                 * End;
             - End;
-            - Let projected be select title, url, displayedUrl, description from extracted; // SELECT projects only the fields that belong in the persisted result.
+
+            // Keep the persisted schema explicit and stable.
+            - Let projected be select title, url, displayedUrl, description from extracted;
             - For each item of projected, begin:
-                * If item url is not empty and seenUrls has (item.url) is equals false, begin:
-                    - seenUrls add that item.url;
+                * If item.url is not empty and seenUrls has item.url is equals false, begin:
+                    - seenUrls add item.url;
                     - resultCount be resultCount + 1;
                     - output append {
                         query: query,
                         page: pageCount,
                         rank: resultCount,
-                        title: item title,
-                        url: item url,
-                        displayedUrl: item displayedUrl,
-                        description: item description,
+                        title: item.title,
+                        url: item.url,
+                        displayedUrl: item.displayedUrl,
+                        description: item.description,
                         source: "Google",
                         searchPage: address
                     };
                 * End;
             - End;
-            - Let nextCandidate be any a#pnnext from page.window.document; // ANY returns a single element only when exactly one match exists.
-            - wait(3000);
-            - If Array isArray (nextCandidate), address be null; // Zero or multiple matches return an array, so ambiguous pagination stops safely.
-            - Else address be nextCandidate href;
+
+            // ANY returns an element only for exactly one match; zero or many is an array.
+            - Let nextCandidate be any "a#pnnext" from page.window.document;
+            - If Array.isArray(nextCandidate), address be null;
+            - Else address be nextCandidate.href;
         * End;
 
-    page close that;
+    page.Close();
 
     Print {
         query: query,
         pagesVisited: pageCount,
         resultsSaved: resultCount,
-        outputFile: output path
+        outputFile: output.path
     };
 }
