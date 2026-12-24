@@ -46,9 +46,9 @@ Use /deal/data/file;
         Consider discount be Number(raw.discount);
 
         if (!id) {
-            reject(item, "missing_identifier");
+            reject(raw, "missing_identifier");
         } else if (seen.has(id)) {
-            reject(item, "duplicate_identifier");
+            reject(raw, "duplicate_identifier");
         } else if (priceText === "") {
             seen.add(id);
             reject(raw, "missing_price");
