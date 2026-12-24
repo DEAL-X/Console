@@ -57,6 +57,20 @@ jobs:
           ref: ${{ (github.ref_name == 'development' || github.base_ref == 'development') && 'development' || 'main' }}
           path: MiMFa DEAL.JS - Engine
 
+      - name: Checkout Agent
+        uses: actions/checkout@v4
+        with:
+          repository: DEAL-X/Agent
+          ref: ${{ (github.ref_name == 'development' || github.base_ref == 'development') && 'development' || 'main' }}
+          path: MiMFa DEAL - Agent
+
+      - name: Checkout AI Studio
+        uses: actions/checkout@v4
+        with:
+          repository: DEAL-X/AI-Studio
+          ref: ${{ (github.ref_name == 'development' || github.base_ref == 'development') && 'development' || 'main' }}
+          path: MiMFa DEAL - AI-Studio
+
       - name: Set up .NET SDK
         uses: actions/setup-dotnet@v4
         with:
