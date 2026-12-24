@@ -30,7 +30,7 @@ Consider uniqueRecords be records distinct by Path, Name;
 Consider summary be collect({ Category: "files" }, { Count: selected.length });
 ```
 
-Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/query` module when you need its additional `select all`, `select any`, or `select one` selector operations.
+Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use `Use /deal/query;` to load the `all`, `any`, and `one` selector commands for DOM nodes, browser-backed array-like collections, arrays, iterables, and objects. Use `Use /deal/query/select;` only when you need the optional `Select` namespace wrappers such as `select all`, `select any`, and `select one`; the ordinary `select` projection remains a compiler instruction. The [Selector-Operations practical](Sample/practicals/Selector-Operations.djs) demonstrates the selector behavior.
 
 ## Query collections with DEAL
 
