@@ -64,7 +64,7 @@ Use /console;
             Let projected be select title, url, displayedUrl, description from extracted;
 
             For each item of projected, begin:
-                If item.url and not seenUrls.has(item.url), begin:
+                If item.url and seenUrls.has(item.url) === false, begin:
                     seenUrls.add(item.url);
                     resultCount be resultCount + 1;
 
