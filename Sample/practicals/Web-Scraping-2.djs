@@ -15,17 +15,17 @@ Use /console;
     Let output be new File (Temporary path `google-serp-${query}.jsonl`);
 
     // Start a fresh JSONL file. Each append below writes one complete record.
-    output clear();
+    output clear by;
 
-    Let address be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
+    Let address be `https://www.google.com/search?q=${encodeURIComponent(query)}&num=100`;
     Let visitedPages be [];
     Let seenUrls be [];
     Let pageCount be 0;
     Let resultCount be 0;
 
     // Follow Google's next-page link until no further SERP page is available.
-    While address, begin:
-        If visitedPages.indexOf(address) >= 0,
+    While address is not empty, begin:
+        If visitedPages indexOf (address) >= 0,
             address be null;
         Else, begin:
             Append visitedPages, address;
