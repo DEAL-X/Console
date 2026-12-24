@@ -13,6 +13,7 @@ namespace MiMFa.Engine.DEAL.Console
         private static readonly HashSet<string> ExecutableSamples = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "practicals/By-Invocation.djs",
+            "practicals/Selector-Operations.djs",
             "practicals/Comparer.djs",
             "practicals/Shopping-Cart.djs",
             "practicals/Research-Catalog-Processing.djs",
