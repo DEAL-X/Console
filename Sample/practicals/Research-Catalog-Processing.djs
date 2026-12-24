@@ -33,7 +33,7 @@ Use /deal/data/file;
 
     function reject(item, reason) {
         rejected.push({
-            source_url: record.source_url,
+            source_url: item.source_url,
             identifier: normalizeText(item.id),
             reason: reason
         });
