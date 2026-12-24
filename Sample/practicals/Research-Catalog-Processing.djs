@@ -70,7 +70,7 @@ Use /deal/data/file;
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
             });
-        }
+        End;
 
     // Guard the fixture contract: two accepted records and three explicit rejections.
     if (accepted.length !== 2 || rejected.length !== 3)
