@@ -1,5 +1,5 @@
 // Practical: collect Google search results from every available SERP page.
-// Uses DEAL selectors, DOM actions, and SELECT projections instead of parsing serialized HTML.
+// Uses DEAL selectors and DOM actions instead of parsing serialized HTML.
 // Requires an installed Chrome browser and network access.
 // HOW TO USE:
 // Use /sample/practicals/Web-Scraping-Google.djs;
