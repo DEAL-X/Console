@@ -24,8 +24,8 @@ Use /console;
     Let resultCount be 0;
 
     // Follow the next-page link until Google no longer exposes exactly one next link.
-    While targetUrl not be empty,
-        * If visitedPages has that targetUrl, then targetUrl be null;
+    While targetUrl not be null and targetUrl not be empty,
+        * If visitedPages.has(targetUrl), then targetUrl be null;
         * Else, begin:
             - visitedPages.add(targetUrl);
             - If page.Url not be targetUrl, page Navigate by targetUrl with 60000ms;
