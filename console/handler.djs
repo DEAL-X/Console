@@ -16,7 +16,9 @@ command Handler.files(
     allowRepeat = true,
     allowAll = false
 ){
-    paths = paths.map(item=>(typeof item == "string"? application.Engine.Resource.Entity(item) : item));//.sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
+    // Keep folder menus and "run all" sequences deterministic, including numbered tutorials.
+    paths = paths.map(item => (typeof item == "string" ? application.Engine.Resource.Entity(item) : item))
+        .sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
 
     print title;
     # printList:
