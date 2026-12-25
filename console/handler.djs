@@ -42,18 +42,22 @@ command Handler.files(
             print application.Engine.Resource.GetFileText(p);
             print "";
         }
-        if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${selectedPath.FullName}"`, true))) {
-            autoConfirm = 1;
-            print application.Engine.Execute(p);
-        }
-        else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${selectedPath.FullName}"`, true))) {
-            autoConfirm = 2;
-            print application.Engine.Compile(p)?.Content;
-        }
-        else if(allowPrint) {
-            print "";
-            print application.Engine.Resource.GetFileText(p);
-            print "";
+        try {
+            if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${selectedPath.FullName}"`, true))) {
+                autoConfirm = 1;
+                print application.Engine.Execute(p);
+            }
+            else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${selectedPath.FullName}"`, true))) {
+                autoConfirm = 2;
+                print application.Engine.Compile(p)?.Content;
+            }
+            else if(allowPrint) {
+                print "";
+                print application.Engine.Resource.GetFileText(p);
+                print "";
+            }
+        } catch (error) {
+            Log.error(`Failed to process "${selectedPath.FullName}": ${error?.message || error}`);
         }
         return autoConfirm;
     }
