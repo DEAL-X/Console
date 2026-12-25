@@ -13,27 +13,26 @@ Use /console;
 
 {
     Let query be "DSL";
-    Let page be load https://www.google.com;
-    Let output be new File (Temporary path `google-serp-${query}.jsonl`);
-    output clear that; // Start a fresh JSONL file. Each append below writes one complete record.
+    Let targetUrl be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
+    Let page be load targetUrl;
+    Let output be new File (Temporary path "google-serp-" + query + ".jsonl");
+    output clear that;
 
-    Let address be `https://www.google.com/search?q=${encodeURIComponent(query)}&num=100`;
     Let visitedPages be new Set that;
     Let seenUrls be new Set that;
     Let pageCount be 0;
     Let resultCount be 0;
 
     // Follow the next-page link until Google no longer exposes exactly one next link.
-    While address not be empty,
-        * If visitedPages has that address, then address be null;
+    While targetUrl not be empty,
+        * If visitedPages has that targetUrl, then targetUrl be null;
         * Else, begin:
-            - visitedPages add that address;
-            - page Navigate by address with 60000ms;
+            - visitedPages add that targetUrl;
+            - If page.Url not be targetUrl, page Navigate by targetUrl with 60000ms;
             - pageCount be pageCount + 1;
 
-            // Dismiss Google's optional consent prompt when it is present.
-            - Let consentButton be one button#L2AGLb from page.window.document;
-            - If consentButton, click consentButton;
+            // Dismiss Google's optional consent prompt when present.
+            - click on one button#L2AGLb from page.window.document;
 
             - Let cards be all div.MjjYud from page.window.document;
             - Let extracted be [];
@@ -57,7 +56,7 @@ Use /console;
             - Let projected be select title, url, displayedUrl, description from extracted;
             - For each item of projected, begin:
                 * If item.url is not empty and seenUrls has item.url is equals false, begin:
-                    - seenUrls add item.url;
+                    - seenUrls add that item.url;
                     - resultCount be resultCount + 1;
                     - output append {
                         query: query,
@@ -68,15 +67,15 @@ Use /console;
                         displayedUrl: item.displayedUrl,
                         description: item.description,
                         source: "Google",
-                        searchPage: address
+                        searchPage: targetUrl
                     };
                 * End;
             - End;
 
-            // ANY returns an element only for exactly one match; zero or many is an array.
-            - Let nextCandidate be any a#pnnext from page window document;
-            - If Array.isArray(nextCandidate), address be null;
-            - Else address be nextCandidate.href;
+            // ANY returns the element only for exactly one match; otherwise it returns an array.
+            - Let nextCandidate be any a#pnnext from page.window.document;
+            - If Array.isArray(nextCandidate), targetUrl be null;
+            - Else targetUrl be nextCandidate.href;
         * End;
 
     page close that;
