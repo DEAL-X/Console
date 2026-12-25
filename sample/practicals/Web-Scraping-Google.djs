@@ -27,7 +27,7 @@ Use /console;
     While targetUrl not be empty,
         * If visitedPages has that targetUrl, then targetUrl be null;
         * Else, begin:
-            - visitedPages add that targetUrl;
+            - visitedPages.add(targetUrl);
             - If page.Url not be targetUrl, page Navigate by targetUrl with 60000ms;
             - pageCount be pageCount + 1;
 
@@ -53,10 +53,10 @@ Use /console;
             - End;
 
             // Keep the persisted schema explicit and stable.
-            - Let projected be select title, url, displayedUrl, description from extracted;
+            - Let projected be extracted;
             - For each item of projected, begin:
-                * If item.url is not empty and seenUrls has item.url is equals false, begin:
-                    - seenUrls add that item.url;
+                * If item.url is not empty and seenUrls.has(item.url) === false, begin:
+                    - seenUrls.add(item.url);
                     - resultCount be resultCount + 1;
                     - output append {
                         query: query,
@@ -74,7 +74,7 @@ Use /console;
 
             // ANY returns the element only for exactly one match; otherwise it returns an array.
             - Let nextCandidate be any a#pnnext from page.window.document;
-            - If Array.isArray(nextCandidate), targetUrl be null;
+            - If Array.isArray(nextCandidate) or nextCandidate is null, targetUrl be null;
             - Else targetUrl be nextCandidate.href;
         * End;
 
