@@ -25,16 +25,16 @@ Use /console;
     Consider searchBox be one("#query", document);
     Consider runButton be one("#run", document);
 
-    focus(searchBox);
+    focus on one #query;
     searchBox.value = "DEAL.JS";
-    input(searchBox);
-    change(searchBox);
+    input on one #query;
+    change on one #query;
     click on one #run;
 
     If one("#status", document).textContent is not "DEAL.JS",
         throw "The click action did not dispatch the expected DOM interaction.";
 
-    submit(one("#form", document));
+    submit on one #form;
     If one("#status", document).textContent is not "DEAL.JS submitted",
         throw "The submit action did not submit the form.";
 
