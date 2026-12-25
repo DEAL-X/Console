@@ -111,10 +111,7 @@ namespace MiMFa.Engine.DEAL.Console
                         Program.Initial();
                         initialized = true;
                         if (Directory.Exists(engineRoot))
-                        {
-                            Program.Engine.Resource.CurrentDirectory = engineRoot;
                             Environment.CurrentDirectory = engineRoot;
-                        }
 
                         var startupErrors = Program.Engine.Errors.Select(error => error.ToString()).ToArray();
                         if (startupErrors.Length > 0)
@@ -123,6 +120,7 @@ namespace MiMFa.Engine.DEAL.Console
                             continue;
                         }
 
+                        Program.Engine.Resource.CurrentPath = path;
                         var input = new Input(File.ReadAllText(path), Path.GetFullPath(path));
                         int errorsBeforeCompilation = Program.Engine.Errors.Count();
                         var output = Program.Engine.Compile(input);
@@ -201,11 +199,9 @@ namespace MiMFa.Engine.DEAL.Console
 
                 string engineRoot = Path.GetFullPath(Path.Combine(originalCurrentDirectory, "..", "MiMFa DEAL.JS - Engine"));
                 if (Directory.Exists(engineRoot))
-                {
-                    Program.Engine.Resource.CurrentDirectory = engineRoot;
                     Environment.CurrentDirectory = engineRoot;
-                }
 
+                Program.Engine.Resource.CurrentPath = path;
                 var startupErrors = Program.Engine.Errors.Select(error => error.ToString()).ToArray();
                 if (startupErrors.Length > 0)
                 {
