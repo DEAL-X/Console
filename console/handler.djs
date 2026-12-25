@@ -57,7 +57,7 @@ command Handler.files(
                 print "";
             }
         } catch (error) {
-            Log.error(`Failed to process "${selectedPath.FullName}": ${error?.message || error}`);
+            writeLine(`ERROR: Failed to process "${selectedPath.FullName}": ${error?.message || error}`);
         }
         return autoConfirm;
     }
