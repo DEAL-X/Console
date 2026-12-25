@@ -1,8 +1,8 @@
 # DEAL (Declarative and Extensible Abstract Language) Environment
 DEAL is a **declarative**, **user-friend**, **deterministic**, **explicit**, **hybrid**, **interoperable**, **modular**, **extensible**, **abstract**, **reusable**, declarative language designed for deterministic compilation into executable target languages, (JavaScript for DEAL.JS). That represents computational instructions using constrained natural-language-like syntax while preserving unrestricted target machine language interoperability and supporting an extensible vocabulary.
 * DEAL is understandable by humans, generatable by AI, and compilable by the machine.
-* DEAL instructions will parse directly into complex and optimized pure target machine language code to use everywhere.
-* You can write pure target machine language between your instructions freely.
+* DEAL instructions compile into optimized target-language code that can run wherever the selected runtime is available.
+* You can write ordinary target-language code between DEAL instructions whenever direct interoperability is useful.
 
 Start with the [Console sample collection](Sample/README.md). It contains a numbered DEAL-first tutorial path, practical workflows, and host-specific run instructions.
 
