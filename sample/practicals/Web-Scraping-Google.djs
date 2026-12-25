@@ -2,7 +2,7 @@
 // Uses DEAL selectors and DOM actions instead of parsing serialized HTML.
 // Requires an installed Chrome browser and network access.
 // HOW TO USE:
-// Use /sample/practicals/Web-Scraping-Google.djs;
+// Reuse /sample/practicals/Web-Scraping-Google.djs;
 
 Use /deal/core;
 Use /deal/web;
@@ -24,7 +24,7 @@ Use /console;
     Let resultCount be 0;
 
     // Follow the next-page link until Google no longer exposes exactly one next link.
-    While targetUrl not be null and targetUrl not be empty,
+    While targetUrl not be null and targetUrl not be empty, then:
         * If visitedPages.has(targetUrl), then targetUrl be null;
         * Else, begin:
             - visitedPages.add(targetUrl);
@@ -78,7 +78,7 @@ Use /console;
             - Else targetUrl be nextCandidate.href;
         * End;
 
-    page close that;
+    If confirm "Do you want to close the browser?", then stop page;
 
     Print {
         query: query,

@@ -1,7 +1,7 @@
 // Practical: exercise DOM actions, then collect titles and headings from several websites.
 // Requires an installed Chrome browser (the default Browser driver).
 // HOW TO USE:
-// Use /sample/practicals/Web-Scraping-Example.djs;
+// Reuse /sample/practicals/Web-Scraping-Example.djs;
 
 Use /deal/core;
 Use /deal/web;

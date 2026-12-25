@@ -1,6 +1,6 @@
 // Practical: write structured records to JSON Lines and read them back.
 // HOW TO USE:
-// Use /sample/practicals/Jsonl-File-Workflow;
+// Reuse /sample/practicals/Jsonl-File-Workflow;
 
 Use /deal/core;
 Use /deal/data;

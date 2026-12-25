@@ -1,5 +1,5 @@
 // HOW TO USE:
-// Use /sample/practicals/Comparer;
+// Reuse /sample/practicals/Comparer;
 
 Use /deal/core;
 Use /deal/data;
