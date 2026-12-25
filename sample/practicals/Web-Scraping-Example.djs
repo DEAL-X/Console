@@ -29,7 +29,7 @@ Use /console;
     searchBox.value = "DEAL.JS";
     input(searchBox);
     change(searchBox);
-    click(runButton);
+    click on one #run;
 
     If one("#status", document).textContent is not "DEAL.JS",
         throw "The click action did not dispatch the expected DOM interaction.";
