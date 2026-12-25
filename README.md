@@ -166,3 +166,7 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
 The browser connection uses the Chrome DevTools Protocol over WebSocket and does not add Playwright, Selenium, or a second browser runtime.
+
+## Canonical DEAL.JS syntax
+
+This environment follows the current DEAL.JS language and compiler implementation. The canonical reference documents declarations and commands, `RESERVE`, `USE`/`REUSE`, `BY` invocation and its `on`/`to`/`from`/`into`/`that` aliases, `SELECT`/`COLLECT`/`DISTINCT`, collection queries, `WILL`/`STAY`, browser APIs, Fetch, and resource-address semantics. See the [DEAL.JS language reference](https://github.com/DEAL-X/DEAL-JS/blob/development/README.md) and [executable quick-start guide](https://github.com/DEAL-X/DEAL-JS/blob/development/SAMPLE.md).
