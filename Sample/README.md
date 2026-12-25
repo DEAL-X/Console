@@ -89,3 +89,7 @@ Start with lessons 1–5 for the language foundations and built-in data shaping.
 ## Language reference and runtime verification
 
 All samples use the current DEAL.JS grammar. For the complete syntax reference—including `BY` and its aliases, declarations, commands, reserves, selectors, collection instructions, asynchronous structures, browser APIs, Fetch, and resource paths—see the [DEAL.JS reference](https://github.com/DEAL-X/DEAL-JS/blob/development/README.md) and [quick-start guide](https://github.com/DEAL-X/DEAL-JS/blob/development/SAMPLE.md). The implementation repository's [runtime capability matrix](https://github.com/DEAL-X/DEAL-JS/blob/development/test/README.md) describes the executable host tests.
+
+## Folder execution behavior
+
+The shared `Handler.folder` launcher presents files in deterministic natural-name order (so numbered lessons stay in numeric order). Choosing **ALL ITEMS** runs each file sequentially. A failure is reported for that item and does not prevent later files from running, which makes the same launcher suitable for the independent DEAL runtime test suite.
