@@ -120,7 +120,6 @@ namespace MiMFa.Engine.DEAL.Console
                             continue;
                         }
 
-                        Program.Engine.Resource.CurrentPath = path;
                         var input = new Input(File.ReadAllText(path), Path.GetFullPath(path));
                         int errorsBeforeCompilation = Program.Engine.Errors.Count();
                         var output = Program.Engine.Compile(input);
@@ -201,7 +200,6 @@ namespace MiMFa.Engine.DEAL.Console
                 if (Directory.Exists(engineRoot))
                     Environment.CurrentDirectory = engineRoot;
 
-                Program.Engine.Resource.CurrentPath = path;
                 var startupErrors = Program.Engine.Errors.Select(error => error.ToString()).ToArray();
                 if (startupErrors.Length > 0)
                 {
