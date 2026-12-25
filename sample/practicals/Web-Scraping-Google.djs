@@ -15,7 +15,7 @@ Use /console;
     Let query be "DSL";
     Let targetUrl be "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=100";
     Let page be load targetUrl;
-    Let output be new File (Temporary path "google-serp-" + query + ".jsonl");
+    Let output be new File (Temporary path `google-serp-${query}.jsonl`);
     output clear that;
 
     Let visitedPages be new Set that;
@@ -32,7 +32,7 @@ Use /console;
             - pageCount be pageCount + 1;
 
             // Dismiss Google's optional consent prompt when present.
-            - click on one button#L2AGLb from page.window.document;
+            - click on one button#L2AGLb;
 
             - Let cards be all div.MjjYud from page.window.document;
             - Let extracted be [];
