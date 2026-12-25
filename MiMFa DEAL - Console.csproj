@@ -110,10 +110,10 @@
 	  <None Update="sample\practicals\Research-Catalog-Processing.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="sample\practicals\Web-Scraping-1.djs">
+	  <None Update="sample\practicals\Web-Scraping-Example.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-	  <None Update="sample\practicals\Web-Scraping-2.djs">
+	  <None Update="sample\practicals\Web-Scraping-Google.djs">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	  <None Update="sample\practicals\Website-Collecting.djs">

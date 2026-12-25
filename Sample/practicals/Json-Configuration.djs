@@ -12,7 +12,7 @@ Use /deal/data/file;
     };
 
     Consider configPath be temporary path "deal-settings.json";
-    Consider configFile be File configPath;
+    Consider configFile be new File(configPath);
     configFile write (settings);
 
     Consider restored be configFile record 0;

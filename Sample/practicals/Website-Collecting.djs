@@ -1,7 +1,7 @@
 // Practical: collect structured information from multiple pages.
 // Browser navigation, Fetch, and buffered response-body readers are synchronous by default.
 // HOW TO USE:
-// Use /Sample/practicals/Website-Collecting;
+// Reuse /sample/practicals/Website-Collecting;
 
 Use /deal/core;
 Use /deal/web;

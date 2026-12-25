@@ -6,6 +6,20 @@ DEAL is a **declarative**, **user-friend**, **deterministic**, **explicit**, **h
 
 Start with the [Console sample collection](Sample/README.md). It contains a numbered DEAL-first tutorial path, practical workflows, and host-specific run instructions.
 
+## BY invocation instruction
+
+Use the DEAL `by` instruction to invoke a constructor, function, or method without writing parentheses. It accepts positional and named arguments, and a trailing `by` invokes a method with no arguments:
+
+```deal
+myFile be new File by path, "utf8";
+myFunc by "data", path: "/test";
+myFile clear by;
+myFile.clear by;
+```
+
+The constructor compiles to `new File(path, "utf8")`. Calls containing named arguments use `DEAL.invoke` so positional values and named values share the compiler's parameter-metadata handling. Empty member calls compile to ordinary JavaScript method calls.
+Use `by` for empty calls. `it` and `its` are current-context identifier aliases, not empty-call markers.
+
 ## Built-in collection instructions
 
 `select` and `collect` are built-in DEAL **Start instructions**, following the same token/parse/assemble route as other start instructions; they are not registered as function keywords. `distinct` remains a collection suffix instruction. Ordinary property selection and collection no longer require `Use deal/query;`:
@@ -16,7 +30,7 @@ Consider uniqueRecords be records distinct by Path, Name;
 Consider summary be collect({ Category: "files" }, { Count: selected.length });
 ```
 
-Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use the optional `deal/query` module when you need its additional `select all`, `select any`, or `select one` selector operations.
+Bare identifiers before `from` are treated as property names. Quoted selectors remain supported. Use `Use /deal/query;` to load the `all`, `any`, and `one` selector commands for DOM nodes, browser-backed array-like collections, arrays, iterables, and objects. Use `Use /deal/query/select;` only when you need the optional `Select` namespace wrappers such as `select all`, `select any`, and `select one`; the ordinary `select` projection remains a compiler instruction. The [Selector-Operations practical](Sample/practicals/Selector-Operations.djs) demonstrates the selector behavior.
 
 ## Query collections with DEAL
 
@@ -91,10 +105,12 @@ Consider posted be fetch("https://example.com/api", {
     body: JSON.stringify({ name: "DEAL" })
 });
 
-Consider page be browser.load("https://example.com/");
+Consider page be browser.page.load("https://example.com/");
 Print page.title;
 Print page.evaluate("document.title");
 Print page.getDocumentHtml();
+Print page.IsLoaded;
+Print page.IsCompleted;
 ```
 
 Use `fetchAsync()`, response readers such as `jsonAsync()`/`textAsync()`, and browser methods such as `loadAsync()` when a Promise is needed. Compose them with JavaScript `await` or DEAL's `WILL` structure. The non-`Async` forms are synchronous and block until the operation completes.
@@ -144,8 +160,9 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 - `redirect: "follow"` is supported by the transport's default handler. `manual` and `error` are not yet implemented with full browser semantics.
 - `AbortSignal` cancellation is bridged through the injected host object's `Abort` method; host cancellation/timeout exceptions are thrown by synchronous calls and reject the corresponding asynchronous calls.
 - `FormData`, `Blob`, URLSearchParams bodies, browser-managed cookies, and opaque responses require further parity work before claiming full browser Fetch conformance.
+- `Browser.Open(url)` creates a new page and returns its `BrowserPage`; `BrowserPage.Open(url)` navigates that same page while replacing its previous history. `Browser.Load(url)` and `BrowserPage.Load(url)` navigate the current page normally. The shared navigation methods return the affected `BrowserPage` for chaining. File pickers use the distinct `OpenFiles` and `SaveFile` methods. Protocol-specific work stays in the internal `BrowserPageSession` implementations.
 - Browser `window` and `document` objects are remote protocol-backed proxies, not local in-process DOM objects. Native properties, nested objects, indexed access, assignments, and method calls are exposed through `browser.window`; these synchronous operations still communicate with the selected browser. Use `page.evaluate(...)` when one explicit page-side script is clearer. Explicit `...Async()` counterparts remain available.
-- `load()` creates a new tab in the already-running Chromium instance. It does not silently attach to an arbitrary existing tab.
+- `open()` creates a new page in the already-running Chromium instance. `load()` navigates the current page normally; it does not create another page.
 - CDP's `/json/new` endpoint and remote-debugging behavior vary by Chromium version. Keep the browser endpoint configurable and localhost-only.
 
 The browser connection uses the Chrome DevTools Protocol over WebSocket and does not add Playwright, Selenium, or a second browser runtime.

@@ -3,11 +3,13 @@
 // the DEAL research article. It performs no live acquisition.
 // The output is split into accepted JSONL records and an explicit rejection log.
 // HOW TO USE:
-// Use /Sample/practicals/Research-Catalog-Processing;
+// Reuse /sample/practicals/Research-Catalog-Processing;
 
 Use /deal/core;
 Use /deal/make;
 Use /deal/data;
+Use /deal/data/file;
+Use /deal/data/temporary;
 
 {
     const retrievedAt = "2026-11-11T00:00:00Z";
@@ -30,33 +32,33 @@ Use /deal/data;
         return String(value).normalize("NFKC").replaceAll("\t", " ").replaceAll("\r", " ").replaceAll("\n", " ").trim().split(" ").filter(Boolean).join(" ");
     }
 
-    function reject(record, reason) {
+    function reject(item, reason) {
         rejected.push({
-            source_url: record.source_url,
-            identifier: normalizeText(record.id),
+            source_url: item.source_url,
+            identifier: normalizeText(item.id),
             reason: reason
         });
     }
 
-    for each raw of sourceRecords,
-        Consider id be normalizeText(raw.id);
-        Consider title be normalizeText(raw.title);
-        Consider priceText be normalizeText(raw.price);
-        Consider discount be Number(raw.discount);
+    For each item of sourceRecords, begin:
+        Consider id be normalizeText(item.id);
+        Consider title be normalizeText(item.title);
+        Consider priceText be normalizeText(item.price);
+        Consider discount be Number(item.discount);
 
         if (!id) {
-            reject(raw, "missing_identifier");
+            reject(item, "missing_identifier");
         } else if (seen.has(id)) {
-            reject(raw, "duplicate_identifier");
+            reject(item, "duplicate_identifier");
         } else if (priceText === "") {
             seen.add(id);
-            reject(raw, "missing_price");
+            reject(item, "missing_price");
         } else if (!Number.isFinite(Number(priceText)) || Number(priceText) < 0) {
             seen.add(id);
-            reject(raw, "invalid_price");
+            reject(item, "invalid_price");
         } else if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
             seen.add(id);
-            reject(raw, "out_of_range_discount");
+            reject(item, "out_of_range_discount");
         } else {
             seen.add(id);
             accepted.push({
@@ -64,12 +66,13 @@ Use /deal/data;
                 title: title,
                 price: Number(priceText),
                 discount: discount,
-                final_price: Number((Number(priceText) * (1 - discount / 100)).toFixed(2)),
-                source_url: raw.source_url,
+                final_price: Number((Number(priceText) * (1 - discount * 0.01)).toFixed(2)),
+                source_url: item.source_url,
                 retrieved_at: retrievedAt,
                 schema_version: schemaVersion
             });
         }
+    End;
 
     // Guard the fixture contract: two accepted records and three explicit rejections.
     if (accepted.length !== 2 || rejected.length !== 3)
@@ -83,8 +86,8 @@ Use /deal/data;
         rejected.filter(item => item.reason === "out_of_range_discount").length !== 1)
         throw new Error("The fixture rejection categories do not match the data contract.");
 
-    Consider acceptedFile be File(application.Engine.Resource.Normalize("catalog-accepted.jsonl"), null, false);
-    Consider rejectedFile be File(application.Engine.Resource.Normalize("catalog-rejected.jsonl"), null, false);
+    Consider acceptedFile be new File(Temporary.path("catalog-accepted.jsonl"), null, false);
+    Consider rejectedFile be new File(Temporary.path("catalog-rejected.jsonl"), null, false);
 
     acceptedFile.write(accepted.map(record => JSON.stringify(record)).join("\n"));
     rejectedFile.write(rejected.map(record => JSON.stringify(record)).join("\n"));

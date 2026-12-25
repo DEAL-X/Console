@@ -1,9 +1,10 @@
 // Practical: write structured records to JSON Lines and read them back.
 // HOW TO USE:
-// Use /Sample/practicals/Jsonl-File-Workflow;
+// Reuse /sample/practicals/Jsonl-File-Workflow;
 
 Use /deal/core;
 Use /deal/data;
+Use /deal/data/file;
 Use /deal/query;
 Use /deal/query/select;
 Use /console;
@@ -15,7 +16,7 @@ Use /console;
         { id: 3, name: "Edsger", active: true }
     ];
 
-    Consider file be File(Temporary.path("deal-jsonl-workflow.jsonl"));
+    Consider file be new File(Temporary.path("deal-jsonl-workflow.jsonl"));
     file records = records;
 
     Consider restored be array from(file records);

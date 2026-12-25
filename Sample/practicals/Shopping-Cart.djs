@@ -1,13 +1,14 @@
 // HOW TO USE:
-// Use /Sample/practicals/Shopping-Cart;
+// Reuse /sample/practicals/Shopping-Cart;
 
 Use /deal/core;
 Use /deal/data;
+Use /deal/data/file;
 Use /deal/query/select;
 Use /console/displays;
 
 {
-	Consider myCart variable be file temporary path "file-1-sample.txt";
+	Consider myCart variable be new File(temporary path "file-1-sample.txt");
 	myCart append {Name:"Snakes", Count:2, Price:2, Brand:"Guau"};
 	myCart append {Name:"Chocolate", Count:5, Price:2.5, Type:"V", Unit:"Kilo", Desc:"90% coca"};
 	myCart append {Name:"Beverage", Count:3, Price:1.2, Brand:"CocaCola", Desc:"1.5L"};
@@ -16,7 +17,7 @@ Use /console/displays;
 	myCart append {Name:"Chocolate", Count:0.75, Price:2, Type:"V", Unit:"Kilo", Desc:"80% coca"};
 
 	print "The myCart variable is a file contains:";
-	print myCart read it;
+	print myCart read by;
 	Variable query be null;
 	do {
 		query be (prompt "Search a word in cart to compute the price (leave empty to jump): ")?.toLowerCase();
