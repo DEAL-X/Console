@@ -13,11 +13,9 @@ Use /console;
 
 {
     Let query be "DSL";
-    Let page be browser open "about:blank";
+    Let page be load https://www.google.com;
     Let output be new File (Temporary path `google-serp-${query}.jsonl`);
-
-    // Start a fresh JSONL file. Each append below writes one complete record.
-    output clear that;
+    output clear that; // Start a fresh JSONL file. Each append below writes one complete record.
 
     Let address be `https://www.google.com/search?q=${encodeURIComponent(query)}&num=100`;
     Let visitedPages be new Set that;
@@ -34,23 +32,23 @@ Use /console;
             - pageCount be pageCount + 1;
 
             // Dismiss Google's optional consent prompt when it is present.
-            - Let consentButton be one "button#L2AGLb" from page.window.document;
+            - Let consentButton be one button#L2AGLb from page.window.document;
             - If consentButton, click consentButton;
 
-            - Let cards be all "div.MjjYud" from page.window.document;
+            - Let cards be all div.MjjYud from page.window.document;
             - Let extracted be [];
             - For each card of cards, begin:
-                * Let heading be one "h3" from card;
-                * Let link be one "a:has(h3)" from card;
+                * Let heading be one h3 from card;
+                * Let link be one a:has(h3) from card;
                 * If heading and link, begin:
-                    - Let descriptionElement be one ".VwiC3b" from card;
-                    - Let displayedUrlElement be one "cite" from card;
+                    - Let descriptionElement be one .VwiC3b from card;
+                    - Let displayedUrlElement be one cite from card;
                     - Append into extracted,
                         {
                             title: heading.innerText.trim(),
                             url: link.href,
-                            displayedUrl: displayedUrlElement ? displayedUrlElement.innerText.trim() : "",
-                            description: descriptionElement ? descriptionElement.innerText.trim() : ""
+                            displayedUrl: displayedUrlElement ? displayedUrlElement.innerText.trim() else "",
+                            description: descriptionElement ? descriptionElement.innerText.trim() else ""
                         };
                 * End;
             - End;
@@ -76,12 +74,12 @@ Use /console;
             - End;
 
             // ANY returns an element only for exactly one match; zero or many is an array.
-            - Let nextCandidate be any "a#pnnext" from page.window.document;
+            - Let nextCandidate be any a#pnnext from page window document;
             - If Array.isArray(nextCandidate), address be null;
             - Else address be nextCandidate.href;
         * End;
 
-    page.Close();
+    page close that;
 
     Print {
         query: query,
