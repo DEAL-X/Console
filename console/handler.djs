@@ -45,7 +45,7 @@ command Handler.files(
         try {
             if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 1;
-                print application.Engine.Execute(p);
+                print application.Stay(application.Engine.Execute(p));
             }
             else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 2;
