@@ -85,7 +85,7 @@ command Handler.files(
 command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowRepeat = false, allowAll = true){
     return Handler.files(Array.from(application.Engine.Resource.GetFolderContents(path, false))
         .filter(item => item.IsFile &&
-            /\\.(djs|deal)$/i.test(item.Path) &&
+            /\.(djs|deal)$/i.test(item.Path) &&
             item.Name.toLowerCase() !== "..djs"
         , title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
 }
