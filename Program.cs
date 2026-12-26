@@ -271,7 +271,7 @@ namespace MiMFa.Engine.DEAL.Console
         public static void DisplayHybrid(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            if (value is Task) DisplayObject(value);
+            if (value is Task) DisplayObject(Stay(value));
             else if (
                 value is string ||
                 value is LogEventArgs ||
