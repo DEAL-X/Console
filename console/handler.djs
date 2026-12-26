@@ -18,6 +18,7 @@ command Handler.files(
     allowLog = false,
     allowReport = true
 ){
+    async function run() {
     // Keep folder menus and "run all" sequences deterministic, including numbered tutorials.
     paths = paths.map(item => (typeof item == "string" ? application.Engine.Resource.Entity(item) : item))
         .sort((left, right) => left.Path.localeCompare(right.Path, undefined, { numeric: true, sensitivity: "base" }));
@@ -32,7 +33,7 @@ command Handler.files(
         });
     end;
 
-    function exec(selectedPath, autoConfirm = 0) {
+    async function exec(selectedPath, autoConfirm = 0) {
         p = selectedPath.Path + (!selectedPath.IsFile? application.Engine.Resource.DefaultFullName : "");
         if(allowClear) application.Clear();
         if(alwaysPrint) {
@@ -47,7 +48,7 @@ command Handler.files(
         try {
             if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 1;
-                print application.Stay(application.Engine.Execute(p));
+                print await application.Engine.Execute(p);
             }
             else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 2;
@@ -73,15 +74,15 @@ command Handler.files(
         if (Number.isInteger(selectedNumber))
             if(selectedNumber >= 1 && selectedNumber <= paths.length) {
                 if(allowLog) log.subject(`${selectedPath.Name} ${unit} started!`);
-                if(allowReport) exec(paths[selectedNumber - 1]);
-                else try { exec(paths[selectedNumber - 1]); } catch {}
+                if(allowReport) await exec(paths[selectedNumber - 1]);
+                else try { await exec(paths[selectedNumber - 1]); } catch {}
                 if(allowLog) log.subject(`${selectedPath.Name} ${unit} finished!`);
             } else if(allowAll && sel === "0" && selectedNumber == 0) {
                 let autoConfirm = -1;
                 for(const selectedPath of paths){
                     if(allowReport) {
                         log.subject(`${selectedPath.Name} ${unit} started!`);
-                        autoConfirm = exec(selectedPath, autoConfirm);
+                        autoConfirm = await exec(selectedPath, autoConfirm);
                         log.subject(`${selectedPath.Name} ${unit} finished!`);
                     } else try { autoConfirm = exec(selectedPath, autoConfirm); } catch {}
                 }
@@ -90,6 +91,8 @@ command Handler.files(
         else break;
         if(allowClear && allowRepeat) printList;
     } while(allowRepeat);
+    }
+    return run();
 }
 
 command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowRepeat = false, allowAll = true, allowJavaScript = true){
