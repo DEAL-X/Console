@@ -14,7 +14,9 @@ command Handler.files(
     alwaysPrint = false,
     allowClear = true,
     allowRepeat = true,
-    allowAll = false
+    allowAll = false,
+    allowLog = false,
+    allowReport = true
 ){
     // Keep folder menus and "run all" sequences deterministic, including numbered tutorials.
     paths = paths.map(item => (typeof item == "string" ? application.Engine.Resource.Entity(item) : item))
@@ -69,12 +71,20 @@ command Handler.files(
         selectedNumber = Number(sel);
         print "";
         if (Number.isInteger(selectedNumber))
-            if(selectedNumber >= 1 && selectedNumber <= paths.length)
-                exec(paths[selectedNumber - 1]);
-            else if(allowAll && sel === "0" && selectedNumber == 0) {
+            if(selectedNumber >= 1 && selectedNumber <= paths.length) {
+                if(allowLog) log.subject(`${selectedPath.Name} ${unit} started!`);
+                if(allowReport) exec(paths[selectedNumber - 1]);
+                else try { exec(paths[selectedNumber - 1]); } catch {}
+                if(allowLog) log.subject(`${selectedPath.Name} ${unit} finished!`);
+            } else if(allowAll && sel === "0" && selectedNumber == 0) {
                 let autoConfirm = -1;
-                for(const selectedPath of paths)
-                    autoConfirm = exec(selectedPath, autoConfirm);
+                for(const selectedPath of paths){
+                    if(allowReport) {
+                        log.subject(`${selectedPath.Name} ${unit} started!`);
+                        autoConfirm = exec(selectedPath, autoConfirm);
+                        log.subject(`${selectedPath.Name} ${unit} finished!`);
+                    } else try { autoConfirm = exec(selectedPath, autoConfirm); } catch {}
+                }
             }
             else break;
         else break;
