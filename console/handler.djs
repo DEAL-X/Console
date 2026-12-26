@@ -43,11 +43,11 @@ command Handler.files(
             print "";
         }
         try {
-            if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${selectedPath.FullName}"`, true))) {
+            if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 1;
                 print application.Engine.Execute(p);
             }
-            else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${selectedPath.FullName}"`, true))) {
+            else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 2;
                 print application.Engine.Compile(p)?.Content;
             }
@@ -72,7 +72,7 @@ command Handler.files(
             if(selectedNumber >= 1 && selectedNumber <= paths.length)
                 exec(paths[selectedNumber - 1]);
             else if(allowAll && sel === "0" && selectedNumber == 0) {
-                let autoConfirm = 0;
+                let autoConfirm = -1;
                 for(const selectedPath of paths)
                     autoConfirm = exec(selectedPath, autoConfirm);
             }
