@@ -26,7 +26,7 @@ command Handler.files(
         print "";
         if(allowAll) print ((0) + "\t[ALL ITEMS]");
         paths.forEach((item, index) => {
-            print ((index + 1) + "\t" + item.FullName.replace(/^\d+-/i, ""));
+            print ((index + 1) + "\t" + item.FullName.replace(/^\\d+-/i, ""));
         });
     end;
 
@@ -73,7 +73,7 @@ command Handler.files(
                 exec(paths[selectedNumber - 1]);
             else if(allowAll && sel === "0" && selectedNumber == 0) {
                 let autoConfirm = 0;
-                for(const selectedPath of paths) 
+                for(const selectedPath of paths)
                     autoConfirm = exec(selectedPath, autoConfirm);
             }
             else break;
@@ -85,7 +85,7 @@ command Handler.files(
 command Handler.folder(path, title = "Files List: ", allowExecute = true, allowCompile = true, allowPrint = true, unit = "File", alwaysPrint = false, allowClear = true, allowRepeat = false, allowAll = true){
     return Handler.files(Array.from(application.Engine.Resource.GetFolderContents(path, false))
         .filter(item => item.IsFile &&
-            /\.(djs|js|deal)$/i.test(item.Path) &&
-            !/(^|[\\/])\.?\.djs$/i.test(item.Path))
+            /\\.(djs|deal)$/i.test(item.Path) &&
+            !/(^|[\\\\/])\\.?\\.djs$/i.test(item.Path))
         , title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
 }
