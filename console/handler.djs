@@ -26,7 +26,7 @@ command Handler.files(
         print "";
         if(allowAll) print ((0) + "\t[ALL ITEMS]");
         paths.forEach((item, index) => {
-            print ((index + 1) + "\t" + item.FullName.replace(/^\\d+-/i, ""));
+            print ((index + 1) + "\t" + item.FullName.replace(/^\d+-/i, ""));
         });
     end;
 
@@ -86,6 +86,6 @@ command Handler.folder(path, title = "Files List: ", allowExecute = true, allowC
     return Handler.files(Array.from(application.Engine.Resource.GetFolderContents(path, false))
         .filter(item => item.IsFile &&
             /\\.(djs|deal)$/i.test(item.Path) &&
-            !/(^|[\\\\/])\\.?\\.djs$/i.test(item.Path))
+            item.Name.toLowerCase() !== "..djs"
         , title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
 }
