@@ -87,6 +87,6 @@ command Handler.folder(path, title = "Files List: ", allowExecute = true, allowC
         .filter(item => item.IsFile &&
             /\.(djs|deal|js)$/i.test(item.Path) &&
             (allowJavaScript || !item.Path.toLowerCase().endsWith(".js")) &&
-            item.Name.toLowerCase() !== "..djs"
-        , title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
+            item.Name !== application.Engine.Resource.DefaultName
+        ), title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
 }
