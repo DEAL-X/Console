@@ -48,7 +48,8 @@ command Handler.files(
         try {
             if (allowExecute && (autoConfirm == 1 || (!allowCompile && !allowPrint) || confirm(`Do you want to execute "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 1;
-                print await application.Engine.Execute(p);
+                const result = await application.Engine.Execute(p);
+                print result;
             }
             else if (allowCompile && (autoConfirm == 2 || (!allowExecute && !allowPrint) || confirm(`Do you want to compile "${(autoConfirm < 0? "./[ALL FILES]" : selectedPath.FullName)}"`, true))) {
                 autoConfirm = 2;
@@ -73,10 +74,10 @@ command Handler.files(
         print "";
         if (Number.isInteger(selectedNumber))
             if(selectedNumber >= 1 && selectedNumber <= paths.length) {
-                if(allowLog) log.subject(`${selectedPath.Name} ${unit} started!`);
+                if(allowLog) log.subject(`${paths[selectedNumber - 1].Name} ${unit} started!`);
                 if(allowReport) await exec(paths[selectedNumber - 1]);
                 else try { await exec(paths[selectedNumber - 1]); } catch {}
-                if(allowLog) log.subject(`${selectedPath.Name} ${unit} finished!`);
+                if(allowLog) log.subject(`${paths[selectedNumber - 1].Name} ${unit} finished!`);
             } else if(allowAll && sel === "0" && selectedNumber == 0) {
                 let autoConfirm = -1;
                 for(const selectedPath of paths){
@@ -84,7 +85,7 @@ command Handler.files(
                         log.subject(`${selectedPath.Name} ${unit} started!`);
                         autoConfirm = await exec(selectedPath, autoConfirm);
                         log.subject(`${selectedPath.Name} ${unit} finished!`);
-                    } else try { autoConfirm = exec(selectedPath, autoConfirm); } catch {}
+                    } else try { autoConfirm = await exec(selectedPath, autoConfirm); } catch {}
                 }
             }
             else break;
