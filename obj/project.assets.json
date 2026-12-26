@@ -255,7 +255,6 @@
         "type": "project",
         "framework": ".NETStandard,Version=v2.0",
         "dependencies": {
-          "MiMFa.DEAL.Agent": "1.0.0",
           "MiMFa.DEAL.Engine": "1.0.0",
           "MiMFa.DEAL.JS-Engine": "1.0.0"
         },
