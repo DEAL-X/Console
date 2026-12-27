@@ -13,6 +13,7 @@ using MiMFa.Core.Resources;
 using MiMFa.Engine.Core;
 using MiMFa.Engine.DEAL.Console.Promise;
 using MiMFa.Engine.Put;
+using MiMFa.Net.Browsers.Objects;
 
 namespace MiMFa.Engine.DEAL.Console
 {
@@ -209,7 +210,10 @@ namespace MiMFa.Engine.DEAL.Console
             value = Stay(value);
 
             if (!(value is Undefined) && !(value is VoidResult))
-                if (value is LogEventArgs)
+                if (value is BrowserObject)
+                    foreach (var item in ((BrowserObject)value).GetDynamicMemberNames().OrderBy(k=>k))
+                        System.Console.WriteLine(item);
+                else if (value is LogEventArgs)
                     System.Console.WriteLine(((LogEventArgs)value).ToString());
                 else if (value is IEnumerable<LogEventArgs>)
                     foreach (var item in value as IEnumerable<LogEventArgs>)
@@ -274,6 +278,7 @@ namespace MiMFa.Engine.DEAL.Console
             if (value is Task) DisplayObject(Stay(value));
             else if (
                 value is string ||
+                value is BrowserObject ||
                 value is LogEventArgs ||
                 value is IEnumerable<LogEventArgs> ||
                 value is IEnumerable<IResourceEntry> ||
