@@ -163,13 +163,18 @@ namespace MiMFa.Engine.DEAL.Console
         public static object Stay(object value)
         {
             // Resolve JavaScript Promises converted to .NET Tasks.
-            while (value is Task task)
+            try
             {
-                task.GetAwaiter().GetResult();
+                while (value is Task task)
+                {
+                    task.GetAwaiter().GetResult();
 
-                var result = task.GetType().GetProperty("Result");
-                value = result?.GetValue(task);
+                    var result = task.GetType().GetProperty("Result");
+                    value = result?.GetValue(task);
+                    return value;
+                }
             }
+            catch (Exception ex) { Engine.Output.Error(ex); }
             return value;
         }
 
