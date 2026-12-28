@@ -167,6 +167,20 @@ This implementation deliberately provides a native JavaScript-facing Fetch shape
 
 The browser connection uses the Chrome DevTools Protocol over WebSocket and does not add Playwright, Selenium, or a second browser runtime.
 
+## Current DEAL command visibility and module imports
+
+Module imports use the shared resource-address contract. Use `/module/path` for resources under the configured application root, `./module/path` or `../module/path` for dependencies relative to the importing source file, and an unprefixed path only when the process working directory is the intended base. Absolute drive/UNC paths, explicit `file:///...` URIs, and absolute HTTP(S) URLs retain their respective meanings. A leading slash is application-root-relative for local resources and origin-root-relative when resolving against an HTTP(S) source. `Reuse` forces a registered dependency to be processed again; it does not itself guarantee a fresh remote download.
+
+```deal
+Use /deal/core;
+Use ./helpers/normalization;
+Use ../shared/contracts;
+Use https://example.org/modules/catalog.djs;
+Reuse ./helpers/normalization;
+```
+
+Named DEAL action, function, and definition commands are attached to the global object by default while retaining their local binding. Prefix a command declaration with `Private` to keep it local, or with `Public` to explicitly request global attachment. The global reference is the `globalThis` object supplied to the DEAL.JS compilation wrapper. See the [DEAL.JS command-visibility and module-addressing reference](https://github.com/DEAL-X/DEAL-JS/blob/development/README.md) for examples and compiler behavior.
+
 ## Canonical DEAL.JS syntax
 
 This environment follows the current DEAL.JS language and compiler implementation. The canonical reference documents declarations and commands, `RESERVE`, `USE`/`REUSE`, `BY` invocation and its `on`/`to`/`from`/`into`/`that` aliases, `SELECT`/`COLLECT`/`DISTINCT`, collection queries, `WILL`/`STAY`, browser APIs, Fetch, and resource-address semantics. See the [DEAL.JS language reference](https://github.com/DEAL-X/DEAL-JS/blob/development/README.md) and [executable quick-start guide](https://github.com/DEAL-X/DEAL-JS/blob/development/SAMPLE.md). Selector predicates such as `all (person => person.active from people)` are also supported; `from` is a separator inside the existing call, not a nested invocation.
