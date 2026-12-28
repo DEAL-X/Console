@@ -173,9 +173,10 @@ namespace MiMFa.Engine.DEAL.Console
                     value = result?.GetValue(task);
                     return value;
                 }
+                return value;
             }
-            catch (Exception ex) { Engine.Output.Error(ex); }
-            return value;
+            catch (Exception ex) { Engine.Output.Error(ex); Engine.OnLogged(ex.Message, LogStatus.Error); }
+            return null;
         }
 
         public static void Display(object value)
