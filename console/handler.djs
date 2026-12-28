@@ -34,7 +34,7 @@ command Handler.files(
     end;
 
     async function exec(selectedPath, autoConfirm = 0) {
-        p = selectedPath.Path + (!selectedPath.IsFile? application.Engine.Resource.DefaultFullName : "");
+        p = !selectedPath.IsFile? application.Engine.GetAllowanceFile(selectedPath.Path) : selectedPath.Path;
         if(allowClear) application.Clear();
         if(alwaysPrint) {
             print "";
@@ -101,6 +101,7 @@ command Handler.folder(path, title = "Files List: ", allowExecute = true, allowC
         .filter(item => item.IsFile &&
             /\.(djs|deal|js)$/i.test(item.Path) &&
             (allowJavaScript || !item.Path.toLowerCase().endsWith(".js")) &&
-            item.Name !== application.Engine.Resource.DefaultName
+            !isEmpty(item.Name) &&
+            !item.Name.match(/^[\+\-]/)
         ), title, allowExecute, allowCompile, allowPrint, unit, alwaysPrint, allowClear, allowRepeat, allowAll);
 }
