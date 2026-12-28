@@ -30,6 +30,12 @@ myFile.clear by;
 
 Use `by` for empty calls. `it` and `its` are current-context identifier aliases, not empty-call markers.
 
+## Module paths and command visibility
+
+Use the address prefix that matches the intended resource base: `/Sample` and `/deal/core` are application-root-relative; `./helpers` and `../shared` follow the importing source file; and an unprefixed path such as `modules/catalog` is relative to the process working directory. Remote module URLs may be imported directly. A leading slash is origin-root-relative only when resolving against an HTTP(S) source.
+
+Named action, function, and definition commands are globally attached by default. `Private command` keeps a command local; `Public command` explicitly requests global attachment. See the [DEAL.JS reference](https://github.com/DEAL-X/DEAL-JS/blob/development/README.md) for the full examples.
+
 ## Tutorials
 
 1. Getting started — variables, iteration, and declarative instructions.
