@@ -1,4 +1,5 @@
 Use /deal/core;
+Use /deal/data/log;
 use ./dialogs;
 use ./displays;
 
@@ -60,8 +61,8 @@ command Handler.files(
                 print application.Engine.Resource.GetFileText(p);
                 print "";
             }
-        } catch (error) {
-            writeLine(`ERROR: Failed to process "${selectedPath.FullName}": ${error?.message || error}`);
+        } catch (err) {
+            log error(`Failed to process "${selectedPath.FullName}": ${err?.message || err}`);
         }
         return autoConfirm;
     }
