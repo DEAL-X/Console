@@ -4,8 +4,8 @@ Use /console/handler;
 
 return Handler.files(
     [
-        "Sample/Practicals",
-        "Sample/Tutorials"
+        "/Sample/Practicals",
+        "/Sample/Tutorials"
     ],
     "DEAL.JS Samples",
     true,
