@@ -1,15 +1,16 @@
 Use /deal/core;
 Use /console/handler;
 
-Handler.folder(
+return Handler.folder(
     "./",
-    title: "DEAL.JS Practical Course",
-    unit: "Sample",
-    alwaysPrint: true,
-    allowExecute: true,
-    allowCompile: true,
-    allowPrint: true,
-    allowClear: true,
-    allowRepeat: false,
-    allowAll: true
+    "DEAL.JS Practical Course",
+    true,
+    true,
+    true,
+    "Sample",
+    true,
+    true,
+    false,
+    true,
+    true
 );
