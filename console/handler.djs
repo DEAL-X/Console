@@ -35,13 +35,7 @@ command Handler.files(
     end;
 
     async function exec(selectedPath, autoConfirm = 0) {
-        if (!selectedPath.IsFile) {
-            const directoryPath = selectedPath.Path.replace(/[\\/]+$/, "");
-            const entryPath = application.Engine.Resource.Normalize(directoryPath + "/.djs");
-            p = application.Engine.Resource.Exists(entryPath)
-                ? entryPath
-                : application.Engine.GetAllowanceFile(directoryPath);
-        } else p = selectedPath.Path;
+        p = !selectedPath.IsFile? application.Engine.GetAllowanceFile(selectedPath.Path) : selectedPath.Path;
         if(allowClear) application.Clear();
         if(alwaysPrint) {
             print "";
