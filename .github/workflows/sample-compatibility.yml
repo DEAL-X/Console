@@ -21,6 +21,7 @@ on:
     paths:
       - "Program.cs"
       - "Console/**"
+      - "console/**"
       - "Sample/**"
       - "sample/**"
       - "Test/**"
